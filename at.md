@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: activity tracker, LogDNA, event, object storage, COS API calls, monitor COS events
 
@@ -21,13 +21,13 @@ Use IBM Cloud Activity Tracker to track management and data events for {{site.da
 The {{site.data.keyword.at_full_notm}} service records user-initiated activities that change the state of a service in {{site.data.keyword.cloud_notm}}.
 For more information, see [{{site.data.keyword.at_full_notm}} Event Routing](/docs/atracker?topic=atracker-getting-started).
 
-By default, COS events that report on global actions such as creation of a bucket are collected automatically. You can monitor global actions through the Activity Tracker instance that is located in the Frankfurt location.
+By default, {{site.data.keyword.cos_short}} events that report on global actions such as creation of a bucket are collected automatically. You can monitor global actions through the Activity Tracker instance that is located in the Frankfurt location.
 
-In {{site.data.keyword.cos_full_notm}}, you can also monitor management events and COS data events.
+In {{site.data.keyword.cos_full_notm}}, you can also monitor management events and {{site.data.keyword.cos_short}} data events.
 
 * Collection of these events in your account is optional.
 * You must configure each bucket to enable management events, or data events, or both.
-* Each action that a user performs on a COS resource has a unique ID that is included in the event in the `responseData.requestId` field.
+* Each action that a user performs on an {{site.data.keyword.cos_short}} resource has a unique ID that is included in the event in the `responseData.requestId` field.
 
 You can use this service to investigate abnormal activity and critical actions, and to comply with regulatory audit requirements. In addition, you can be alerted about actions as they happen. The events that are collected comply with the Cloud Auditing Data Federation (CADF) standard.
 
@@ -46,7 +46,7 @@ Management events are classified in the following categories:
 ### Global events
 {: #at-actions-global}
 
-The following table lists the COS actions that generate a global event. You can monitor this events through the Activity Tracker instance that is available in the Frankfurt location.
+The following table lists the {{site.data.keyword.cos_short}} actions that generate a global event. You can monitor this events through the Activity Tracker instance that is available in the Frankfurt location.
 
 | Action                                     | Description                                    |
 | ------------------------------------------ | ---------------------------------------------- |
@@ -61,7 +61,7 @@ The following table lists the COS actions that generate a global event. You can 
 ### Resource configuration events
 {: #at-actions-mngt-1}
 
-The following table lists the COS resource configuration events:
+The following table lists the {{site.data.keyword.cos_short}} resource configuration events:
 
 | Action                                               | Description                                      |
 | ---------------------------------------------------- | ------------------------------------------------ |
@@ -104,7 +104,7 @@ The following table lists the COS resource configuration events:
 ### Bucket events
 {: #at-actions-mngt-2}
 
-The following table lists the COS bucket events:
+The following table lists the {{site.data.keyword.cos_short}} bucket events:
 
 | Action                                                   | Description                                |
 | -------------------------------------------------------- | ------------------------------------------ |
@@ -142,7 +142,7 @@ For `cloud-object-storage.bucket-key-state.update` events, the following fields 
 ### Object events
 {: #at-actions-mngt-3}
 
-The following table lists the COS object events:
+The following table lists the {{site.data.keyword.cos_short}} object events:
 
 | Action                                                    | Description                        |
 | --------------------------------------------------------- | ---------------------------------- |
@@ -152,7 +152,7 @@ The following table lists the COS object events:
 | `cloud-object-storage.object-retention-legal-hold.list`   | List the legal holds on the object |
 | `cloud-object-storage.object-retention-legal-hold.update` | Add or remove object legal hold    |
 | `cloud-object-storage.object-retention.update`            | Extend the retention time          |
-| `cloud-object-storage.object-expire.read`                 | Get when the object will expire    |
+| `cloud-object-storage.object-expire.read`                 | Get when the object expires    |
 {: caption="Object events"}
 
 ## Data Events
@@ -167,7 +167,7 @@ Data events are classified in the following categories:
 ### Bucket access events
 {: #at-actions-data-1}
 
-The following table lists the COS bucket access events:
+The following table lists the {{site.data.keyword.cos_short}} bucket access events:
 
 | Action                                      | Description                     |
 | ------------------------------------------- | ------------------------------- |
@@ -178,7 +178,7 @@ The following table lists the COS bucket access events:
 ### Object access events
 {: #at-actions-data-2}
 
-The following table lists the COS object access events:
+The following table lists the {{site.data.keyword.cos_short}} object access events:
 
 | Action                                       | Description                               |
 | -------------------------------------------- | ----------------------------------------- |
@@ -192,10 +192,10 @@ The following table lists the COS object access events:
 | `cloud-object-storage.object-copy.create`    | Create the target object from the copy    |
 | `cloud-object-storage.object-restore.read`   | Read the source object to restore         |
 | `cloud-object-storage.object-restore.create` | Create the target object from the restore |
-| `cloud-object-storage.backup-restore.object-create`  | Create the object via a backup restore operation |
+| `cloud-object-storage.backup-restore.object-create`  | Create the object by using a backup restore operation |
 {: caption="Object access events"}
 
-If versioning is enabled for a bucket, then `target.versionId` will be present for operations that make use of object versions.
+If versioning is enabled for a bucket, then `target.versionId` is present for operations that make use of object versions.
 
 For `cloud-object-storage.object.delete` and `cloud-object-storage.object-batch.delete` events, the following fields include extra information:
 
@@ -207,7 +207,7 @@ For `cloud-object-storage.object.delete` and `cloud-object-storage.object-batch.
 ### Multipart events
 {: #at-actions-data-3}
 
-The following table lists the COS multipart events:
+The following table lists the {{site.data.keyword.cos_short}} multipart events:
 
 | Action                                           | Description                                       |
 | ------------------------------------------------ | ------------------------------------------------- |
@@ -222,7 +222,7 @@ The following table lists the COS multipart events:
 ### Bucket versioning events
 {: #at-actions-data-4}
 
-The following table lists the COS versioning events:
+The following table lists the {{site.data.keyword.cos_short}} versioning events:
 
 | Action                                          | Description                          |
 | ----------------------------------------------- | ------------------------------------ |
@@ -264,12 +264,12 @@ To view events, you must access the web UI of the {{site.data.keyword.at_full_no
 ## Analyzing events
 {: #at-events-analyze}
 
-### Identifying the COS instance ID that generates the event
+### Identifying the {{site.data.keyword.cos_short}} instance ID that generates the event
 {: #at-events-analyze-1}
 
-In the {{site.data.keyword.cloud_notm}}, you can have 1 or more COS instances.
+In the {{site.data.keyword.cloud_notm}}, you can have 1 or more {{site.data.keyword.cos_short}} instances.
 
-To quickly identify the COS instance ID in your account that has generated an event, check the field `responseData.serviceInstanceId` that is set in the `responseData` field.
+To quickly identify the {{site.data.keyword.cos_short}} instance ID in your account that has generated an event, check the field `responseData.serviceInstanceId` that is set in the `responseData` field.
 
 ### Identifying the bucket location
 {: #at-events-analyze-2}
@@ -279,9 +279,9 @@ To quickly identify the bucket location, check the field `responseData.bucketLoc
 ### Getting the unique ID of a request
 {: #at-events-analyze-3}
 
-Each action that a user performs on a COS resource has a unique ID.
+Each action that a user performs on an {{site.data.keyword.cos_short}} resource has a unique ID.
 
-To get the unique ID of a request to a COS resource, check the field `responseData.requestId` that is set in the `responseData` field.
+To get the unique ID of a request to an {{site.data.keyword.cos_short}} resource, check the field `responseData.requestId` that is set in the `responseData` field.
 
 ### Getting all events for a multipart upload operations
 {: #at-events-analyze-4}
@@ -293,7 +293,7 @@ To search for all events that are part of a multipart upload operation, you can 
 ### Getting all events that are generated for a restore request
 {: #at-events-analyze-5}
 
-A request to restore an object from an archive generates multiple events in COS:
+A request to restore an object from an archive generates multiple events in {{site.data.keyword.cos_short}}:
 
 1. A read action of the source object. This action generates an event with action **cloud-object-storage.object-restore.read**.
 2. A create action of the object into a bucket. This action generates an event with action **cloud-object-storage.object-restore.create**.
@@ -303,21 +303,21 @@ You can use the `responseData.requestId` field to identify the events that are g
 ### Getting all events that are generated for copying an object from one bucket to another
 {: #at-events-analyze-6}
 
-A request to copy an object from one bucket to a different one generates multiple events in COS:
+A request to copy an object from one bucket to a different one generates multiple events in {{site.data.keyword.cos_short}}:
 
 1. A read action of the source object. This action generates an event with action **cloud-object-storage.object-copy.read**.
 2. A create action of the object into the new bucket. This action generates an event with action **cloud-object-storage.object-copy.create**.
 
 To collect and monitor all events that report on a copy action across buckets, consider configuring each bucket to collect and forward events to the same Activity Tracker instance in your account.
 
-* If one bucket is not enabled to collect management and data events, you will not receive the event that reports any copy action on that bucket.
-* If you configure different Activity Tracker instances for each bucket, you will have one event in 1 instance and the other event in a different instance.
+* If one bucket is not enabled to collect management and data events, you do not receive the event that reports any copy action on that bucket.
+* If you configure different Activity Tracker instances for each bucket, you have one event in 1 instance and the other event in a different instance.
 
 You can use the `responseData.requestId` field to identify the events that are generated when you copy an object from one bucket to another.
 
 ### Getting the details of a firewall update
 {: #at-events-analyze-7}
 
-Updating a bucket's firewall will generate a `cloud-object-storage.resource-configuration.update` event.
+Updating a bucket's firewall generates a `cloud-object-storage.resource-configuration.update` event.
 
 To get the details of what was changed, check for fields `requestData.allowedIp`, `requestData.deniedIp`, and `requestData.allowedNetworkTypes` that appear in the **`requestData`** field.

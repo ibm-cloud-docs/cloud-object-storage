@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: archive, accelerated, access, glacier
 
@@ -18,13 +18,13 @@ subcollection: cloud-object-storage
 Archive rarely accessed data in {{site.data.keyword.cos_full}} with Archive and Accelerated Archive, and restore dormant data in less than two hours.
 {: shortdesc}
 
-Archive and Accelerated Archive Tiers have a minimum storage duration of 90 days. Objects deleted prior to this time will still incur storage charges for the full 90 days.
+Archive and Accelerated Archive Tiers have a minimum storage duration of 90 days. Objects deleted before this time still incur storage charges for the full 90 days.
 {: note}
 
-Archive and Accelerated Archive both have a minimum object size for billing of 128KBs. Objects smaller than this can still be archived but will be billed at the 128KB object size rate.
+Archive and Accelerated Archive both have a minimum object size for billing of 128KBs. Objects smaller than this can still be archived but are billed at the 128KB object size rate.
 {: note}
 
-Objects written to Vault or Cold Vault will be billed for the full minimum storage duration in those tiers even if the object is archived prior to the minimum duration.
+Objects written to Vault or Cold Vault are billed for the full minimum storage duration in those tiers even if the object is archived before the minimum duration.
 {: note}
 
 You can archive objects using the web console, REST API, and 3rd party tools that are integrated with IBM Cloud Object Storage.
@@ -52,7 +52,7 @@ Archive is available in certain regions only. See [Integrated Services](/docs/cl
 ## Restore an archived object
 {: #archive-restore}
 
-In order to access an archived object, you must restore it to the original storage tier. When restoring an object, you can specify the number of days you want the object to be available. At the end of the specified period, the restored copy is deleted.
+To access an archived object, you must restore it to the original storage tier. When restoring an object, you can specify the number of days you want the object to be available. At the end of the specified period, the restored copy is deleted.
 
 The restoration process for "Accelerated Archive" takes up to 2 hours, while the restoration process for Archive takes up to 12 hours.
 {: tip}
@@ -69,7 +69,7 @@ The archived object sub-states are:
 The following examples uses environment variables for clarity. These must be set to the desired values, for example `$ENDPOINT` would be set to `https://s3.us.cloud-object-storage.appdomain.cloud`, or `https://s3.eu-de.private.cloud-object-storage.appdomain.cloud`, or any other required value.
 
 1. Check object status: `aws --endpoint-url $ENDPOINT s3api head-object --bucket $BUCKET --key $KEY`
-   The storage class will be shown as `("StorageClass": "GLACIER")`
+   The storage class is shown as `("StorageClass": "GLACIER")`
 2. Restore the object: `aws --endpoint-url $ENDPOINT s3api restore-object ---bucket $BUCKET --key $KEY --restore-request '{"Days":25,"GlacierJobParameters":{"Tier":"Bulk"}}'`
 3. Check the status: `aws --endpoint-url $ENDPOINT s3api head-object --bucket $BUCKET --key $KEY`
 
@@ -378,9 +378,9 @@ public GetBucketLifecycleConfigurationRequest(String bucketName)
 ### Delete a bucket lifecycle configuration
 {: #archive-api-delete}
 
-This implementation of the `DELETE` operation uses the `lifecycle` query parameter to remove any lifecycle settings for the bucket. Transitions defined by the rules will no longer take place for new objects.
+This implementation of the `DELETE` operation uses the `lifecycle` query parameter to remove any lifecycle settings for the bucket. Transitions defined by the rules no longer take place for new objects.
 
-**Note:** Existing transition rules will be maintained for objects that were already written to the bucket before the rules were deleted.
+**Note:** Existing transition rules are maintained for objects that were already written to the bucket before the rules were deleted.
 
 Cloud IAM users must have at a minimum the `Writer` role to remove a lifecycle policy from a bucket.
 
@@ -452,7 +452,7 @@ public DeleteBucketLifecycleConfigurationRequest(String bucketName)
 ### Temporarily restore an archived object
 {: #archive-api-restore}
 
-This implementation of the `POST` operation uses the `restore` query parameter to request temporary restoration of an archived object. The user must first restore an archived object before downloading or modifying the object. When restoring an object, the user must specify a period after which the temporary copy of the object will be deleted. The object maintains the storage class of the bucket.
+This implementation of the `POST` operation uses the `restore` query parameter to request temporary restoration of an archived object. The user must first restore an archived object before downloading or modifying the object. When restoring an object, the user must specify a period after which the temporary copy of the object is deleted. The object maintains the storage class of the bucket.
 
 There can be a delay of up to 12 hours before the restored copy is available for access. A `HEAD` request can check if the restored copy is available.
 
@@ -480,11 +480,11 @@ The body of the request must contain an XML block with the following schema:
 Element                | Type      | Children                       | Ancestor               | Constraint
 -----------------------|-----------|--------------------------------|------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 `RestoreRequest`       | Container | `Days`, `GlacierJobParameters` | None                   | None
-`Days`                 | Integer   | None                           | `RestoreRequest`       | Specified the lifetime of the temporarily restored object. The minimum number of days that a restored copy of the object can exist is 1. After the restore period has elapsed, temporary copy of the object will be removed.
+`Days`                 | Integer   | None                           | `RestoreRequest`       | Specified the lifetime of the temporarily restored object. The minimum number of days that a restored copy of the object can exist is 1. After the restore period has elapsed, temporary copy of the object is removed.
 `GlacierJobParameters` | String    | `Tier`                         | `RestoreRequest`       | None
-`Tier`                 | String    | None                           | `GlacierJobParameters` | Optional, and if left blank will default to the value associated with the storage tier of the policy that was in place when the object was written. If this value is not left blank, it **must** be set to `Bulk` if the transition storage class for the bucket's lifecycle policy was set to `GLACIER`, and **must** be set to `Accelerated` if the transition storage class was set to `ACCELERATED`.
+`Tier`                 | String    | None                           | `GlacierJobParameters` | Optional, and if left blank, defaults to the value associated with the storage tier of the policy that was in place when the object was written. If this value is not left blank, it **must** be set to `Bulk` if the transition storage class for the bucket's lifecycle policy was set to `GLACIER`, and **must** be set to `Accelerated` if the transition storage class was set to `ACCELERATED`.
 
-A successful response returns a `202` if the object is in the archived state and a `200` if the object is already in the restored state.  If the object is already in the restored state and a new request to restore the object is received, the `Days` element will update the expiration time of the restored object.
+A successful response returns a `202` if the object is in the archived state and a `200` if the object is already in the restored state.  If the object is already in the restored state and a new request to restore the object is received, the `Days` element updates the expiration time of the restored object.
 
 __Syntax__
 {: http}
@@ -700,7 +700,7 @@ public ObjectMetadata()
 Method |  Description
 --- | ---
 `clone()` | Returns a clone of this `ObjectMetadata`.
-`getRestoreExpirationTime()` | Returns the time at which an object that has been temporarily restored from ARCHIVE will expire, and will need to be restored again in order to be accessed.
+`getRestoreExpirationTime()` | Returns the time at which an object that has been temporarily restored from ARCHIVE expires and must be restored again to be accessed.
 `getStorageClass() ` | Returns the original storage class of the bucket.
 `getIBMTransition()` | Return the transition storage class and time of transition.
 {: java}

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: bucket, vault, management, configure
 
@@ -47,7 +47,7 @@ See [Getting Started with IAM](https://cloud.ibm.com/docs/cloud-object-storage?t
 
 {: #bvm-configure-add-backuppolicy}
 
-Backup is configured by adding a `BackupPolicy` to a bucket. Buckets can have a maximum of three `BackupPolicies` at any point in time, with each `BackupPolicy` targeting a unique `BackupVault`. Once a bucket has a `BackupPolicy` set on it, that policy must be deleted before the bucket can be deleted.
+Backup is configured by adding a `BackupPolicy` to a bucket. Buckets can have a maximum of three `BackupPolicies` at any point in time, with each `BackupPolicy` targeting a unique `BackupVault`. After a bucket has a `BackupPolicy` set on it, that policy must be deleted before the bucket can be deleted.
 
 ### Creating a backup policy
 
@@ -66,7 +66,7 @@ Element                    | Description
 
 When a `BackupPolicy` is configured on a bucket, {{site.data.keyword.cos_full_notm}} starts the one-time process of syncing all current object-versions from the bucket to the `BackupVault`. The `RecoveryRange` is not visible on a `BackupVault` until this process has been completed. Because the number of objects to be synced might be large, this initialization operation might require several hours to complete.
 
-When initialization is completed, any new data written to the bucket is synced to the `RecoveryRange`, which extends the range forward in time. It occurs when the `BackupPolicy` exists and sync operations are successful. Sync operations are designed to be highly resilient and are retried for several days before consistently failing sync operations that trigger the failure of the `BackupPolicy`, after which no sync operations will be attempted. It is important for users to monitor sync operations for failures to help ensure the `BackupPolicy` does not enter a failed state.
+When initialization is completed, any new data written to the bucket is synced to the `RecoveryRange`, which extends the range forward in time. It occurs when the `BackupPolicy` exists and sync operations are successful. Sync operations are designed to be highly resilient and are retried for several days before consistently failing sync operations that trigger the failure of the `BackupPolicy`, after which no sync operations are attempted. It is important for users to monitor sync operations for failures to help ensure the `BackupPolicy` does not enter a failed state.
 
 You need to monitor backup policies for sync success
 {: note}
@@ -130,7 +130,7 @@ initializing              | Initial sync of preexisting object-versions is in pr
 active                    | The policy has completed initialization and is operating normally.
 degraded                  | Sync operations are failing due to internal server errors that cannot be remediated by any user action. If this state persists, contact support.
 action_needed             | Sync operations are failing due to errors that must be remediated by the user. When in this state, the response contains a `error_cause` entry that reports the cause of the error.
-failed                    | The sync operations have been observed to fail consistently, and that no further reattempts are made by the {{site.data.keyword.cos_full_notm}} system. This is a terminal state that indicates that the `BackupPolicy` will no longer sync new data to the `BackupVault`. To recover from this state, the user must delete the `BackupPolicy` and re-create it.
+failed                    | The sync operations have been observed to fail consistently, and that no further reattempts are made by the {{site.data.keyword.cos_full_notm}} system. This is a terminal state that indicates that the `BackupPolicy` no longer syncs new data to the `BackupVault`. To recover from this state, the user must delete the `BackupPolicy` and re-create it.
 
 
 
@@ -168,9 +168,9 @@ When versioning is enabled on a bucket, S3 object DELETE operations are nondestr
 
 Version-Delete operations are an S3 object DELETE operation where a versionId is specified. It is a destructive operation that removes the object version from versioning history. Backup provides limited support for these operations.
 
-If a version-delete occurs for a version that has not yet been synced to the BackupVault, then the `BackupPolicy` cannot provide backup coverage for any point-in-time after the object was created. It causes the `BackupPolicy` to fail. In order to recover from this condition, the user must delete the BackupPolicy and re-create it.
+If a version-delete occurs for a version that has not yet been synced to the BackupVault, then the `BackupPolicy` cannot provide backup coverage for any point-in-time after the object was created. It causes the `BackupPolicy` to fail. To recover from this condition, the user must delete the BackupPolicy and re-create it.
 
-Version-delete of a current-version (that is, the most recent version that exists for a given object) will not be synced to the `BackupVault` and Restore operations for any point-in-time after this operation has been performed will not reflect the result of the `version-delete` operation.
+Version-delete of a current-version (that is, the most recent version that exists for a given object) is not synced to the `BackupVault` and Restore operations for any point-in-time after this operation has been performed do not reflect the result of the `version-delete` operation.
 
 Version-delete operations for noncurrent versions (that is, versions retained in versioning history) may be performed on versions that have already been synced to the `BackupVault`. Such operations can be performed after allowing a sufficient amount of time to pass after the version has been written. It is typically less than 1 hour but might be longer if the `BackupPolicy` is undergoing sync delays (such as those due to an IAM misconfiguration). These operations can be performed directly, or when using an S3 Lifecycle Expiration policy that deletes noncurrent versions once they are older than some number of days.
 

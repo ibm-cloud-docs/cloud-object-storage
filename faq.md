@@ -25,7 +25,7 @@ Get answers to general questions about {{site.data.keyword.cos_full}}, including
 {: #faq-aws-sdk}
 {: faq}
 
-{{site.data.keyword.cos_full_notm}} supports the most commonly used subset of Amazon S3 API operations. IBM makes a sustained best effort to ensure that the {{site.data.keyword.cos_full_notm}} APIs stay compatible with the industry standard S3 API. {{site.data.keyword.cos_full_notm}} also produces several native core COS SDKs that are derivatives of publicly available AWS SDKs. These core COS SDKs are explicitly tested on each new {{site.data.keyword.cos_full_notm}} upgrade. When using AWS SDKs, use HMAC authorization and an explicit endpoint. For details, see [About IBM COS SDKs](/docs/cloud-object-storage?topic=cloud-object-storage-sdk-about).
+{{site.data.keyword.cos_full_notm}} supports the most commonly used subset of Amazon S3 API operations. IBM makes a sustained best effort to ensure that the {{site.data.keyword.cos_full_notm}} APIs stay compatible with the industry standard S3 API. {{site.data.keyword.cos_full_notm}} also produces several native core {{site.data.keyword.cos_short}} SDKs that are derivatives of publicly available AWS SDKs. These core {{site.data.keyword.cos_short}} SDKs are explicitly tested on each new {{site.data.keyword.cos_full_notm}} upgrade. When using AWS SDKs, use HMAC authorization and an explicit endpoint. For details, see [About {{site.data.keyword.cos_full_notm}} SDKs](/docs/cloud-object-storage?topic=cloud-object-storage-sdk-about).
 
 ## Does data consistency in {{site.data.keyword.cos_short}} come with a performance impact?
 {: #faq-consistency}
@@ -55,9 +55,9 @@ For performance optimization, objects can be uploaded and downloaded in multiple
 {: #faq-cos-web}
 {: faq}
 
-Web browsers can display web content in IBM Cloud Object Storage files, using the COS endpoint as the file location. To create a functioning website, however, you need to set up a web environment; for example, elements such as a CNAME record. IBM Cloud Object Storage does not support automatic static website hosting.  For information, see [Static websites](/docs/cloud-object-storage?topic=cloud-object-storage-iam-public-access#public-access-static-website) and this [tutorial](/docs/cloud-object-storage?topic=cloud-object-storage-static-website-tutorial).
+Web browsers can display web content in IBM Cloud Object Storage files, using the {{site.data.keyword.cos_short}} endpoint as the file location. To create a functioning website, however, you need to set up a web environment; for example, elements such as a CNAME record. IBM Cloud Object Storage does not support automatic static website hosting.  For information, see [Static websites](/docs/cloud-object-storage?topic=cloud-object-storage-iam-public-access#public-access-static-website) and this [tutorial](/docs/cloud-object-storage?topic=cloud-object-storage-static-website-tutorial).
 
-## Why do `CredentialRetrievalError` occur while uploading data to {{site.data.keyword.cos_short}} or while retrieving credentials? 
+## Why do `CredentialRetrievalError` occur while uploading data to {{site.data.keyword.cos_short}} or while retrieving credentials? 
 {: #faq-credret-error}
 {: faq}
 
@@ -74,7 +74,7 @@ However, if the issue persists, contact IBM customer support.
 
 You can check the communication with Object Storage by using one of the following:
 
-* Use a `COS API HEAD` call to a bucket that will return the headers for that bucket. See [api-head-bucket](/docs/cloud-object-storage?topic=cloud-object-storage-compatibility-api-bucket-operations#compatibility-api-head-bucket).
+* Use a `COS API HEAD` call to a bucket that returns the headers for that bucket. See [api-head-bucket](/docs/cloud-object-storage?topic=cloud-object-storage-compatibility-api-bucket-operations#compatibility-api-head-bucket).
 
 * Use SDK : See [`headbucket` property](https://ibm.github.io/ibm-cos-sdk-js/AWS/S3.html#headBucket-property){: external}.
 
@@ -100,13 +100,13 @@ The Object Storage Activity Tracker service records user-initiated activities th
 {: #faq-xml-error}
 {: faq}
 
-Object names that contain unicode characters that are not allowed by the XML standard will result in "Malformed XML" messages. For more information, see [the XML reference documentation](https://www.w3.org/TR/xml/#charsets).
+Object names that contain unicode characters that are not allowed by the XML standard result in "Malformed XML" messages. For more information, see [the XML reference documentation](https://www.w3.org/TR/xml/#charsets).
 
 ## Is Object Storage HIPAA compliant to host PHI data?
 {: #faq-hipaa}
 {: faq}
 
-Yes, Object Storage is HIPAA compliant.
+Yes, Object Storage is HIPAA compliant.
 
 ## Is there any option in Object Storage to enable `accelerate data transfer`?
 {: #faq-accel-data}
@@ -114,7 +114,7 @@ Yes, Object Storage is HIPAA compliant.
 
 {{site.data.keyword.cos_short}} offers [**Aspera**](https://www.ibm.com/products/cloud-object-storage/aspera) service for high speed data transfer.
 
-## How can I access a private COS endpoint in a data center from another date center?
+## How can I access a private {{site.data.keyword.cos_short}} endpoint in a data center from another date center?
 {: #faq-access-pvt-cospoints}
 {: faq}
 
@@ -124,19 +124,19 @@ Use {{site.data.keyword.cos_short}} [Direct Link Connection](/docs/direct-link?t
 {: #faq-monitor-cos-res}
 {: faq}
 
-Use the Activity Tracker service to capture and record {{site.data.keyword.cos_short}} activities and monitor the activity of your IBM Cloud account. Activity Tracker is used to track how users and applications interact with {{site.data.keyword.cos_short}}.
- 
+Use the Activity Tracker service to capture and record {{site.data.keyword.cos_short}} activities and monitor the activity of your IBM Cloud account. Activity Tracker is used to track how users and applications interact with {{site.data.keyword.cos_short}}.
+ 
 ## How can I move data into the archive tier?
 {: #faq-archive-tier}
 {: faq}
 
-You can archive objects using the web console, REST API, and third-party tools that are integrated with IBM Cloud Object Storage. For details, see [COS Archive](/docs/cloud-object-storage?topic=cloud-object-storage-archive).
- 
-## Can I use the same {{site.data.keyword.cos_short}} instance across multiple regions?
+You can archive objects using the web console, REST API, and third-party tools that are integrated with IBM Cloud Object Storage. For details, see [{{site.data.keyword.cos_short}} Archive](/docs/cloud-object-storage?topic=cloud-object-storage-archive).
+ 
+## Can I use the same {{site.data.keyword.cos_short}} instance across multiple regions?
 {: #faq-cosinstance-multiplereg}
 {: faq}
 
-Yes, the {{site.data.keyword.cos_short}} instance is a global service. Once an instance is created, you can choose the region while creating the bucket.
+Yes, the {{site.data.keyword.cos_short}} instance is a global service. After an instance is created, you can choose the region while creating the bucket.
 
 ## Is it possible to form a Hadoop cluster using {{site.data.keyword.cos_short}}?
 {: #faq-hadoop-cluster}
@@ -148,13 +148,13 @@ No, {{site.data.keyword.cos_short}} is used for the object storage service. For 
 {: #faq-preassign-url}
 {: faq}
 
-A Pre-signed URL is not generated using the IBM Cloud UI; however, you can use CyberDuck to generate the “pre-signed URL”. It is free. 
+A Pre-signed URL is not generated using the IBM Cloud UI; however, you can use CyberDuck to generate the “pre-signed URL”. It is free. 
 
 ## How can I generate a Auth Token using the IAM API Key using REST?
 {: #faq-genrt-auth-token}
 {: faq}
 
-For more information on working with the API, see [Creating IAM token for API Key](/docs/account?topic=account-iamtoken_from_apikey) and [Configuration Authentication](https://cloud.ibm.com/apidocs/cos/cos-configuration#authentication).
+For more information on working with the API, see [Creating IAM token for API Key](/docs/account?topic=account-iamtoken_from_apikey) and [Configuration Authentication](https://cloud.ibm.com/apidocs/cos/cos-configuration#authentication).
 
 ## What are the libraries that the {{site.data.keyword.cos_short}} SDK supports?
 {: #faq-library-support}
@@ -166,7 +166,7 @@ For more information on working with the API, see [Creating IAM token for API K
 {: #faq-time-req}
 {: faq}
 
-The data are spread immediately without delay and the uploaded files are available once the write is successful.
+The data are spread immediately without delay and the uploaded files are available once the write is successful.
 
 ## Why am I unable to delete a {{site.data.keyword.cos_short}} instance?
 {: #faq-delete-instance}
@@ -196,4 +196,4 @@ The response you receive includes information for the name of your instance, loc
 {: #faq-cos-rate-limit}
 {: faq}
 
-{{site.data.keyword.cos_full_notm}} may rate-limit your workload based on its specific characteristics and current system capacity. Rate-limiting will be seen as a 429 or 503 response, in which case retries with exponential back-off are suggested.
+{{site.data.keyword.cos_full_notm}} may rate-limit your workload based on its specific characteristics and current system capacity. Rate-limiting appears as a 429 or 503 response, in which case retries with exponential back-off are suggested.

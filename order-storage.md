@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2024, 2026
-lastupdated: "2026-10-21"
+lastupdated: "2026-11-03"
 
 keywords: provision, create, service
 
@@ -28,7 +28,7 @@ The highest level of organization in {{site.data.keyword.cos_full_notm}} is a se
 IBM Public Cloud:
 
 * **Standard plan** instances are the most common and are recommended for most workloads.
-   * The **Free Tier** allows you to evaluate the Cloud Object Storage service at no cost. You can seamlessly scale up for production use. This includes 5GB of free monthly usage for up to 12 months from the sign-up date. After 12 months or if you exceed the Free Tier limits, you will be billed at standard pay-as-you-go rates.
+   * The **Free Tier** allows you to evaluate the Cloud Object Storage service at no cost. You can seamlessly scale up for production use. This includes 5GB of free monthly usage for up to 12 months from the sign-up date. After 12 months or if you exceed the Free Tier limits, you are billed at standard pay-as-you-go rates.
 * **One-Rate plan** instances should be used for [workloads that involve large volumes of outbound bandwidth](/docs/cloud-object-storage?topic=cloud-object-storage-onerate) (data transferred on public networks outside of IBM Cloud) relative to the amount of total storage capacity.
 
 ## Creating an account
@@ -51,7 +51,7 @@ Now that you have a platform account, you can create a new {{site.data.keyword.c
 1. Give the service instance a name and choose a plan.
 1. Click **Create** and you are redirected to your new instance.
 
-It is also possible to manage resources using the [{{site.data.keyword.cloud}} Platform CLI](/docs/account?topic=account-manage_resource):
+You can also manage resources using the [{{site.data.keyword.cloud}} Platform CLI](/docs/account?topic=account-manage_resource):
 
 ```sh
 ibmcloud resource service-instance-create <instance-name> cloud-object-storage <plan> global
@@ -61,11 +61,11 @@ ibmcloud resource service-instance-create <instance-name> cloud-object-storage <
 ## Deleting a service instance
 {: #delete-instance}
 
-When a service instance is deleted, the data is not deleted immediately.  Instead, it is scheduled for reclamation (by default this is set to take 7 days), after which the data is irreversibly destroyed, and the bucket names will be made available for reuse. It is also possible to [restore a deleted resource](/docs/account?topic=account-resource-reclamation&interface=api#restore-resource-api) that has not yet been reclaimed.
+When a service instance is deleted, the data is not deleted immediately.  Instead, it is scheduled for reclamation (by default this is set to take 7 days), after which the data is irreversibly destroyed, and the bucket names are made available for reuse. You can also [restore a deleted resource](/docs/account?topic=account-resource-reclamation&interface=api#restore-resource-api) that has not yet been reclaimed.
 
-It is possible to check the status of a reclamation, as well as force or cancel a scheduled reclamation using the [the {{site.data.keyword.cloud}} Platform CLI](/docs/cli?topic=cli-ibmcloud_commands_resource#ibmcloud_resource_reclamations).
+You can check the status of a reclamation, and force or cancel a scheduled reclamation, by using the [{{site.data.keyword.cloud}} Platform CLI](/docs/cli?topic=cli-ibmcloud_commands_resource#ibmcloud_resource_reclamations).
 
-It is impossible to delete a Service Instance if there is a bucket with an active Immutable Object Storage policy or legal hold on any objects.  The policy will need to expire before the data can be deleted. It isn't possible to delete a Service Instance if there is a permanent retention policy in place.
+It is impossible to delete a Service Instance if there is a bucket with an active Immutable Object Storage policy or legal hold on any objects.  The policy must expire before the data can be deleted. It isn't possible to delete a Service Instance if there is a permanent retention policy in place.
 {: important}
 
 Currently, the reclamation can be scheduled only for instances of the {{site.data.keyword.cos_full_notm}} **Standard** and **One-Rate** plans.  The **Lite** plan is not eligible to participate.

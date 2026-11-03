@@ -55,15 +55,15 @@ A feature to unzip or decompress files is not part of the service. For large dat
 {: #faq-restore-object}
 {: faq}
 
-Archived objects must be restored before you can access them. While restoring, specify the time limit the objects should remain available before being re-archived. For details, see [archive-restore data](/docs/cloud-object-storage?topic=cloud-object-storage-archive).
+Archived objects must be restored before you can access them. While restoring, specify the time limit the objects should remain available before being re-archived. For details, see [archive-restore data](/docs/cloud-object-storage?topic=cloud-object-storage-archive).
 
-## Does an object in a bucket get overwritten if the same object name is used again in the same bucket?
+## Does an object in a bucket get overwritten if the same object name is used again in the same bucket?
 {: #faq-obj-overwrite}
 {: faq}
 
 Yes, the object is overwritten.
- 
-## Are files scanned for viruses, while being uploaded to COS?
+ 
+## Are files scanned for viruses, while being uploaded to {{site.data.keyword.cos_short}}?
 {: #faq-file-scan}
 {: faq}
 
@@ -85,4 +85,4 @@ Create a new set of credentials to access the restored resources.
 {: #faq-data-integrity}
 {: faq}
 
-{{site.data.keyword.cos_short}} supports object integrity and ensures that the payload is not altered during transit. 
+{{site.data.keyword.cos_short}} supports object integrity and ensures that the payload is not altered during transit. 

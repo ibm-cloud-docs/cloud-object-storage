@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: faq, frequently asked questions, sdk, sdk v1, sdk v2, migration, go, java, node.js, end of support
 
@@ -33,7 +33,7 @@ SDK v1 was built on top of the AWS SDK v1 architecture for each language. While 
 - **Older programming patterns** — The SDK relies on approaches like callbacks, mutable request objects, and session-based configuration, which are outdated compared to modern development practices.
 - **Limited async support** — Concurrent workloads required workarounds that the v1 architecture was not designed for.
 
-SDK v2 addresses these limitations and offers a modular, maintainable, and async-first design, while retaining all IBM COS capabilities. These benefits, combined with AWS having reached its v1 end-of-support and the general S3 ecosystem moving toward v2, make SDK v2 the natural path forward for IBM COS applications.
+SDK v2 addresses these limitations and offers a modular, maintainable, and async-first design, while retaining all {{site.data.keyword.cos_full_notm}} capabilities. These benefits, combined with AWS having reached its v1 end-of-support and the general S3 ecosystem moving toward v2, make SDK v2 the natural path forward for {{site.data.keyword.cos_full_notm}} applications.
 
 ## What are the improvements in v2?
 {: #faq-sdk-v2-improvements}
@@ -61,7 +61,7 @@ No. SDK v2 is not backward compatible with v1. Your application code must be upd
 {: #faq-sdk-data-impact}
 {: faq}
 
-No. Migration only touches your application code. Your IBM COS buckets, objects, access policies, retention configurations, and all stored data are completely unaffected. No data needs to be moved, copied, or recreated.
+No. Migration only touches your application code. Your {{site.data.keyword.cos_full_notm}} buckets, objects, access policies, retention configurations, and all stored data are completely unaffected. No data needs to be moved, copied, or recreated.
 
 ## What runtime or toolchain versions does v2 require?
 {: #faq-sdk-runtime-requirements}
@@ -103,7 +103,7 @@ The following resources are available:
    - [IBM COS SDK for Go - Migration Guide](https://github.com/IBM/ibm-cos-sdk-go-v2/blob/main/MIGRATION_GUIDE_V2.md){: external}
    - [IBM COS SDK for Java - Migration Guide](https://github.com/IBM/ibm-cos-sdk-java-v2/blob/main/MIGRATION_GUIDE_V2.md){: external}
    - [IBM COS SDK for Node.js - Migration Guide](https://github.com/IBM/ibm-cos-sdk-js-v2/blob/main/MIGRATION_GUIDE_V2.md){: external}
-- **SDK documentation** — [Getting started with the IBM COS SDKs](/docs/cloud-object-storage?topic=cloud-object-storage-sdk-gs)
+- **SDK documentation** — [Getting started with the {{site.data.keyword.cos_full_notm}} SDKs](/docs/cloud-object-storage?topic=cloud-object-storage-sdk-gs)
 - **SDK GitHub repositories** — Open an issue against the respective v2 repository for defects or questions not covered by the migration guide:
    - [IBM COS SDK for Go - Issues](https://github.com/IBM/ibm-cos-sdk-go-v2/issues){: external}
    - [IBM COS SDK for Java - Issues](https://github.com/IBM/ibm-cos-sdk-java-v2/issues){: external}
@@ -262,7 +262,7 @@ Example output:
 {: #faq-sdk-user-agent}
 {: faq}
 
-Yes. Both SDK versions embed their identity and version number in the `User-Agent` and `x-amz-user-agent` HTTP headers that are sent with every request to IBM COS.
+Yes. Both SDK versions embed their identity and version number in the `User-Agent` and `x-amz-user-agent` HTTP headers that are sent with every request to {{site.data.keyword.cos_full_notm}}.
 
 | SDK | v1 `User-Agent` contains | v2 `User-Agent` contains |
 | --- | --- | --- |
@@ -271,7 +271,7 @@ Yes. Both SDK versions embed their identity and version number in the `User-Agen
 | Java | `ibm-cos-java-sdk/<version>` | `ibm-cos-sdk-java-v2/<version>` |
 {: caption="User-Agent header values by SDK version" caption-side="bottom"}
 
-Look for the `User-Agent` header on outbound requests to your COS endpoint — the SDK version is clearly visible.
+Look for the `User-Agent` header on outbound requests to your {{site.data.keyword.cos_short}} endpoint — the SDK version is clearly visible.
 
 ## How can I quickly audit code to identify which SDK version it is using?
 {: #faq-sdk-code-audit}

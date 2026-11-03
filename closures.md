@@ -34,7 +34,7 @@ To identify your impacted resources, take advantage of special offers, or learn 
 
 To avoid any disruption to your service, please complete the following steps **before any announced deadlines**:
 
-1. Identify your buckets in the data centers that are set to close through viewing your COS UI buckets page. Also, [Extended listing](/docs/cloud-object-storage?topic=cloud-object-storage-compatibility-api-bucket-operations#compatibility-api-list-buckets-extended) can be used for this purpose, as it will return 'LocationConstraint' values that indicate the location in addition to the storage class of a bucket. For more information, contact the Client Success team [Live chat](https://www.ibm.com/solutions/cloud-data-centers){: external}.
+1. Identify your buckets in the data centers that are set to close through viewing your {{site.data.keyword.cos_short}} UI buckets page. Also, [Extended listing](/docs/cloud-object-storage?topic=cloud-object-storage-compatibility-api-bucket-operations#compatibility-api-list-buckets-extended) can be used for this purpose, as it returns 'LocationConstraint' values that indicate the location in addition to the storage class of a bucket. For more information, contact the Client Success team [Live chat](https://www.ibm.com/solutions/cloud-data-centers){: external}.
 2. Migrate your data to the new destination bucket [using `Rclone`](/docs/cloud-object-storage?topic=cloud-object-storage-region-copy).
 3. To avoid being double billed for data in your old and new buckets, [empty your old buckets](/docs/cloud-object-storage?topic=cloud-object-storage-deleting-multiple-objects-patterns) and delete them.
 
@@ -43,6 +43,6 @@ To avoid any disruption to your service, please complete the following steps **b
 
 You can use the IBM Cloud CLI to identify buckets located in a given location.
 
-1. First, ensure you have both the [IBM Cloud CLI](/docs/cli) and [COS plug-in](/docs/cli?topic=cli-plug-ins) installed.
+1. First, ensure you have both the [IBM Cloud CLI](/docs/cli) and [{{site.data.keyword.cos_short}} plug-in](/docs/cli?topic=cli-plug-ins) installed.
 2. After you are logged into the CLI, you can use the `ibmcloud cos buckets-extended` command to list all of the buckets in a given instance.
-3. You can filter the results using `grep`. For example, `ibmcloud cos buckets-extended | grep mon01` will return all buckets that are located in the `mon01` single data center.
+3. You can filter the results using `grep`. For example, `ibmcloud cos buckets-extended | grep mon01` returns all buckets that are located in the `mon01` single data center.

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: bucket, vault, management, restore
 
@@ -59,17 +59,17 @@ Element                    | Description
 
 
 
-A restore operation will write all the current-versions of objects, including Delete Markers, at the requested restore point-in-time to the target bucket. Restored objects will have the same versionId, LastModifiedTime and Etag as on the source bucket. The most recent object-tags for a version will also be restored. Note that Backup only stores the most recent set of object-tags, meaning that the object-tags on restored objects may not correspond with the tag-set on the object at the requested point-in-time. Rather, they will correspond to the latest object-tags present on the source bucket.
+A restore operation writes all the current-versions of objects, including Delete Markers, at the requested restore point-in-time to the target bucket. Restored objects have the same versionId, LastModifiedTime and Etag as on the source bucket. The most recent object-tags for a version are also restored. Note that Backup only stores the most recent set of object-tags, meaning that the object-tags on restored objects may not correspond with the tag-set on the object at the requested point-in-time. Rather, they correspond to the latest object-tags present on the source bucket.
 
 An "in_place" restore is a non-destructive restore operation that syncs object versions to the target bucket without deleting any object versions that may already exist on the target bucket. If an object is being restored to a bucket where an object with the same name already exists, then the restored object is written into versioning history based on the LastModifiedTime of the restored object. This means that restored object versions may not be written as current-versions.
 
-S3 object GET and HEAD requests for objects written to the target bucket via restore shall respond with `x-ibm-backup-restore-time=<timestamp>` and `x-ibm-backup-restore-id=<restore_id>` headers that report the time at which the object was restored to the bucket, and the UUID of the restore operation that it was a part of. Objects written to the target bucket will inherit whatever default encryption or object-lock state that is set on the target bucket.
+S3 object GET and HEAD requests for objects written to the target bucket by a restore operation respond with `x-ibm-backup-restore-time=<timestamp>` and `x-ibm-backup-restore-id=<restore_id>` headers that report the time at which the object was restored to the bucket, and the UUID of the restore operation that it was a part of. Objects written to the target bucket inherit whatever default encryption or object-lock state that is set on the target bucket.
 
 ## Monitoring restore
 
 {: #bvm-restore-monitor}
 
-Once a restore is initiated, {{site.data.keyword.cos_full_notm}} will begin the process of syncing the required objects to the target bucket. Because the number of objects to be synced may be large, restore operations may require several hours to complete. You can can monitor the progress of a restore operation using the `GET Restore request` on the `BackupVault`. This request responds with a `restore_status` field that can take the following values:
+After a restore is initiated, {{site.data.keyword.cos_full_notm}} begins the process of syncing the required objects to the target bucket. Because the number of objects to be synced may be large, restore operations may require several hours to complete. You can can monitor the progress of a restore operation using the `GET Restore request` on the `BackupVault`. This request responds with a `restore_status` field that can take the following values:
 
 
 Value           | Description

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2024
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: data,portability
 
@@ -46,7 +46,7 @@ Further, more detailed information and examples for commands to extract your inf
 
 Moreover {{site.data.keyword.cos_full_notm}} provides mechanisms to export settings and configuration used to process the customer's content.
 
-- [COS Resource Configuration API](/docs/apis/cos/cos-configuration) details bucket configuration.
+- [{{site.data.keyword.cos_short}} Resource Configuration API](/docs/apis/cos/cos-configuration) details bucket configuration.
 
 ## Exported data formats
 {: #data-portability-data-formats}

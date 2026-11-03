@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: object storage, node, javascript, sdk
 
@@ -17,7 +17,7 @@ subcollection: cloud-object-storage
 {: #node}
 
 End-of-Support on Aug. 6, 2027.
-The {{site.data.keyword.cos_full}} (COS) SDK v1 will reach end-of-support on Aug. 6, 2027. After this date, it will no longer receive updates, security fixes, or new releases. We recommend migrating to the [{{site.data.keyword.cos_full_notm}} SDK Node.js v2](/docs/cloud-object-storage?topic=cloud-object-storage-node-v2), which provides improved performance, enhanced security, modern APIs, and continued support from IBM.
+The {{site.data.keyword.cos_full}} (COS) SDK v1 reaches end-of-support on Aug. 6, 2027. After this date, it no longer receives updates, security fixes, or new releases. We recommend migrating to the [{{site.data.keyword.cos_full_notm}} SDK Node.js v2](/docs/cloud-object-storage?topic=cloud-object-storage-node-v2), which provides improved performance, enhanced security, modern APIs, and continued support from IBM.
 {: deprecated}
 
 Use the {{site.data.keyword.cos_full}} SDK for Node.js to install the SDK, create clients, and manage buckets, objects, Key Protect, and archive rules.
@@ -48,9 +48,9 @@ To run the SDK, you need **Node 4.x+**.
 ### Creating a client and sourcing credentials
 {: #node-gs-credentials}
 
-To connect to COS, a client is created and configured by providing credential information (API Key, Service Instance ID, and IBM Authentication Endpoint). These values can also be automatically sourced from a credentials file or from environment variables.
+To connect to {{site.data.keyword.cos_short}}, a client is created and configured by providing credential information (API Key, Service Instance ID, and IBM Authentication Endpoint). These values can also be automatically sourced from a credentials file or from environment variables.
 
-After generating a [Service Credential](/docs/cloud-object-storage?topic=cloud-object-storage-service-credentials), the resulting JSON document can be saved to `~/.bluemix/cos_credentials`. The SDK will automatically source credentials from this file unless other credentials are explicitly set during client creation. If the `cos_credentials` file contains HMAC keys the client authenticates with a signature, otherwise the client uses the provided API key to authenticate with a bearer token.
+After generating a [Service Credential](/docs/cloud-object-storage?topic=cloud-object-storage-service-credentials), the resulting JSON document can be saved to `~/.bluemix/cos_credentials`. The SDK automatically sources credentials from this file unless other credentials are explicitly set during client creation. If the `cos_credentials` file contains HMAC keys the client authenticates with a signature, otherwise the client uses the provided API key to authenticate with a bearer token.
 
 The `default` section heading specifies a default profile and associated values for credentials. You can create more profiles in the same shared configuration file, each with its own credential information. The following example shows a configuration file with the default profile:
 ```
@@ -1042,7 +1042,7 @@ function createBucket(bucketName) {
 {: codeblock}
 {: javascript}
 
-### Put object lock configuration with compliance mode on COS bucket (Coming soon)
+### Put object lock configuration with compliance mode on {{site.data.keyword.cos_short}} bucket (Coming soon)
 {: #node-examples-create-bucket}
 
 ```javascript
@@ -1066,7 +1066,7 @@ function putObjectLockConfigurationOnBucket(bucketName) {
 {: codeblock}
 {: javascript}
 
-### Put object lock configuration with governance mode on COS bucket (Coming soon)
+### Put object lock configuration with governance mode on {{site.data.keyword.cos_short}} bucket (Coming soon)
 {: #node-examples-put-configuration-governance}
 
 ```javascript
@@ -1090,7 +1090,7 @@ function putObjectLockConfigurationWithGovernanceModeOnBucket(bucketName) {
 {: codeblock}
 {: javascript}
 
-### Get object lock configuration on COS bucket (Coming soon)
+### Get object lock configuration on {{site.data.keyword.cos_short}} bucket (Coming soon)
 {: #node-examples-get-configuration-ol}
 
 ```javascript
@@ -1113,7 +1113,7 @@ function getObjectLockConfigurationonBucket(bucketName) {
 
 
 
-### Upload an object with governance mode to COS bucket (Coming soon)
+### Upload an object with governance mode to {{site.data.keyword.cos_short}} bucket (Coming soon)
 {: #node-examples-create-governance-object}
 
 ```javascript
@@ -1279,7 +1279,7 @@ function deleteObjectWithGovernanceMode(bucketName,keyName) {
 ## Using Key Protect
 {: #node-examples-kp}
 
-Key Protect can be added to a storage bucket to manage encryption keys. All data is encrypted in IBM COS, but Key Protect provides a service for generating, rotating, and controlling access to encryption keys using a centralized service.
+Key Protect can be added to a storage bucket to manage encryption keys. All data is encrypted in {{site.data.keyword.cos_full_notm}}, but Key Protect provides a service for generating, rotating, and controlling access to encryption keys using a centralized service.
 
 ### Before You Begin
 {: #node-examples-kp-prereqs}
@@ -1295,7 +1295,7 @@ The following items are necessary to create a bucket with Key-Protect enabled:
 1. Retrieve the [instance ID](/docs/key-protect?topic=key-protect-retrieve-instance-ID#retrieve-instance-ID) for your Key Protect service
 2. Use the [Key Protect API](/docs/key-protect?topic=key-protect-set-up-api#set-up-api) to retrieve all your [available keys](/docs/apis/key-protect)
     * You can either use `curl` commands or an API REST Client such as [Postman](/docs/cloud-object-storage?topic=cloud-object-storage-postman) to access the [Key Protect API](/docs/key-protect?topic=key-protect-set-up-api#set-up-api).
-3. Retrieve the CRN of the root key you will use to enabled Key Protect on the your bucket. The CRN will look similar to below:
+3. Retrieve the CRN of the root key that you use to enable Key Protect on your bucket. The CRN looks similar to the following example:
 
 `crn:v1:bluemix:public:kms:us-south:a/3d624cd74a0dea86ed8efe3101341742:90b6a1db-0fe1-4fe9-b91e-962c327df531:key:0bg3e33e-a866-50f2-b715-5cba2bc93234`
 
@@ -1574,7 +1574,7 @@ function updateMetadataCopy(bucketName, itemName, metaValue) {
 ### Add a protection configuration to an existing bucket
 {: #node-examples-immutable-add}
 
-Objects written to a protected bucket cannot be deleted until the protection period has expired and all legal holds on the object are removed. The bucket's default retention value is given to an object unless an object specific value is provided when the object is created. Objects in protected buckets that are no longer under retention (retention period has expired and the object does not have any legal holds), when overwritten, will again come under retention. The new retention period can be provided as part of the object overwrite request or the default retention time of the bucket will be given to the object.
+Objects written to a protected bucket cannot be deleted until the protection period has expired and all legal holds on the object are removed. The bucket's default retention value is given to an object unless an object specific value is provided when the object is created. Objects in protected buckets that are no longer under retention (retention period has expired and the object does not have any legal holds), when overwritten, come under retention again. The new retention period can be provided as part of the object overwrite request or the default retention time of the bucket is given to the object.
 
 The minimum and maximum supported values for the retention period settings `MinimumRetention`, `DefaultRetention`, and `MaximumRetention` are 0 days and 365243 days (1000 years) respectively.
 
@@ -1626,12 +1626,12 @@ function getProtectionConfigurationOnBucket(bucketName) {
 ### Upload a protected object
 {: #node-examples-immutable-upload}
 
-Objects in protected buckets that are no longer under retention (retention period has expired and the object does not have any legal holds), when overwritten, will again come under retention. The new retention period can be provided as part of the object overwrite request or the default retention time of the bucket will be given to the object.
+Objects in protected buckets that are no longer under retention (retention period has expired and the object does not have any legal holds), when overwritten, come under retention again. The new retention period can be provided as part of the object overwrite request or the default retention time of the bucket is given to the object.
 
 |Value	| Type	| Description |
 | --- | --- | --- |
-|`Retention-Period` | Non-negative integer (seconds) | Retention period to store on the object in seconds. The object can be neither overwritten nor deleted until the amount of time specified in the retention period has elapsed. If this field and `Retention-Expiration-Date` are specified a `400`  error is returned. If neither is specified the bucket's `DefaultRetention` period will be used. Zero (`0`) is a legal value assuming the bucket's minimum retention period is also `0`. |
-| `Retention-expiration-date` | Date (ISO 8601 Format) | Date on which it will be legal to delete or modify the object. You can only specify this or the Retention-Period header. If both are specified a `400`  error will be returned. If neither is specified the bucket's DefaultRetention period will be used. |
+|`Retention-Period` | Non-negative integer (seconds) | Retention period to store on the object in seconds. The object can be neither overwritten nor deleted until the amount of time specified in the retention period has elapsed. If this field and `Retention-Expiration-Date` are specified a `400`  error is returned. If neither is specified the bucket's `DefaultRetention` period is used. Zero (`0`) is a legal value assuming the bucket's minimum retention period is also `0`. |
+| `Retention-expiration-date` | Date (ISO 8601 Format) | Date on which it is legal to delete or modify the object. You can only specify this or the Retention-Period header. If both are specified a `400`  error is returned. If neither is specified the bucket's DefaultRetention period is used. |
 | `Retention-legal-hold-id` | string | A single legal hold to apply to the object. A legal hold is a Y character long string. The object cannot be overwritten or deleted until all legal holds associated with the object are removed. |
 
 ```js
@@ -1676,9 +1676,9 @@ function copyProtectedObject(sourceBucketName, sourceObjectName, destinationBuck
 The object can support 100 legal holds:
 
 *  A legal hold identifier is a string of maximum length 64 characters and a minimum length of 1 character. Valid characters are letters, numbers, `!`, `_`, `.`, `*`, `(`, `)`, `-` and `'`.
-* If the addition of the given legal hold exceeds 100 total legal holds on the object, the new legal hold will not be added, a `400` error will be returned.
-* If an identifier is too long it will not be added to the object and a `400` error is returned.
-* If an identifier contains invalid characters, it will not be added to the object and a `400` error is returned.
+* If the addition of the given legal hold exceeds 100 total legal holds on the object, the new legal hold is not added, and a `400` error is returned.
+* If an identifier is too long it is not added to the object, and a `400` error is returned.
+* If an identifier contains invalid characters, it is not added to the object, and a `400` error is returned.
 * If an identifier is already in use on an object, the existing legal hold is not modified and the response indicates the identifier was already in use with a `409` error.
 * If an object does not have retention period metadata, a `400` error is returned and adding or removing a legal hold is not allowed.
 
@@ -1731,7 +1731,7 @@ The retention expansion value is set in one of three ways:
 
 The current retention period stored in the object metadata is either increased by the given additional time or replaced with the new value, depending on the parameter that is set in the `extendRetention` request. In all cases, the extend retention parameter is checked against the current retention period and the extended parameter is only accepted if the updated retention period is greater than the current retention period.
 
-Objects in protected buckets that are no longer under retention (retention period has expired and the object does not have any legal holds), when overwritten, will again come under retention. The new retention period can be provided as part of the object overwrite request or the default retention time of the bucket will be given to the object.
+Objects in protected buckets that are no longer under retention (retention period has expired and the object does not have any legal holds), when overwritten, come under retention again. The new retention period can be provided as part of the object overwrite request or the default retention time of the bucket is given to the object.
 
 ```js
 function extendRetentionPeriodOnObject(bucketName, objectName, additionalSeconds) {

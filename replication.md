@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: data, replication, loss prevention, iam, activity tracker, disaster recovery, versioning, key protect, accounts, buckets
 
@@ -64,18 +64,18 @@ To replicate objects between buckets in the same IBM account, do the following:
 1. Look for **Bucket replication** and click the **Setup replication** button.
 1. Select **Replication source** and click **Next**.
 1. Select the instance and bucket from the drop-down menus.  Alternatively, toggle the radio button to **No** and paste in the CRN of the target bucket.
-1. Click on the **Check permissions** button.
+1. Click the **Check permissions** button.
 
 Now, you'll need to grant the source bucket `Writer` permissions on the target bucket. There are several ways to do this, but the easiest is to use the IBM Cloud Shell and the IBM Cloud CLI.
 
 1. Open an IBM Cloud Shell in a new window or tab.
 1. Copy the IBM Cloud CLI command shown in the Object storage console, and paste it into the new shell.
-1. Return to the bucket configuration window or tab, and click on the **Check permissions** button again.
+1. Return to the bucket configuration window or tab, and click the **Check permissions** button again.
 
 Now you'll create a replication rule.
 
 1. Ensure the rule status radio button is set to **Enabled**.
-1. Give the rule a name and a priority, as well as any prefix or tag filters that will limit the objects subject to the replication rule.
+1. Give the rule a name and a priority, as well as any prefix or tag filters that limit the objects subject to the replication rule.
 1. Click **Done**.
 
 ## Using different IBM accounts
@@ -88,7 +88,7 @@ To replicate objects between buckets in different IBM accounts, do the following
 1. Using the IBM Cloud UI of the destination account, click **Manage**>**Access(IAM)**.
 1. Click **Authentication** in the left panel.
 1. Click **Create** to create a new IAM policy.
-1. Grant a service authorization page configuration. This is the page where you will land after creating a new IAM policy.
+1. Grant a service authorization page configuration. This is the page where you land after creating a new IAM policy.
 1. Select **Another account** and provide the Account ID of the source account.
 1. Provide service access as **Cloud Object Storage**.
 1. In the Scope of Access, select **Specific Resources**.
@@ -113,18 +113,18 @@ To replicate objects between buckets in different IBM accounts, do the following
 ## What is replicated?
 {: #replication-what-objects}
 
-New objects created via `CopyObject`, `PutObject`, or `CompleteMultipartUpload` will be replicated from the source bucket to the target bucket. The replicated objects will inherit the following metadata fields from the source object: `Etag`, `Last Modified Time`, `Version ID`, `user-attributes`, and `Tags`.
+New objects created by using `CopyObject`, `PutObject`, or `CompleteMultipartUpload` are replicated from the source bucket to the target bucket. The replicated objects inherit the following metadata fields from the source object: `Etag`, `Last Modified Time`, `Version ID`, `user-attributes`, and `Tags`.
 
-Delete markers will be replicated if configured by the replication policy.
+Delete markers are replicated if configured by the replication policy.
 
-Updates to a version's tags will be replicated from the source bucket to the target bucket.
+Updates to a version's tags are replicated from the source bucket to the target bucket.
 
 The following are not replicated:
 
 - Actions initiated by lifecycle events
 - Objects written directly to archive
 - Objects restored from an archive tier
-- Objects encrypted via SSE-C
+- Objects encrypted by using SSE-C
 - Object ACLs
 
 ## Using replication for business continuity and disaster recovery
@@ -146,9 +146,9 @@ While IBM Cloud Object Storage provides strong consistency for all data IO opera
 ## Failure Handling
 {: #replication-failures}
 
-Replication failures can occur due to many reasons, including (but not limited to) bucket misconfigurations, service outages, user interactions with the destination bucket, etc. 
+Replication failures can occur due to many reasons, including (but not limited to) bucket misconfigurations, service outages, and user interactions with the destination bucket. 
 
-COS has built-in resiliency to handle replication failures. When a failure occurs, COS can retry it for up to 30 days. The retry frequency can vary depending on the nature of the failure. For example, failures caused by rare IO errors may be retried within hours, whereas failures due to user bucket misconfigurations may be retried once per day. If a failure is not resolved within 30 days, it is no longer retried automatically by the system. All long-term failures are listable via [_ListBucketReplicationFailures_](#replication-apis-list-failures).
+{{site.data.keyword.cos_short}} has built-in resiliency to handle replication failures. When a failure occurs, {{site.data.keyword.cos_short}} can retry it for up to 30 days. The retry frequency can vary depending on the nature of the failure. For example, failures caused by rare IO errors may be retried within hours, whereas failures due to user bucket misconfigurations may be retried once per day. If a failure is not resolved within 30 days, it is no longer retried automatically by the system. All long-term failures are listable by using [_ListBucketReplicationFailures_](#replication-apis-list-failures).
 
 If you wish to retry "stale" failures that lasted more than 30 days, you can trigger a retry by using the [_PutBucketReplicationFailureReattempt_](#replication-apis-failure-reattempt).
 
@@ -162,13 +162,13 @@ In the `ListBucketReplicationFailures` API response, `SyncFailureCause` is provi
 | Cause                                          | Explanation                    |
 |------------------------------------------------|--------------------------------|
 | Versioning disabled on destination bucket | Versioning is not enabled on the destination bucket. User likely suspended versioning after replication was configured.  |
-| Replication operation not authorized on target bucket | The COS service is not authorized to modify the target bucket on behalf of the user. Check if service-to-service authorization still exists between the source and target bucket resources in IAM. |
+| Replication operation not authorized on target bucket | The {{site.data.keyword.cos_short}} service is not authorized to modify the target bucket on behalf of the user. Check if service-to-service authorization still exists between the source and target bucket resources in IAM. |
 | Remote bucket not found | Destination bucket could not be located. User may have deleted the destination bucket. Check if the destination bucket still exists. |
 | Source/Remote bucket not found or is disabled | The bucket is not found or is in unusable state. Check if bucket still exists. If it does, contact customer support. |
-| Destination object not found | Attempted to replicate a metadata change (e.g. tag/object lock), but the target object does not exist. User has likely deleted the object on the destination bucket before the change could be replicated. |
+| Destination object not found | Attempted to replicate a metadata change (for example, tag/object lock), but the target object does not exist. User has likely deleted the object on the destination bucket before the change could be replicated. |
 | Local object not found | Source object was not found when attempting replication. User has likely deleted the source object shortly after writing/modifying it. |
 | Object lock is not enabled on the destination bucket | Attempted to replicate Object Lock settings on an object, but the destination bucket did not have Object Lock enabled. |
-| The encryption key is either not active or deleted | COS attempted to retrieve the encryption key from Key Protect (source bucket has SSE-KP/SSE-HPCS configured) but key was deleted. |
+| The encryption key is either not active or deleted | {{site.data.keyword.cos_short}} attempted to retrieve the encryption key from Key Protect (source bucket has SSE-KP/SSE-HPCS configured) but key was deleted. |
 | The KMS instance endpoint information missing | Could not retrieve Key Management Service endpoint required to read the encryption key. If error persists, contact customer support. |
 | Insufficient permissions to lookup KMS endpoint information | Source bucket resource does not have permissions to query Key Management Service endpoint required to read the encryption key. Inspect your IAM service-to-service authorization policy. |
 | Internal error | Various internal issues preventing replication. Contact customer support. |
@@ -210,10 +210,10 @@ Replication generates additional events.
 | cloud-object-storage.bucket-replication.delete          | Source bucket      | When user makes `DeleteBucketReplication` API request                           |
 | cloud-object-storage.bucket-replication-failures.list   | Source bucket      | When user makes `ListBucketReplicationFailures` API request                     |
 | cloud-object-storage.bucket-replication-failures.update | Source bucket      | When user makes `PutReplicationFailureReattempt` API request                    |
-| cloud-object-storage.object-replication.sync            | Source bucket      | When COS replicates an object from the source bucket                            |
-| cloud-object-storage.object-replication.create          | Target bucket      | When COS creates a new replica version on the target bucket                     |
-| cloud-object-storage.object-replication.update          | Target bucket      | When COS replicates metadata update on an existing replica on the target bucket |
-| cloud-object-storage.object-replication.delete          | Target bucket      | When COS replicates a delete marker on the target bucket                        |
+| cloud-object-storage.object-replication.sync            | Source bucket      | When {{site.data.keyword.cos_short}} replicates an object from the source bucket                            |
+| cloud-object-storage.object-replication.create          | Target bucket      | When {{site.data.keyword.cos_short}} creates a new replica version on the target bucket                     |
+| cloud-object-storage.object-replication.update          | Target bucket      | When {{site.data.keyword.cos_short}} replicates metadata update on an existing replica on the target bucket |
+| cloud-object-storage.object-replication.delete          | Target bucket      | When {{site.data.keyword.cos_short}} replicates a delete marker on the target bucket                        |
 {: caption=""}
 
 
@@ -275,17 +275,17 @@ Versioning is mandatory to enable replication. After you [enable versioning](/do
 ### Object Lock
 {: #replication-interactions-object-lock}
 
-Object Lock may be enabled on buckets with Replication. When source objects are created with Object Lock (retention and/or legal hold), or if Object Lock is updated on existing objects, it will be replicated to the destination.
+Object Lock may be enabled on buckets with Replication. When source objects are created with Object Lock (retention and/or legal hold), or if Object Lock is updated on existing objects, it is replicated to the destination.
 
-Object Lock can only be replicated if Object Lock is enabled on the destination bucket. Therefore, it is recommended that you enable Object Lock on the destination bucket if it is enabled on the source bucket.
+Object Lock can only be replicated if Object Lock is enabled on the destination bucket. Therefore, enable Object Lock on the destination bucket if it is enabled on the source bucket.
 
 Below table outlines the behavior when source and destination buckets have varying Object Lock configurations:
 
 | Source Object Lock | Destination Object Lock | Behavior |
 |-|-|-|
-| Enabled | Enabled | All Object Lock states from source will be replicated to destination.<br/><br/>If source object is created without Object Lock, destination bucket's default retention may be applied to the replica.<br/><br/>Object lock replication follows all S3 Object Lock restrictions. For example, it can never shorten the retention period on the replica in _compliance_ mode if the user has independently made changes on the destination. |
-| Disabled | Enabled | Source objects cannot have Object Lock, therefore Object Lock states will never propagate from source to destination.<br/>If destination bucket has default retention set, it will be applied to new replicas that are created. |
-| Enabled | Disabled | Source objects created with Object Lock will fail to be replicated. These failures are [retried](#replication-failures) by COS and can be replicated once Object Lock is enabled on the destination bucket. Any Object lock retention / legal hold updates on existing objects also cannot be replicated until Object Lock is enabled on destination.<br/><br/>Source objects created without Object Lock can still be replicated. |
+| Enabled | Enabled | All Object Lock states from source are replicated to destination.<br/><br/>If source object is created without Object Lock, destination bucket's default retention may be applied to the replica.<br/><br/>Object lock replication follows all S3 Object Lock restrictions. For example, it can never shorten the retention period on the replica in _compliance_ mode if the user has independently made changes on the destination. |
+| Disabled | Enabled | Source objects cannot have Object Lock, therefore Object Lock states never propagate from source to destination.<br/>If destination bucket has default retention set, it is applied to new replicas that are created. |
+| Enabled | Disabled | Source objects created with Object Lock fail to be replicated. These failures are [retried](#replication-failures) by {{site.data.keyword.cos_short}} and can be replicated once Object Lock is enabled on the destination bucket. Any Object lock retention / legal hold updates on existing objects also cannot be replicated until Object Lock is enabled on destination.<br/><br/>Source objects created without Object Lock can still be replicated. |
 {: caption=""}
 
 
@@ -293,12 +293,12 @@ Below table outlines the behavior when source and destination buckets have varyi
 ### Key Protect encryption
 {: #replication-interactions-kp}
 
-Source objects will be [encrypted using the root key](/docs/key-protect?topic=key-protect-about) of the source bucket, and replicas are encrypted using the root key of the target bucket.
+Source objects are [encrypted using the root key](/docs/key-protect?topic=key-protect-about) of the source bucket, and replicas are encrypted using the root key of the target bucket.
 
 ### Lifecycle configurations
 {: #replication-interactions-lifecycle}
 
-If a [lifecycle policy is enabled](/docs/cloud-object-storage?topic=cloud-object-storage-expiry#expiry-rules-attributes) on a target bucket, the lifecycle actions will be based on the original creation time of the object at the source, not the time that the replica becomes available in the target bucket.
+If a [lifecycle policy is enabled](/docs/cloud-object-storage?topic=cloud-object-storage-expiry#expiry-rules-attributes) on a target bucket, the lifecycle actions are based on the original creation time of the object at the source, not the time that the replica becomes available in the target bucket.
 
 ### Immutable Object Storage
 {: #replication-interactions-worm}
@@ -310,19 +310,19 @@ Using retention policies is impossible on a bucket with [versioning enabled](/do
 
 Buckets using [legacy firewalls to restrict access based on IP addresses](/docs/cloud-object-storage?topic=cloud-object-storage-setting-a-firewall#firewall-legacy-about) are not able to use replication, as the background services that replicate the objects do not have fixed IP addresses and can not pass the firewall.
 
-It is recommended to instead [use context-based restrictions](/docs/cloud-object-storage?topic=cloud-object-storage-setting-a-firewall#setting-cbr) for controlling access based on network information.
+Instead, [use context-based restrictions](/docs/cloud-object-storage?topic=cloud-object-storage-setting-a-firewall#setting-cbr) for controlling access based on network information.
 
 ### Code Engine
 {: #replication-interactions-code-engine}
 
-Configuring replication does not provide a trigger for Code Engine events at this time, but object writes and deletes will create `Object:Write` and `Object:Delete` notifications for both the source and target buckets.  These events are annotated with a `notifications.replication_type` field that indicates if the event triggered a sync, or was triggered by a sync.
+Configuring replication does not provide a trigger for Code Engine events at this time, but object writes and deletes create `Object:Write` and `Object:Delete` notifications for both the source and target buckets.  These events are annotated with a `notifications.replication_type` field that indicates if the event triggered a sync, or was triggered by a sync.
 
 ## Replicating existing objects
 {: #replication-existing}
 
 A replication rule can only act on objects that are written _after_ the rule is configured and applied to a bucket.  If there are existing objects in a bucket that should be replicated, the replication processes needs to be made aware of the existence of the objects. This can be easily accomplished by using the `PUT copy` operation to copy objects onto themselves.
 
-This process will reset some object metadata, including creation timestamps.  This will impact lifecycle policies and any other services that use creation or modification timestamps (such as content delivery networks).  Ensure that any disruptions that may arise from resetting object metadata are dealt with appropriately.
+This process resets some object metadata, including creation timestamps.  This impacts lifecycle policies and any other services that use creation or modification timestamps (such as content delivery networks).  Ensure that any disruptions that may arise from resetting object metadata are dealt with appropriately.
 {: important}
 
 The process involves:
@@ -330,7 +330,7 @@ The process involves:
 1. Creating a list of all the objects in a bucket that should be subject to replication rules,
 2. Iterating over that list, performing a `PUT copy` operation on each object with the source being identical to the target of the request.
 
-This example will only replicate the new version of the object created by the `PUT copy` request.  In order to replicate all versions of the object, it would be necessary to copy each individual version as well.
+This example replicates only the new version of the object created by the `PUT copy` request.  To replicate all versions of the object, it would be necessary to copy each individual version as well.
 {: note}
 
 The following example is written in Python, but the algorithm could be applied in any programming language or context.
@@ -395,7 +395,7 @@ The following examples are shown using cURL for ease of use. Environment variabl
 ### Enable replication on a bucket
 {: #replication-apis-enable}
 
-The replication configuration is provided as XML in the body of the request.  New requests will overwrite any existing replication rules that are present on the bucket.
+The replication configuration is provided as XML in the body of the request.  New requests overwrite any existing replication rules that are present on the bucket.
 
 A replication configuration must include at least one rule, and can contain a maximum of 1,000. Each rule identifies a subset of objects to replicate by filtering the objects in the source bucket. To choose additional subsets of objects to replicate, add a rule for each subset.
 
@@ -424,7 +424,7 @@ The body of the request must contain an XML block with the following schema:
 | `ID`                       | String    | None                                                                           | `Rule`                     | Must consist of (`a-z,A-Z0-9`) and the following symbols: `!` `_` `.` `*` `'` `(` `)` `-`                                                                                                                                                                                                                                                                                                        |
 | `Destination`              | Container | `Bucket`                                                                       | `Rule`                     | Limit 1.                                                                                                                                                                                                                                                                                                                                                                                          |
 | `Bucket`                   | String    | None                                                                           | `Destination`              | The CRN of the target bucket.                                                                                                                                                                                                                                                                                                                                                                |
-| `Priority`                 | Integer   | None                                                                           | `Rule`                     | A priority is associated with each rule. There may be cases where multiple rules may be applicable to an object that is uploaded. In these situations, object storage will apply the applicable rule with the higher priority when replicating that object. Thus only a single replication rule can be applied to any object, irrespective of how many rules in the replication policy may be a match for the object. Note that the higher the number, the higher the priority. |
+| `Priority`                 | Integer   | None                                                                           | `Rule`                     | A priority is associated with each rule. There may be cases where multiple rules may be applicable to an object that is uploaded. In these situations, object storage applies the applicable rule with the higher priority when replicating that object. Thus only a single replication rule can be applied to any object, irrespective of how many rules in the replication policy may be a match for the object. Note that the higher the number, the higher the priority. |
 | `Status`                   | String    | None                                                                           | `Rule`                     | Specifies whether the rule is enabled. Valid values are `Enabled` or `Disabled`.                                                                                                                                                                                                                                                                                                                  |
 | `DeleteMarkerReplication`  | Container | `Status`                                                                       | `Rule`                     | Limit 1.                                                                                                                                                                                                                                                                                                                                                                                          |
 | `Status`                   | String    | None                                                                           | `DeleteMarkerReplication`   | Specifies whether Object storage replicates delete markers.  Valid values are `Enabled` or `Disabled`.                                                                                                                                                                                                                                                                                            |
@@ -436,7 +436,7 @@ The body of the request must contain an XML block with the following schema:
 | `Value`                    | String    | None                                                                           | `Tag`                      | The tag value.                                                                                                                                                                                                                                                                                                                                                                                    |
 {: caption=""}
 
-This example will replicate any new objects, but will not replicate delete markers.
+This example replicates any new objects but does not replicate delete markers.
 
 ```sh
 curl -X "PUT" "https://$BUCKET.s3.$REGION.cloud-object-storage.appdomain.cloud/?replication" \
@@ -459,16 +459,16 @@ curl -X "PUT" "https://$BUCKET.s3.$REGION.cloud-object-storage.appdomain.cloud/?
           </ReplicationConfiguration>'
 ```
 
-This example will replicate any objects with a key (name) that begin with `project_a/` to the bucket identified with `$DESTINATION_CRN_A`, and any objects with a key (name) that begin with `project_b/` to the bucket identified with `$DESTINATION_CRN_B`, and any objects that have an object tag with the key `Client` and the value `ACME` to a third bucket identified with `$DESTINATION_CRN_C`, and will replicate delete markers in all cases.
+This example replicates any objects with a key (name) that begin with `project_a/` to the bucket identified with `$DESTINATION_CRN_A`, and any objects with a key (name) that begin with `project_b/` to the bucket identified with `$DESTINATION_CRN_B`, and any objects that have an object tag with the key `Client` and the value `ACME` to a third bucket identified with `$DESTINATION_CRN_C`, and replicates delete markers in all cases.
 
-Assume that the following four objects are added to the source bucket. They will be replicated to target buckets as described below:
+Assume that the following four objects are added to the source bucket. They are replicated to target buckets as described below:
 
  1. `project_a/foo.mp4`
  2. `project_a/bar.mp4`
  3. `project_b/baz.pdf`
  4. `project_b/acme.pdf`.  This fourth object also has an object tag with the key `Client` and the value `ACME`.
 
-Because of the following rules, objects 1 and 2 will be replicated to `$DESTINATION_CRN_A`.  Object 3 will be replicated to `$DESTINATION_CRN_B`.  Object 4 will only be replicated to `$DESTINATION_CRN_C` because the rule with the ID `AcmeCorp` has a higher priority value than the rule with the ID `ProjectB` and while it meets the requirements for both rules, will only be subject to the former.
+Because of the following rules, objects 1 and 2 are replicated to `$DESTINATION_CRN_A`.  Object 3 is replicated to `$DESTINATION_CRN_B`.  Object 4 is replicated only to `$DESTINATION_CRN_C` because the rule with the ID `AcmeCorp` has a higher priority value than the rule with the ID `ProjectB` and while it meets the requirements for both rules, is subject only to the former.
 
 ```sh
 curl -X "PUT" "https://$BUCKET.s3.$REGION.cloud-object-storage.appdomain.cloud/?replication" \
@@ -584,7 +584,7 @@ curl -X "GET" "https://$BUCKET.s3.$REGION.cloud-object-storage.appdomain.cloud/?
 | --- | --- | --- |
 | encoding-type |	String	| If unicode characters that are not supported by XML are used in an object name, this parameter can be set to url to properly encode the response. |
 | max-keys |	String |	Restricts the number of failures to display in the response. Default and maximum is 1,000. |
-| first-sync-attempted-before	| String |	Specifies the timestamp at which the listing should begin, in reverse chronological order. The time corresponds to when the replication was originally triggered (<FirstSyncAttempted> field in the entry). Thus, the listing will contain any replication failures that are at least as old as the specified timestamp. |
+| first-sync-attempted-before	| String |	Specifies the timestamp at which the listing should begin, in reverse chronological order. The time corresponds to when the replication was originally triggered (<FirstSyncAttempted> field in the entry). Thus, the listing contains any replication failures that are at least as old as the specified timestamp. |
 | continuation-token |	String	| Specifies the failure at which the listing should begin, in reverse chronological order. This is used for pagination purposes if there are more entries present after the entries returned in the last listing request. |
 {: caption=""}
 
@@ -627,7 +627,7 @@ curl -X "GET" "https://$BUCKET.s3.$REGION.cloud-object-storage.appdomain.cloud/?
 | `Name` | String | Name of the bucket that is being listed. |
 | `FirstSyncAttemptedBefore` | String | ISO-8601 date-timestamp of the requested `?first-sync-attempted-before` |
 | `MaxKeys` | Number | Max number of keys that was requested on this listing. |
-| `IsTruncated` | Boolean | Whether the current listing was truncated (i.e. there are more failures after the last element returned in this listing). If `true`, `NextContinuationToken` is always provided. |
+| `IsTruncated` | Boolean | Whether the current listing was truncated (that is, there are more failures after the last element returned in this listing). If `true`, `NextContinuationToken` is always provided. |
 | `EncodingType` | String | Encoding type that was requested on this listing. |
 | `KeyCount` | Number | Number of failure elements returned on this listing. |
 | `ContinuationToken` | String | The continuation token that was specified for this listing. |
@@ -637,9 +637,9 @@ curl -X "GET" "https://$BUCKET.s3.$REGION.cloud-object-storage.appdomain.cloud/?
 ### Schedule re-attempt of stale replication failures in a bucket
 {: #replication-apis-failure-reattempt}
 
-This schedules a re-attempt of all replication failures, including any "stale" failures that are older than 30 days and no longer eligible for automatic retries by the system. Long-term replication failures are processed in 24 hour cycles. Issuing this request schedules reattempts for the stale failures in the cycle starting at the next midnight GMT. For example, if a request is issued at `2026-01-01T01:00:00Z`, the earliest time at which these failures get processed is `2026-01-02T00:00:00Z`. On successful request, this timestamp is also provided in the response header `x-ibm-replication-reattempt-scheduled-time`. Multiple requests arriving on the same day in GMT (i.e. resulting in the same scheduled time) are idempotent.
+This schedules a re-attempt of all replication failures, including any "stale" failures that are older than 30 days and no longer eligible for automatic retries by the system. Long-term replication failures are processed in 24 hour cycles. Issuing this request schedules reattempts for the stale failures in the cycle starting at the next midnight GMT. For example, if a request is issued at `2026-01-01T01:00:00Z`, the earliest time at which these failures get processed is `2026-01-02T00:00:00Z`. On successful request, this timestamp is also provided in the response header `x-ibm-replication-reattempt-scheduled-time`. Multiple requests arriving on the same day in GMT (that is, resulting in the same scheduled time) are idempotent.
 
-Each stale failure will be re-attempted once on best-effort basis - they will be executed but no guarantees are made on their timing.
+Each stale failure is re-attempted once on best-effort basis - they are executed but no guarantees are made on their timing.
 
 #### Example request using `curl`
 {: #replication-apis-failure-reattempt-curl}
@@ -664,12 +664,12 @@ x-ibm-replication-reattempt-scheduled-time: Fri, 12 Dec 2025 00:00:00 GMT
 ## SDK examples
 {: #replication-sdks}
 
-The following examples make use of the IBM COS SDKs for Python and Node.js, although the implementation of object versioning should be fully compatible with any S3-compatible library or tool that allows for the setting of custom endpoints.  Using third-party tools requires HMAC credentials to calculate AWS V4 signatures.  For more information on HMAC credentials, [see the documentation](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-uhc-hmac-credentials-main).
+The following examples make use of the {{site.data.keyword.cos_full_notm}} SDKs for Python and Node.js, although the implementation of object versioning should be fully compatible with any S3-compatible library or tool that allows for the setting of custom endpoints.  Using third-party tools requires HMAC credentials to calculate AWS V4 signatures.  For more information on HMAC credentials, [see the documentation](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-uhc-hmac-credentials-main).
 
 ### Python
 {: #versioning-sdks-python}
 
-Enabling versioning using the IBM COS SDK for Python can be done using the [low-level client](https://ibm.github.io/ibm-cos-sdk-python/reference/services/s3.html#client) syntax.
+Enabling versioning using the {{site.data.keyword.cos_full_notm}} SDK for Python can be done using the [low-level client](https://ibm.github.io/ibm-cos-sdk-python/reference/services/s3.html#client) syntax.
 
 Using a client:
 
@@ -742,7 +742,7 @@ Note that the Python APIs are very flexible, and there are many different ways t
 ### Node.js
 {: #versioning-sdks-node}
 
-Enabling versioning using the [IBM COS SDK for Node.js](https://ibm.github.io/ibm-cos-sdk-js/AWS/S3.html#putBucketVersioning-property):
+Enabling versioning using the [{{site.data.keyword.cos_full_notm}} SDK for Node.js](https://ibm.github.io/ibm-cos-sdk-js/AWS/S3.html#putBucketVersioning-property):
 
 ```js
 const IBM = require('ibm-cos-sdk');

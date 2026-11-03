@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: cyber vault, COS cyber vault, cyber resilience, immutable storage, object lock, data protection, ransomware, backup, air gap, CBR, Key Protect, onboarding, beta, HMAC
 
@@ -26,9 +26,9 @@ Protect enterprise data with IBM Cloud Cyber Vault, a managed, air-gapped, S3-co
 ## What is IBM Cloud Cyber Vault?
 {: #cyber-vault-what-is}
 
-IBM Cloud Cyber Vault is a managed S3 compatible storage solution that is built on IBM COS and IBM Cloud primitives that provides virtual air gap, immutability with Object Lock, encryption with FIPS 140-2 Level 3 managed keys and built-in geo-redundancy.
+IBM Cloud Cyber Vault is a managed S3 compatible storage solution that is built on {{site.data.keyword.cos_full_notm}} and IBM Cloud primitives that provides virtual air gap, immutability with Object Lock, encryption with FIPS 140-2 Level 3 managed keys and built-in geo-redundancy.
 
-When you create a Cyber Vault, the service automatically configures a hardened COS bucket with the following protections applied:
+When you create a Cyber Vault, the service automatically configures a hardened {{site.data.keyword.cos_short}} bucket with the following protections applied:
 
 - **Compliance-mode Object Lock retention** enforces that every object that is written to the vault is locked and cannot be deleted or overwritten until its retention period expires. This protection cannot be overridden by any user or administrator, including root users.
 - **Encryption** protects all data at rest. IBM manages and rotates the keys that are used for encrypting vault data.
@@ -43,7 +43,7 @@ Together, these controls implement a verified, software-defined air-gap pattern 
 {: #cyber-vault-features}
 
 Compliance-mode Object Lock retention
-:   Every object that is stored in a Cyber Vault is automatically assigned a compliance-mode WORM (Write Once, Read Many) retention lock. Objects cannot be deleted or modified until the configured retention period expires. This applies to all new objects regardless of the requester's IAM role. The default retention period is configurable at creation time from 0 to 3,650 days. Setting it to `0` applies no automatic retention lock, allowing backup software to manage per-object retention directly via the S3 Object Lock API.
+:   Every object that is stored in a Cyber Vault is automatically assigned a compliance-mode WORM (Write Once, Read Many) retention lock. Objects cannot be deleted or modified until the configured retention period expires. This applies to all new objects regardless of the requester's IAM role. The default retention period is configurable at creation time from 0 to 3,650 days. Setting it to `0` applies no automatic retention lock, allowing backup software to manage per-object retention directly by using the S3 Object Lock API.
 
 Encryption
 :   All vault data is encrypted at rest using AES-256. {{site.data.keyword.IBM_notm}} automatically creates and rotates encryption keys protected by FIPS 140-2 Level 3 certified HSMs.
@@ -87,7 +87,7 @@ Before you create an IBM Cloud Cyber Vault, ensure that you have the following:
 - **IAM permissions**:
    - To list all Cyber Vaults in the UI, you must have the **Cyber Vault Reader** role at the account level.
    - To create a Cyber Vault with automatic HMAC credential provisioning, you must have the **Cyber Vault Manager** role at the account level and the **Editor** or **Administrator** role on the target {{site.data.keyword.cos_full_notm}} instance.
-- **VPC or network zone information**: The CRNs of the VPCs or the private IP CIDR ranges from which the vault will be accessed. Network isolation is required for all vault creation requests.
+- **VPC or network zone information**: The CRNs of the VPCs or the private IP CIDR ranges from which the vault is accessed. Network isolation is required for all vault creation requests.
 
 ## Vault statuses
 {: #cyber-vault-statuses}
@@ -123,7 +123,7 @@ The following end-to-end flow describes how IBM Cloud Cyber Vault protects your 
 {: #cyber-vault-next-steps}
 
 - [Onboarding your account to the IBM Cloud Cyber Vault Beta program](/docs/cloud-object-storage?topic=cloud-object-storage-cyber-vault-onboarding) to request access before provisioning your first vault.
-- [Provisioning an IBM Cloud Cyber Vault](/docs/cloud-object-storage?topic=cloud-object-storage-cyber-vault-provisioning) to create your first vault by using the {{site.data.keyword.cloud_notm}} console or the COS Solutions API.
+- [Provisioning an IBM Cloud Cyber Vault](/docs/cloud-object-storage?topic=cloud-object-storage-cyber-vault-provisioning) to create your first vault by using the {{site.data.keyword.cloud_notm}} console or the {{site.data.keyword.cos_short}} Solutions API.
 - Review the [Object Lock documentation](/docs/cloud-object-storage?topic=cloud-object-storage-ol-overview) to understand compliance-mode retention behavior.
 - Review the [Context-Based Restrictions tutorial](/docs/cloud-object-storage?topic=cloud-object-storage-cos-tutorial-cbr) to understand how CBR network zones are configured.
-- Review [{{site.data.keyword.keymanagementserviceshort}} for COS encryption](/docs/cloud-object-storage?topic=cloud-object-storage-tutorial-kp-encrypt-bucket) if you plan to use customer-managed encryption keys.
+- Review [{{site.data.keyword.keymanagementserviceshort}} for {{site.data.keyword.cos_short}} encryption](/docs/cloud-object-storage?topic=cloud-object-storage-tutorial-kp-encrypt-bucket) if you plan to use customer-managed encryption keys.

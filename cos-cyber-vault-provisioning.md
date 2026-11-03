@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-21"
+lastupdated: "2026-11-03"
 
 keywords: cyber vault, COS cyber vault, provisioning, create vault, object lock, CBR, Key Protect, IAM, time window, retention, HMAC, credentials, auto_hmac, service_id
 
@@ -20,7 +20,7 @@ content-type: howto
 IBM Cloud Cyber Vault is in **Beta**. This service may change before it is generally available. Features, endpoints, and configuration options described in this documentation are subject to change without notice. Review the [IBM Beta terms of service](/docs/overview?topic=overview-terms) before using this service.
 {: beta}
 
-Provision an IBM Cloud Cyber Vault to create an immutable, isolated storage vault on {{site.data.keyword.cos_full_notm}}. You can provision a vault by using the {{site.data.keyword.cloud_notm}} console or the COS Solutions API.
+Provision an IBM Cloud Cyber Vault to create an immutable, isolated storage vault on {{site.data.keyword.cos_full_notm}}. You can provision a vault by using the {{site.data.keyword.cloud_notm}} console or the {{site.data.keyword.cos_short}} Solutions API.
 {: shortdesc}
 
 ## Before you begin
@@ -286,10 +286,10 @@ The following table describes all fields in the create Cyber Vault request body.
 | `name` | string | Required | The vault name prefix. Must be 3–63 characters of lowercase alphanumeric characters and hyphens. Must begin and end with a lowercase alphanumeric character. An auto-generated unique suffix is appended. |
 | `description` | string | Optional | A human-readable description of the vault. Maximum 256 characters. |
 | `region` | string | Required | {{site.data.keyword.cloud_notm}} region for the vault. Only `us-south` is supported at this time. |
-| `existing_cos_instance_id` | string | Required for `auto_hmac` | The CRN of an existing COS Standard plan instance. HMAC credentials are created against this instance. Required when `access_policies` is omitted. Returns `400` if absent in `auto_hmac` mode. |
+| `existing_cos_instance_id` | string | Required for `auto_hmac` | The CRN of an existing {{site.data.keyword.cos_short}} Standard plan instance. HMAC credentials are created against this instance. Required when `access_policies` is omitted. Returns `400` if absent in `auto_hmac` mode. |
 | `retention_config` | object | Required | Object Lock retention configuration. |
 | `retention_config.minimum_days` | integer | Required | Minimum retention period in days that can be applied to individual objects. |
-| `retention_config.default_days` | integer | Required | Default retention period in days applied to objects that do not specify a per-object retention period at write time. Set to `0` for backup software that manages its own per-object retention via the S3 Object Lock API. |
+| `retention_config.default_days` | integer | Required | Default retention period in days applied to objects that do not specify a per-object retention period at write time. Set to `0` for backup software that manages its own per-object retention by using the S3 Object Lock API. |
 | `retention_config.maximum_days` | integer | Required | Maximum retention period in days. Range: 0–3,650. |
 | `encryption_config` | object | Required | Encryption configuration for the vault. |
 | `encryption_config.type` | string | Required | Encryption key management type. Accepted values: `provider_managed` ({{site.data.keyword.IBM_notm}} manages keys, FIPS 140-2 Level 3 HSMs), `customer_managed` (you supply a {{site.data.keyword.keymanagementserviceshort}} or {{site.data.keyword.hscrypto}} root key CRN). |
@@ -632,6 +632,6 @@ After your vault is provisioned and its status is `active`, you can:
 
 - **Retrieve your HMAC credentials**: Use `GET /v1/cyber_vaults/{vault_id}?include_credentials=true` to retrieve the write and read `access_key_id` and `secret_access_key` values. Configure your backup software with the write HMAC key and the vault's `vault_private_endpoint` as the S3 target.
 - **Upload objects**: Use the vault's `vault_private_endpoint` or `vault_direct_endpoint` with standard S3-compatible tools or the {{site.data.keyword.cos_short}} SDKs to write backup data to the vault.
-- **Verify retention locks**: After writing an object, use the COS Object Lock API to confirm that the compliance-mode retention lock was applied. See the [Object Lock documentation](/docs/cloud-object-storage?topic=cloud-object-storage-ol-overview) for details.
-- **Configure monitoring**: Enable {{site.data.keyword.logs_full_notm}} on the underlying COS bucket to audit all object access and configuration change events. See [Tracking events on your {{site.data.keyword.cos_full_notm}} buckets](/docs/cloud-object-storage?topic=cloud-object-storage-at) for instructions.
+- **Verify retention locks**: After writing an object, use the {{site.data.keyword.cos_short}} Object Lock API to confirm that the compliance-mode retention lock was applied. See the [Object Lock documentation](/docs/cloud-object-storage?topic=cloud-object-storage-ol-overview) for details.
+- **Configure monitoring**: Enable {{site.data.keyword.logs_full_notm}} on the underlying {{site.data.keyword.cos_short}} bucket to audit all object access and configuration change events. See [Tracking events on your {{site.data.keyword.cos_full_notm}} buckets](/docs/cloud-object-storage?topic=cloud-object-storage-at) for instructions.
 - **Check vault status**: Poll the vault status endpoint (`GET /v1/cyber_vaults/{vault_id}/status`) to monitor the vault lifecycle.

@@ -12,10 +12,10 @@ subcollection: cloud-object-storage
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Your responsibilities when using {{site.data.keyword.cos_full_notm}}
+# Your responsibilities when using {{site.data.keyword.cos_full_notm}}
 {: #responsibilities}
 
-Learn about the management responsibilities and terms and conditions that you have when you use {{site.data.keyword.cos_full}}. For overall terms of use, see [Cloud Services terms](/docs/overview?topic=overview-terms).
+Learn about the management responsibilities and terms and conditions that you have when you use {{site.data.keyword.cos_full}}. For overall terms of use, see [Cloud Services terms](/docs/overview?topic=overview-terms).
 {: shortdesc}
 
 
@@ -49,7 +49,7 @@ Learn about the management responsibilities and terms and conditions that you ha
 **Your responsibilities**
 
 - Ensure proper network access and capacity is available and can reach the designated {{site.data.keyword.cos_short}} service endpoints. (private or public).
-- Ensure applications can interact with the COS S3 API either via native support or with the addition of a hardware or software gateway solution.
+- Ensure applications can interact with the {{site.data.keyword.cos_short}} S3 API either through native support or with the addition of a hardware or software gateway solution.
 
 ## Security
 {: #responsibilities-security}
@@ -64,8 +64,8 @@ Learn about the management responsibilities and terms and conditions that you ha
 
 - Client controls access to {{site.data.keyword.cos_full_notm}} provisioned resources and is responsible for ensuring access to client data is only provided to appropriate resources within the client organization.
 - After retrieving data from IBM hosted {{site.data.keyword.cos_short}}, client takes full responsibility to ensure the security and privacy of any local copies maintained.
-- If applicable, manage customer provided encryption keys via S3 API or through IBM hosted key management services.
-- Scanning of user data for viruses, malware, etc prior to uploading objects to the IBM Storage platform.
+- If applicable, manage customer provided encryption keys by using the S3 API or through IBM hosted key management services.
+- Scanning of user data for viruses, malware, and other threats before uploading objects to the IBM Storage platform.
 
 ## Compliance
 {: #responsibilities-compliance}
@@ -76,5 +76,5 @@ Learn about the management responsibilities and terms and conditions that you ha
 
 **Your responsibilities**
 
-- Client responsibility to ensure and seek appropriate legal guidance in order to validate its compliance with pertinent industry compliance certifications and regulations.
+- Client responsibility to ensure and seek appropriate legal guidance to validate its compliance with pertinent industry compliance certifications and regulations.
 - Client to ensure its use of Object Storage resources are inline with the terms and conditions set forth in the {{site.data.keyword.cloud_notm}} Service Description and any other associated transaction documents.

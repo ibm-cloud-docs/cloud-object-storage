@@ -36,10 +36,10 @@ Interacting with a REST API isn't as simple as using a standard internet browser
 
 * IBM Cloud account
 * [Cloud Storage resource created](https://cloud.ibm.com/catalog/){: external} (lite plan works fine)
-* [IBM Cloud COS CLI installed and configured](/docs/cloud-object-storage?topic=cloud-object-storage-ic-cos-cli#ic-installation)
+* [IBM Cloud {{site.data.keyword.cos_short}} CLI installed and configured](/docs/cloud-object-storage?topic=cloud-object-storage-ic-cos-cli#ic-installation)
 * [Service Instance ID for your Cloud Storage](/docs/cloud-object-storage?topic=cloud-object-storage-service-credentials#service-credentials)
 * [IAM (Identity and Access Management) Token](/docs/cloud-object-storage?topic=cloud-object-storage-service-credentials#service-credentials)
-* [Endpoint for your COS bucket](/docs/cloud-object-storage?topic=cloud-object-storage-endpoints)
+* [Endpoint for your {{site.data.keyword.cos_short}} bucket](/docs/cloud-object-storage?topic=cloud-object-storage-endpoints)
 
 ### Create a bucket
 {: #postman-create-bucket}
@@ -1375,7 +1375,7 @@ The API sample requests are fairly straightforward and easy to use. They're desi
 The Postman Collection Runner provides a user interface for testing a collection and allows you to run all requests in a Collection at once.
 
 1. Click the Runner button in the upper right corner on the main Postman window.
-2. In the Runner window, select the IBM COS collection and click the big blue **run IBM COS** button at the bottom of the screen.
-3. The Collection Runner window will show the iterations as the requests are run. You will see that the test results appear below each of the requests.
+2. In the Runner window, select the {{site.data.keyword.cos_full_notm}} collection and click the big blue **run IBM COS** button at the bottom of the screen.
+3. The Collection Runner window shows the iterations as the requests are run. The test results appear below each of the requests.
     * The **Run Summary** displays a grid view of the requests and allows filtering of the results.
     * You can also click **Export Results** to save the results to a JSON file.

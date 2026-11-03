@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: administration, billing, platform, aspera, invoices, pricing, bucket backup
 
@@ -83,7 +83,7 @@ There are two charges for use of the {{site.data.keyword.cos_short}} Backup serv
 
 Use of the {{site.data.keyword.cos_short}} Backup feature does not incur any operational, retrieval, or egress charges on the source bucket. There are also no operational charges for writing backups to the Backup Vault.
 
-The target bucket of a restore job will incur operational charges for the data written to the bucket on restore.
+The target bucket of a restore job incurs operational charges for the data written to the bucket on restore.
 
 ## Storage classes
 {: #billing-storage-classes}
@@ -139,7 +139,7 @@ Let's see how the costs might compare to the other storage classes.
 | Total | -         | -          | -           | -              | $83      | $79   | $134       | **$61**    |
 {: caption="Cost comparison" caption-side="top"}
 
-Note that in situations where data is very cold, it is possible to get a lower rate with a Cold Vault bucket, although unexpected spikes in access could accrue significant costs.  In this scenario, if the data doesn't require on-demand access, it might be better to archive the objects instead.
+Note that in situations where data is very cold, you can get a lower rate with a Cold Vault bucket, although unexpected spikes in access could accrue significant costs.  In this scenario, if the data doesn't require on-demand access, it might be better to archive the objects instead.
 
 ### Free Tier monthly allowances
 {: #free-tier-allowances}
@@ -155,7 +155,7 @@ The following Free Tier allowances apply to each month for up to 12 months and a
 ## Get bucket metadata
 {: #billing-get-bucket-metadata}
 
-In order to determine your current usage, you may wish to query a bucket to see `bytes_used` and `object_count`. Use of this command returns metadata containing that information for the specified bucket.
+To determine your current usage, you may wish to query a bucket to see `bytes_used` and `object_count`. Use of this command returns metadata containing that information for the specified bucket.
 
 ```sh
 curl https://config.cloud-object-storage.cloud.ibm.com/v1/b/{my-bucket} \

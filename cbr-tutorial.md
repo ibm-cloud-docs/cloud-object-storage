@@ -19,7 +19,7 @@ completion-time: 10m
 {: toc-content-type="tutorial"}
 {: toc-completion-time="10m"}
 
-In this tutorial, you will establish [context-based restrictions](/docs/cloud-object-storage?topic=cloud-object-storage-setting-a-firewall) that prevent any access to object storage data unless the request originates from a trusted network zone.
+In this tutorial, you establish [context-based restrictions](/docs/cloud-object-storage?topic=cloud-object-storage-setting-a-firewall) that prevent any access to object storage data unless the request originates from a trusted network zone.
 {: shortdesc}
 
 ## Before you begin
@@ -44,8 +44,8 @@ From the **Manage** menu, select **Context-based restrictions**.
 {: #cos-tutorial-cbr-new-rule}
 {: step}
 
-1. Click on **Rules**.
-1. Choose a name for the rule. This will help keep things organized if you end up with a lot of different rules across all of your cloud services.
+1. Click **Rules**.
+1. Choose a name for the rule. This helps keep things organized if you end up with a lot of different rules across all of your cloud services.
 1. Click **Continue**.
 
 ![Name the rule](/images/cbr_3.png){: caption="Name the rule"}
@@ -56,7 +56,7 @@ From the **Manage** menu, select **Context-based restrictions**.
 
 Now you can choose the specific object storage resources to which you would like to apply the context-based restrictions. This can become as specific or generic as you wish - you could apply the rule to all object storage instances and buckets, a specific service instance, or even a specific bucket.  Additionally, you can choose which networks (public, private, or direct) you wish to be included.
 
-In this example, we will choose a service instance.
+In this example, we choose a service instance.
 
 1. Select **IAM services**.
 2. Choose **Cloud Object Storage** from the drop down menu.
@@ -74,9 +74,9 @@ If you want to instead only limit access to a specific bucket, you can select th
 {: #cos-tutorial-cbr-network}
 {: step}
 
-Now that we know what the rule will affect, we need to decide what the rule will allow. To do this, we'll create a new _network zone_ and apply it to the new rule.
+Now that we know what the rule affects, we need to decide what the rule allows. To do this, we'll create a new _network zone_ and apply it to the new rule.
 
-1. Click on **Create +**.
+1. Click **Create +**.
 
 ![Scope the rule](/images/cbr_5.png){: caption="Scope the rule"}
 
@@ -90,9 +90,9 @@ Now that we know what the rule will affect, we need to decide what the rule will
 {: #cos-tutorial-cbr-rule}
 {: step}
 
-Finally, all you need to do is click **Create** and your new rule will be active.
+Finally, all you need to do is click **Create** and your new rule is active.
 
-An easy way to check that it works is to [send a simple CLI command] from outside of the allowed network zone, such as a bucket listing (`ic cos buckets`).  It will fail with a `403` error code.
+An easy way to check that it works is to [send a simple CLI command] from outside of the allowed network zone, such as a bucket listing (`ic cos buckets`).  It fails with a `403` error code.
 
 ## Next steps
 {: #cos-tutorial-cbr-next}

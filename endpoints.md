@@ -3,7 +3,7 @@
 copyright:
   years: 2017, 2026
 
-lastupdated: "2026-02-25"
+lastupdated: "2026-11-03"
 
 keywords: endpoint, location, object storage, bucket, region, rclone, resiliency
 
@@ -19,13 +19,13 @@ subcollection: cloud-object-storage
 Sending a REST API request or configuring a storage client requires setting a target endpoint or URL. Each storage location has its own set of URLs.
 {: shortdesc}
 
-A bucket's resiliency is defined by the endpoint used to create it. _Cross Region_ resiliency will spread your data across several metropolitan areas, while _Regional_ resiliency will spread data across a single metropolitan area. _Single Data Center_ resiliency spreads data across multiple appliances within a single data center. Regional and Cross Region buckets can maintain availability during a site outage.
+A bucket's resiliency is defined by the endpoint used to create it. _Cross Region_ resiliency spreads your data across several metropolitan areas, while _Regional_ resiliency spreads data across a single metropolitan area. _Single Data Center_ resiliency spreads data across multiple appliances within a single data center. Regional and Cross Region buckets can maintain availability during a site outage.
 
-Compute workloads co-located with a Regional {{site.data.keyword.cos_short}} endpoint will see lower latency and better performance. For workloads requiring Cross Region resiliency, performance impacts are mitigated via `geo` endpoint routes connecting to the nearest Cross Region metropolitan area.
+Compute workloads co-located with a Regional {{site.data.keyword.cos_short}} endpoint see lower latency and better performance. For workloads requiring Cross Region resiliency, performance impacts are mitigated by `geo` endpoint routes connecting to the nearest Cross Region metropolitan area.
 
-Some workloads may benefit from using a Single Data Center endpoint. Data stored in a single site is still distributed across many physical storage appliances, but is contained within a single data center. This can improve performance for compute resources within the same site, but will not maintain availability in the case of a site outage. Single Data Center buckets do not provide automated backup in the case of site destruction, so any applications using a single site should consider [using replication for disaster recovery](/docs/cloud-object-storage?topic=cloud-object-storage-replication-overview) in their design.
+Some workloads may benefit from using a Single Data Center endpoint. Data stored in a single site is still distributed across many physical storage appliances, but is contained within a single data center. This can improve performance for compute resources within the same site, but does not maintain availability in the case of a site outage. Single Data Center buckets do not provide automated backup in the case of site destruction, so any applications using a single site should consider [using replication for disaster recovery](/docs/cloud-object-storage?topic=cloud-object-storage-replication-overview) in their design.
 
-All requests must use SSL when using IAM, and the service will reject any plain-text requests.
+All requests must use SSL when using IAM, and the service rejects any plain-text requests.
 
 All {{site.data.keyword.cos_full}} endpoints support TLS 1.2 encryption.
 {: note}
@@ -44,7 +44,7 @@ A bucket's resiliency and location that you selected during bucket creation and 
 
 Requests must be sent to the endpoint associated with a given bucket's location. If you aren't sure where a bucket is located, there is an [extension to the bucket listing API](/docs/cloud-object-storage?topic=cloud-object-storage-compatibility-api-bucket-operations#compatibility-api-list-buckets-extended) that returns the location and storage class information for all buckets in a service instance. Another place to find an endpoint is to open the Bucket configuration tab in the IBM Cloud Console.
 
-When using Virtual Private Endpoints in an application that makes requests to IBM COS, it may be necessary to add some additional configuration for authentication. The IBM COS SDKs will automatically attempt to fetch an IAM token from `https://iam.cloud.ibm.com/identity/token`.  If you are using a virtualized endpoint for token acquisition you will need alter the IAM endpoint appropriately.
+When using Virtual Private Endpoints in an application that makes requests to {{site.data.keyword.cos_full_notm}}, it may be necessary to add some additional configuration for authentication. The {{site.data.keyword.cos_full_notm}} SDKs automatically attempt to fetch an IAM token from `https://iam.cloud.ibm.com/identity/token`.  If you are using a virtualized endpoint for token acquisition you need to alter the IAM endpoint appropriately.
 {: note}
 
 ## Regional Endpoints
@@ -245,7 +245,7 @@ Requests made using the Resource Configuration API are sent to a global endpoint
 ## Decommissioned locations
 {: #endpoints-decom}
 
-Over time, it may be necessary for locations to transform from a Single Data Center to a Regional configuration, or for a location to be decommissioned entirely. These situations will require users to migrate data from one bucket to another. Please consult this [guide for migrating a bucket using `rclone`](/docs/cloud-object-storage?topic=cloud-object-storage-region-copy).
+Over time, it may be necessary for locations to transform from a Single Data Center to a Regional configuration, or for a location to be decommissioned entirely. These situations require users to migrate data from one bucket to another. Consult this [guide for migrating a bucket using `rclone`](/docs/cloud-object-storage?topic=cloud-object-storage-region-copy).
 
 | Region  | Type    | Endpoint                                                |
 |---------|---------|---------------------------------------------------------|

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2024
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: data migration, object storage, cli, rclone
 
@@ -128,7 +128,7 @@ The installation script checks the version of `rclone` installed first, and skip
    rclone config
    ```
 
-## Configure access to IBM COS
+## Configure access to {{site.data.keyword.cos_full_notm}}
 {: #rclone-config}
 
 1. Run `rclone config` and select `n` for a new remote.
@@ -165,7 +165,7 @@ The installation script checks the version of `rclone` installed first, and skip
       Storage> 3
    ```
 
-1. Select IBM COS as the S3 Storage Provider.
+1. Select {{site.data.keyword.cos_full_notm}} as the S3 Storage Provider.
 
    ``` txt
    Choose the S3 provider.
@@ -208,7 +208,7 @@ The installation script checks the version of `rclone` installed first, and skip
      secret_access_key> <>
    ```
 
-1. Specify the endpoint for IBM COS. For Public IBM COS, choose from the provided options. For more information about endpoints, see [Endpoints and storage locations](/docs/cloud-object-storage?topic=cloud-object-storage-endpoints#endpoints).
+1. Specify the endpoint for {{site.data.keyword.cos_full_notm}}. For Public {{site.data.keyword.cos_full_notm}}, choose from the provided options. For more information about endpoints, see [Endpoints and storage locations](/docs/cloud-object-storage?topic=cloud-object-storage-endpoints#endpoints).
 
    ``` txt
    Endpoint for IBM COS S3 API.
@@ -229,7 +229,7 @@ The installation script checks the version of `rclone` installed first, and skip
    endpoint>1
    ```
 
-1. Specify an IBM COS Location Constraint. The location constraint must match the endpoint. For more information about endpoints, see [Endpoints and storage locations](/docs/cloud-object-storage?topic=cloud-object-storage-endpoints#endpoints).
+1. Specify an {{site.data.keyword.cos_full_notm}} Location Constraint. The location constraint must match the endpoint. For more information about endpoints, see [Endpoints and storage locations](/docs/cloud-object-storage?topic=cloud-object-storage-endpoints#endpoints).
 
    ``` txt
       1 / US Cross Region Standard
@@ -377,7 +377,7 @@ The remote in use must support server-side move or copy and you must use the sam
 rclone sync /path/to/local remote:current --backup-dir remote:old
 ```
 
-will `sync` `/path/to/local` to `remote:current`, but for any files that would have been updated or deleted will be stored in `remote:old`.
+syncs `/path/to/local` to `remote:current`. Any files that would have been updated or deleted are stored in `remote:old`.
 
 If running `rclone` from a script you might want to use today’s date as the directory name passed to `--backup-dir` to store the old files, or you might want to pass `--suffix` with today’s date.
 
@@ -389,7 +389,7 @@ Scheduling a backup is important to automating backups. Depending on your platfo
 ### Syncing a Directory
 {: #rclone-sync-directory}
 
-`Rclone` syncs a local directory with the remote container, storing all the files in the local directory in the container. `Rclone` uses the syntax, `rclone sync source destination`, where `source` is the local folder and `destination` is the container within your IBM COS.
+`Rclone` syncs a local directory with the remote container, storing all the files in the local directory in the container. `Rclone` uses the syntax, `rclone sync source destination`, where `source` is the local folder and `destination` is the container within your {{site.data.keyword.cos_full_notm}}.
 
 ```sh
 rclone sync /path/to/my/backup/directory REMOTE_NAME:BUCKET_NAME

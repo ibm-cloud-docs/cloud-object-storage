@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2024, {CURRENT_YEAR}]
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: faq, frequently asked questions, object storage
 
@@ -95,11 +95,11 @@ The One-Rate plan is available in all Cloud Object Storage Regional and Single s
 
 Yes, you can set a lifecycle policy to archive objects from the One-Rate Active buckets to either Archive (restore ≤ 12 hours) or Accelerated Archive (restore ≤ 2 hours). Similarly, you can set expiration rules to expire objects based on the date of creation of the object, or a specific date.
 
-## What pricing rates will apply to objects archived from the One-Rate Active buckets?
+## What pricing rates apply to objects archived from the One-Rate Active buckets?
 {: #faq-onerate-archive-rates}
 {: faq}
 
-For Archive and Accelerated Archive, standard pricing applies based on the bucket location. For example, a bucket created in `us-south` will incur archive pricing for `us-south`. Similarly, a bucket in `ca-tor` will incur archive pricing for `ca-tor`.
+For Archive and Accelerated Archive, standard pricing applies based on the bucket location. For example, a bucket created in `us-south` incurs archive pricing for `us-south`. Similarly, a bucket in `ca-tor` incurs archive pricing for `ca-tor`.
 
 ## Can I move my existing buckets from Standard plan to One-Rate plan?
 {: #faq-onerate-move}
