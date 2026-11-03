@@ -32,34 +32,34 @@ If you are not familiar with {{site.data.keyword.cos_full}}, you can quickly get
 ## Before you begin
 {: #single-bucket-cos-prereqs}
 
-If you are already managing instances of {{site.data.keyword.cos_short}} or IAM, you do not need to create more. However, as this tutorial will modify and configure the instance you are working with, make sure that any accounts or services are not being used in a production environment.
+If you are already managing instances of {{site.data.keyword.cos_short}} or IAM, you do not need to create more. However, as this tutorial modifies and configures the instance you are working with, make sure that any accounts or services are not being used in a production environment.
 
-This tutorial will create a new access policy and a new custom role in the process.
+This tutorial creates a new access policy and a new custom role in the process.
 
 For this tutorial, you need:
 - An [{{site.data.keyword.cloud}} Platform account](https://cloud.ibm.com){: external}
-- An [instance of IBM Cloud Object Storage](/objectstorage/create). If you do not have a COS instance, you can create one. For purposes of this tutorial, name the instance `COS-BUCKET-LIMIT-EX`.
-- A bucket to which a user should be constrained. If you have created a new instance for the tutorial, create several buckets after you have created the COS instance.  The tutorial will describe how to provide access to only one of the buckets in the COS service instance.
+- An [instance of IBM Cloud Object Storage](/objectstorage/create). If you do not have an {{site.data.keyword.cos_short}} instance, you can create one. For purposes of this tutorial, name the instance `COS-BUCKET-LIMIT-EX`.
+- A bucket to which a user should be constrained. If you have created a new instance for the tutorial, create several buckets after you have created the {{site.data.keyword.cos_short}} instance.  The tutorial describes how to provide access to only one of the buckets in the {{site.data.keyword.cos_short}} service instance.
 - To complete the steps to manage access to the service, your user ID needs **administrator platform permissions** to configure the IAM policy. You may have to contact or work with an account administrator.
 
 ## Provide bucket-level access to the individual users
 {: #bucket-level-access-individual}
 
-1. [Create a custom COS Service role](https://cloud.ibm.com/docs/account?topic=account-custom-roles&interface=ui) (call it `COS ListBucketsInAccount`, for example) and assign the action `cloud-object-storage.account.get_account_buckets` to this custom role.
+1. [Create a custom {{site.data.keyword.cos_short}} Service role](https://cloud.ibm.com/docs/account?topic=account-custom-roles&interface=ui) (call it `COS ListBucketsInAccount`, for example) and assign the action `cloud-object-storage.account.get_account_buckets` to this custom role.
 1. [Create an IAM Access Group](/docs/account?topic=account-groups&interface=ui) and call it `BUCKET_ACCESS_GROUP_1`, for example.
 1. In that new access group, create an instance-level access policy for the instance `COS-BUCKET-LIMIT-EX`, and assign the platform role `Viewer` and the custom role you just created, `COS ListBucketsInAccount`.
-1. In the same access group, create a bucket-level access policy for one of the buckets in the instance and assign the COS service roles `Content Reader` and `Object Writer`.
+1. In the same access group, create a bucket-level access policy for one of the buckets in the instance and assign the {{site.data.keyword.cos_short}} service roles `Content Reader` and `Object Writer`.
 
    What levels of access you want here are going to determine the roles you specify. This example is for a minimal object list, and upload and download in one bucket. For more information see: [Assigning access to an individual bucket](/docs/cloud-object-storage?topic=cloud-object-storage-iam-bucket-permissions)
 {: note}
 
 1. [Invite a user to the account](/docs/account?topic=account-iamuserinv&interface=ui).
-1. Once the user has accepted the invitation to the account, add the user to the access group `BUCKET_ACCESS_GROUP_1`.
+1. After the user has accepted the invitation to the account, add the user to the access group `BUCKET_ACCESS_GROUP_1`.
 1. Now when the user logs in, if they are already members of other {{site.data.keyword.cloud}} accounts, ensure that they select the correct {{site.data.keyword.cloud}} account in the account selector in the console header.
-1. Once the user has selected the correct account in the account selector, the user sees only one COS instance in the console resource view, `COS-BUCKET-LIMIT-EX`.
+1. After the user has selected the correct account in the account selector, the user sees only one {{site.data.keyword.cos_short}} instance in the console resource view, `COS-BUCKET-LIMIT-EX`.
 1. Select the instance.
 
-Both buckets are listed, but users will only be able to list objects in the bucket they are given access to and, depending on the accesses you provided, download objects from that bucket and upload objects to that bucket.
+Both buckets are listed, but users can list objects only in the bucket they are given access to and, depending on the accesses you provided, download objects from that bucket and upload objects to that bucket.
 {: note}
 
 The user can appear to select the other bucket but they cannot list objects, cannot download objects, and cannot upload to that other bucket, and so on.

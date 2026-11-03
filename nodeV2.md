@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: object storage, node, javascript, sdk
 
@@ -41,7 +41,7 @@ For developers migrating from v1, see the [Migration Guide](https://github.com/I
 ## Getting the SDK
 {: #node-v2-get}
 
-The preferred way to install the IBM COS SDK for Node.js is to use the [npm](https://www.npmjs.com) package manager for Node.js. Simply type the following into a terminal window:
+The preferred way to install the {{site.data.keyword.cos_full_notm}} SDK for Node.js is to use the [npm](https://www.npmjs.com) package manager for Node.js. Simply type the following into a terminal window:
 ```sh
 npm install ibm-cos-sdk-v2
 ```
@@ -52,7 +52,7 @@ npm install ibm-cos-sdk-v2
 * **Node.js 18 or later** - The SDK requires a minimum version of Node.js 18 or newer.
 * An instance of {{site.data.keyword.cos_full_notm}}
 * An API key from [IBM Cloud Identity and Access Management](/docs/account?topic=account-userapikey) with at least `Writer` permissions
-* The ID of the instance of COS that you are working with
+* The ID of the instance of {{site.data.keyword.cos_short}} that you are working with
 * Token acquisition endpoint
 * Service endpoint
 
@@ -61,7 +61,7 @@ These values can be found in the IBM Cloud Console by [generating a 'service cre
 ### Import packages
 {: #node-v2-import-packages}
 
-After you have installed the SDK, you will need to import the packages that you require into your Node.js applications to use the SDK, as shown in the following example:
+After you have installed the SDK, you need to import the packages that you require into your Node.js applications to use the SDK, as shown in the following example:
 
 **CommonJS:**
 
@@ -94,7 +94,7 @@ import {
 {: #node-v2-reference-core-classes}
 
 * **S3Client** - Primary client for interacting with {{site.data.keyword.cos_full_notm}}
-* **Command classes** - Each operation has a corresponding command class (e.g., `PutObjectCommand`, `GetObjectCommand`)
+* **Command classes** - Each operation has a corresponding command class (for example, `PutObjectCommand`, `GetObjectCommand`)
 
 ### Configuration
 {: #node-v2-reference-configurations}
@@ -150,10 +150,10 @@ const client = new S3Client({
 
 The required configuration options are:
 
-* `endpoint` - The endpoint URL for your COS bucket's region
+* `endpoint` - The endpoint URL for your {{site.data.keyword.cos_short}} bucket's region
 * `region` - The region where your bucket is located
 * `credentials.apiKey` - Your IBM Cloud API key with appropriate permissions
-* `credentials.serviceInstanceId` - The CRN (Cloud Resource Name) of your COS instance
+* `credentials.serviceInstanceId` - The CRN (Cloud Resource Name) of your {{site.data.keyword.cos_short}} instance
 
 ## Code Examples
 {: #node-v2-examples}
@@ -714,7 +714,7 @@ try {
 ### Copying a part from an existing object
 {: #node-v2-copy-part-upload}
 
-Uploads a part by copying from an existing object. Use this instead of uploading raw bytes when the source data already exists in COS.
+Uploads a part by copying from an existing object. Use this instead of uploading raw bytes when the source data already exists in {{site.data.keyword.cos_short}}.
 
 ```javascript
 const { UploadPartCopyCommand } = require('ibm-cos-sdk-v2');
@@ -1098,7 +1098,7 @@ S3 Object Lock prevents objects from being deleted or overwritten for a fixed re
 This section covers S3-compatible Object Lock. For IBM COS-specific WORM protection, see [Setting bucket protection (WORM)](#node-v2-bucket-protection) and [Managing legal holds](#node-v2-legal-hold).
 {: note}
 
-S3 Object Lock was not supported in v1 of the IBM COS SDK. All S3 Object Lock operations in this topic are v2-only.
+S3 Object Lock was not supported in v1 of the {{site.data.keyword.cos_full_notm}} SDK. All S3 Object Lock operations in this topic are v2-only.
 {: note}
 
 This example creates a bucket with Object Lock enabled and immediately sets a default `GOVERNANCE` retention rule of 30 days, so that all new objects are protected automatically.
@@ -1801,7 +1801,7 @@ try {
 
 Legal holds are an {{site.data.keyword.cos_full_notm}}-specific feature (Immutable Object Storage). They prevent object deletion regardless of retention period expiry. Each hold is identified by a unique ID and all holds must be explicitly removed before an object can be deleted.
 
-**Note**: Legal holds require the bucket to have an IBM COS protection configuration set. These legal holds are distinct from [S3 Object Lock legal holds](#node-v2-put-object-legal-hold).
+**Note**: Legal holds require the bucket to have an {{site.data.keyword.cos_full_notm}} protection configuration set. These legal holds are distinct from [S3 Object Lock legal holds](#node-v2-put-object-legal-hold).
 {: note}
 
 **Adding a legal hold:**

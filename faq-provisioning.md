@@ -28,8 +28,8 @@ Get answers to common questions about {{site.data.keyword.cos_full}} plans, incl
 
 An account is limited to a single instance of {{site.data.keyword.cos_full_notm}} that uses a Lite plan.  You can find this instance three different ways:
 
-1. Navigate to the [catalog](/objectstorage/create) and attempt to make a new Lite instance.  An error will pop up prompting you to delete the existing instance, and provides a link to the current Lite instance.
-2. Navigate to the storage section of the resource list, and click on any area of blank space to select an instance of {{site.data.keyword.cos_short}}. An informational sidebar will appear and provide the plan name: either Lite or Standard.
+1. Navigate to the [catalog](/objectstorage/create) and attempt to make a new Lite instance.  An error message prompts you to delete the existing instance and provides a link to the current Lite instance.
+2. Navigate to the storage section of the resource list, and click any blank area to select an instance of {{site.data.keyword.cos_short}}. An informational sidebar shows the plan name: either Lite or Standard.
 3. Use the CLI to search for the resource:
 
 ```sh
@@ -45,12 +45,12 @@ ibmcloud resource search "service_name:cloud-object-storage AND 2fdf0c08-2d32-4f
    1. Upgrade your account to a [Pay-As-You-Go account](/docs/account?topic=account-upgrading-account).
    1. Go to the [IBM Cloud Object Storage console](https://cloud.ibm.com/objectstorage).
    1. Using the left navigation panel, select the name of the Cloud Object Storage instance you want to upgrade.
-   1. Click `Plan` in the navigation menu, located after `Instance Usage`. The `Plan` tab for a Lite Plan instance displays a `Change Pricing Plan` section.
+   1. Click `Plan` in the navigation menu, located after `Instance Usage`. The `Plan` tab for a Lite Plan instance displays a `Change Pricing Plan` section.
    1. Select the "Standard" plan and click `Save`.
 
 * Using the CLI
 
-   1. Use the plan ID for a standard Object Storage instance: 
+   1. Use the plan ID for a standard Object Storage instance: 
 
       744bfc56-d12c-4866-88d5-dac9139e0e5d
       {: codeblock}
@@ -64,7 +64,7 @@ ibmcloud resource search "service_name:cloud-object-storage AND 2fdf0c08-2d32-4f
       ```
 
 
-   1. Use the plan ID for a standard Object Storage instance: 
+   1. Use the plan ID for a standard Object Storage instance: 
 
       744bfc56-d12c-4866-88d5-dac9139e0e5d
       {: codeblock}
@@ -93,7 +93,7 @@ If you already have a Lite plan instance created, you may create other Standard 
 
 In cases where a Lite Plan instance has exceeded the size limit, your account is locked or deactivated.
 
-* To continue using the service instance, follow the [steps to upgrade it to a Standard plan](/docs/cloud-object-storage?topic=cloud-object-storage-faq-provision#faq-instance-upgrade). Effective December 15th, 2024, support will end for all Lite Plan instances. To avoid loss of data, Lite Plan users need to convert their Lite Plan instance to the Standard (paid) plan before that date.
+* To continue using the service instance, follow the [steps to upgrade it to a Standard plan](/docs/cloud-object-storage?topic=cloud-object-storage-faq-provision#faq-instance-upgrade). Effective December 15th, 2024, support ends for all Lite Plan instances. To avoid loss of data, Lite Plan users need to convert their Lite Plan instance to the Standard (paid) plan before that date.
 * If necessary, you can [create a support case](https://cloud.ibm.com/unifiedsupport/cases/form) to request that the Cloud Support team unlock the account and provide a one-time reactivation of the instance to allow time for you to convert the plan.
 
 ## How does frequency of data access impact the pricing of {{site.data.keyword.cos_short}}?
@@ -102,7 +102,7 @@ In cases where a Lite Plan instance has exceeded the size limit, your account is
 
 Storage cost for {{site.data.keyword.cos_short}} is determined by the total volume of data stored, the amount of public outbound bandwidth used, and the total number of operational requests processed by the system. For details, see [cloud-object-storage-billing](/docs/cloud-object-storage?topic=cloud-object-storage-billing).
 
-## What are the considerations for choosing the correct storage class in {{site.data.keyword.cos_short}}?  
+## What are the considerations for choosing the correct storage class in {{site.data.keyword.cos_short}}? 
 {: #faq-choose-storageclass}
 {: faq}
 
@@ -136,7 +136,7 @@ If you exceed the Free Tier monthly allowances within the 12-month period, you a
 {: #faq-free-tier-period-end}
 {: faq}
 
-Once the 12-month Free Tier period ends, you are charged at the standard pay-as-you-go rates ([see pricing](https://cloud.ibm.com/objectstorage/create#pricing){: external}).
+After the 12-month Free Tier period ends, you are charged at the standard pay-as-you-go rates ([see pricing](https://cloud.ibm.com/objectstorage/create#pricing){: external}).
 
 ## How can I transition from Free Tier to production use?
 {: #faq-free-tier-to-production}
@@ -154,4 +154,4 @@ The Free Tier limits apply to the total usage across all Smart Tier buckets in t
 {: #faq-lite-plan-to-free-tier}
 {: faq}
 
-There is no direct path to transition from the old Lite Plan to the Free Tier. First, upgrade your Lite Plan to a Standard plan. Then you can enable the Free Tier by either creating a Smart Tier bucket in the Standard plan or, if you already had a Smart Tier bucket in the Lite Plan, the Free Tier will apply to it once the Lite Plan is upgraded to the Standard plan.
+There is no direct path to transition from the old Lite Plan to the Free Tier. First, upgrade your Lite Plan to a Standard plan. Then you can enable the Free Tier by either creating a Smart Tier bucket in the Standard plan or, if you already had a Smart Tier bucket in the Lite Plan, the Free Tier applies to it after the Lite Plan is upgraded to the Standard plan.

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-07-09"
+lastupdated: "2026-11-03"
 
 keywords: authorization, iam, basics
 
@@ -41,9 +41,9 @@ The following table details actions that are mapped to platform management roles
 
 | Platform management role | Description of actions                                                                                                             | Example actions                                                                                                         |
 | :----------------------- | :--------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------- |
-| Viewer                   | View service instances but not modify them                                                                                         | <ul><li>List available COS service instances</li><li>View COS service plan details</li><li>View usage details</li></ul> |
-| Editor                   | Perform all platform actions except for managing the accounts and assigning access policies                                        | <ul><li>Create and delete COS service instances</li></ul>                                                               |
-| Operator                 | Not used by COS                                                                                                                    | None                                                                                                                    |
+| Viewer                   | View service instances but not modify them                                                                                         | <ul><li>List available {{site.data.keyword.cos_short}} service instances</li><li>View {{site.data.keyword.cos_short}} service plan details</li><li>View usage details</li></ul> |
+| Editor                   | Perform all platform actions except for managing the accounts and assigning access policies                                        | <ul><li>Create and delete {{site.data.keyword.cos_short}} service instances</li></ul>                                                               |
+| Operator                 | Not used by {{site.data.keyword.cos_short}}                                                                                                                    | None                                                                                                                    |
 | Administrator            | Perform all platform actions based on the resource this role is being assigned, including assigning access policies to other users, as well as setting PublicAccess policy on buckets. | <ul><li>Update user policies</li><li>Update pricing plans</li></ul>                                                              |
 {: caption="IAM user roles and actions"}
 
@@ -96,7 +96,7 @@ For information about assigning user roles in the UI, see [Managing IAM access](
 | `cloud-object-storage.bucket.get_location`                       | View the location and storage class of a bucket.                                    | [none](/docs/cloud-object-storage?topic=cloud-object-storage-fgac-iam-access-conditions&interface=terraform#fgac-conditions-actions-not-supported) |
 | `cloud-object-storage.bucket.get_lifecycle`                      | Read a bucket lifecycle policy.                                                     | [none](/docs/cloud-object-storage?topic=cloud-object-storage-fgac-iam-access-conditions&interface=terraform#fgac-conditions-actions-not-supported) |
 | `cloud-object-storage.bucket.put_lifecycle`                      | Create a bucket lifecycle policy.                                                   | [none](/docs/cloud-object-storage?topic=cloud-object-storage-fgac-iam-access-conditions&interface=terraform#fgac-conditions-actions-not-supported) |
-| `cloud-object-storage.bucket.get_basic`                          | Read bucket metadata (number of objects, etc) using the Resource Configuration API. | [none](/docs/cloud-object-storage?topic=cloud-object-storage-fgac-iam-access-conditions&interface=terraform#fgac-conditions-actions-not-supported) |
+| `cloud-object-storage.bucket.get_basic`                          | Read bucket metadata (such as the number of objects) using the Resource Configuration API. | [none](/docs/cloud-object-storage?topic=cloud-object-storage-fgac-iam-access-conditions&interface=terraform#fgac-conditions-actions-not-supported) |
 | `cloud-object-storage.bucket.get_activity_tracking`              | Read activity tracking configuration.                                               | [none](/docs/cloud-object-storage?topic=cloud-object-storage-fgac-iam-access-conditions&interface=terraform#fgac-conditions-actions-not-supported) |
 | `cloud-object-storage.bucket.put_activity_tracking`              | Add activity tracking configuration.                                                | [none](/docs/cloud-object-storage?topic=cloud-object-storage-fgac-iam-access-conditions&interface=terraform#fgac-conditions-actions-not-supported) |
 | `cloud-object-storage.bucket.get_metrics_monitoring`             | Read metrics monitoring configuration.                                              | [none](/docs/cloud-object-storage?topic=cloud-object-storage-fgac-iam-access-conditions&interface=terraform#fgac-conditions-actions-not-supported) |

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: about, object storage, overview, erasure coding, multiple writes, availability zone, bucket, integrity, s3, storage
 
@@ -19,7 +19,7 @@ subcollection: cloud-object-storage
 {{site.data.keyword.cos_full}} is a highly available, durable, and secure platform for storing unstructured data such as PDFs, media files, and database backups.
 {: shortdesc}
 
-The files that are uploaded into {{site.data.keyword.cos_full_notm}} are called **objects**.  Objects can be anywhere from very small (a few bytes) [to very large] (up to 10TB).  They are organized into **buckets** that serve as containers for objects, and which can be configured independently from one another in terms of locations, resiliency, billing rates, security, and object lifecycle. Objects themselves have their own metadata in the form of user-defined tags, legal holds, or archive status.  Within a bucket, the hierarchy of objects is effectively "flat", although it is possible to add prefixes to object names to provide some organization and to provide flexibility in listing and other operations.
+The files that are uploaded into {{site.data.keyword.cos_full_notm}} are called **objects**.  Objects can be anywhere from very small (a few bytes) [to very large] (up to 10TB).  They are organized into **buckets** that serve as containers for objects, and which can be configured independently from one another in terms of locations, resiliency, billing rates, security, and object lifecycle. Objects themselves have their own metadata in the form of user-defined tags, legal holds, or archive status.  Within a bucket, the hierarchy of objects is effectively "flat", although you can add prefixes to object names to provide some organization and to provide flexibility in listing and other operations.
 
 {{site.data.keyword.cos_full_notm}} is strongly consistent for all data operations, and eventually consistent for bucket configuration operations. This means that when an object is uploaded, the server responds with a `200 OK` after the object is successfully written, and the object is immediately available for listing and reading.  All data stored in {{site.data.keyword.cos_full_notm}} is encrypted, erasure-coded, and dispersed across three locations (with the distance between locations ranging from within a single data center, across a Multi-Zone Region or MZR, or even across multiple MZRs). This geographic range of dispersal contributes to a bucket's resiliency.
 
@@ -32,7 +32,7 @@ The [{{site.data.keyword.cloud_notm}} console](https://cloud.ibm.com/){: externa
 ## Cloud Object Storage IaaS (Legacy)
 {: #iaas}
 
-Legacy IaaS users are encouraged to migrate workloads to the IAM-enabled service. IaaS users can reference this documentation, but any features that relate to cloud services (IAM, Key Protect, Activity Tracking, Metrics Monitoring, Notifications, etc) are not supported for COS IaaS.
+Legacy IaaS users are encouraged to migrate workloads to the IAM-enabled service. IaaS users can reference this documentation, but any features that relate to cloud services (IAM, Key Protect, Activity Tracking, Metrics Monitoring, Notifications, and other cloud services) are not supported for {{site.data.keyword.cos_short}} IaaS.
 
 ## Next Steps
 {: #about-cos-next-steps}

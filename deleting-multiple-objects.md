@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: empty bucket, delete, multiple
 
@@ -31,7 +31,7 @@ subcollection: cloud-object-storage
 Empty a bucket in {{site.data.keyword.cos_full}} by deleting all objects with the console, CLI clients, or SDKs for Python, Node.js, Java, and Go.
 {: shortdesc}
 
-The process of emptying a bucket is familiar to anyone who has to delete buckets in their instance of {{site.data.keyword.cos_full_notm}} because a bucket has to be empty to be deleted. There may be other reasons you may wish to delete items, but want to avoid deleting every object individually. This code pattern for the supported SDKs will allow you to define your configuration, create a client, and then connect with that client to get a list of all the items in an identified bucket to delete them.
+The process of emptying a bucket is familiar to anyone who has to delete buckets in their instance of {{site.data.keyword.cos_full_notm}} because a bucket has to be empty to be deleted. There may be other reasons you may wish to delete items, but want to avoid deleting every object individually. This code pattern for the supported SDKs allows you to define your configuration, create a client, and then connect with that client to get a list of all the items in an identified bucket to delete them.
 
 If versioning is enabled, then expiration rules create [delete markers](/docs/cloud-object-storage?topic=cloud-object-storage-versioning).
 {: important}
@@ -44,7 +44,7 @@ It is a best practice to avoid putting credentials in scripts. This example is f
 
 Specific instructions for downloading and installing SDKs are available for [Python](/docs/cloud-object-storage?topic=cloud-object-storage-python), [Node.js](/docs/cloud-object-storage?topic=cloud-object-storage-node), [Java](/docs/cloud-object-storage?topic=cloud-object-storage-java), and [Go](/docs/cloud-object-storage?topic=cloud-object-storage-using-go). Also, when working with Command Line Instructions (CLI) and your CLI clients, please check out the pertinent information related to {{site.data.keyword.cos_short}} regarding [AWS](/docs/cloud-object-storage?topic=cloud-object-storage-aws-cli) compatibility, [Minio](/docs/cloud-object-storage?topic=cloud-object-storage-minio), and [`rclone`](/docs/cloud-object-storage?topic=cloud-object-storage-rclone).
 
-For this code pattern you will need:
+For this code pattern, you need:
 
 * An [{{site.data.keyword.cloud}} Platform account](https://cloud.ibm.com)
 * An instance of [{{site.data.keyword.cos_full_notm}}](/docs/cloud-object-storage?topic=cloud-object-storage-provision)
@@ -55,7 +55,7 @@ For this code pattern you will need:
 ## Using the Console
 {: #dmop-using-console}
 
-Before getting to the examples, there is one way to empty a bucket via the GUI at the [{{site.data.keyword.cloud_notm}} console](https://cloud.ibm.com/){: external}: using an expiration rule on the bucket itself. For more information, please see the documentation on [deleting stale data with expiration rules](/docs/cloud-object-storage?topic=cloud-object-storage-expiry).
+Before getting to the examples, there is one way to empty a bucket by using the GUI at the [{{site.data.keyword.cloud_notm}} console](https://cloud.ibm.com/){: external}: using an expiration rule on the bucket itself. For more information, please see the documentation on [deleting stale data with expiration rules](/docs/cloud-object-storage?topic=cloud-object-storage-expiry).
 
 After logging in to {{site.data.keyword.cos_short}}, choose your storage instance. Then, select your bucket from the list of your buckets. To set the rule to delete the items, select **Configuration** from the navigation menu and click **Add rule** under the *Expiration rule* section. Set the number of days to '1' to delete all the items after one day.
 
@@ -107,7 +107,7 @@ aws s3 rm s3://{bucket-name} --recursive
 
 Deleting an entire directory or removing all the contents of a bucket can be time consuming deleting each object, one at a time. The ability to delete one item at a time can be leveraged to save time and effort by collecting a list of all the items before deletion.
 
-The topic itself points out the danger of deletion: data **will** be lost. Of course, when that is the goal, caution should be exercised that only the targeted deletions should occur. Check&mdash;and double-check&mdash;instances, bucket names, and any prefixes or paths that need to be specified.
+The topic itself points out the danger of deletion: data **is** lost. Of course, when that is the goal, caution should be exercised that only the targeted deletions should occur. Check&mdash;and double-check&mdash;instances, bucket names, and any prefixes or paths that need to be specified.
 {: tip}
 
 ### Overview

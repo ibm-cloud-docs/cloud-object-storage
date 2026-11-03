@@ -29,7 +29,7 @@ Before you plan on using {{site.data.keyword.hscrypto}} with Cloud Object Storag
 - An [IBM Cloud™ Platform account](http://cloud.ibm.com/)
 - An [instance of IBM Cloud Object Storage](/objectstorage/create) with a *standard* pricing plan.
 
-You will need to ensure that a service instance is created by using the [IBM Cloud catalog](https://cloud.ibm.com/catalog) and appropriate permissions are granted. This section outlines step-by-step instructions to help you get started.
+Ensure that a service instance is created by using the [IBM Cloud catalog](https://cloud.ibm.com/catalog) and appropriate permissions are granted. This section outlines step-by-step instructions to help you get started.
 
 ## Provisioning an instance of {{site.data.keyword.hscrypto}}
 {: #hpcs-provision}
@@ -37,17 +37,17 @@ Refer to the service-specific product pages for instructions on how to provision
 
 - Getting started with [{{site.data.keyword.hscrypto}}](/docs/hs-crypto?topic=hs-crypto-get-started)
 
-Once you have an instance of {{site.data.keyword.hscrypto}}, you need to create a root key and note the CRN ([Cloud Resource Name](/docs/account?topic=account-crn)) of that key. The CRN is sent in a header during bucket creation.
+After you have an instance of {{site.data.keyword.hscrypto}}, you need to create a root key and note the CRN ([Cloud Resource Name](/docs/account?topic=account-crn)) of that key. The CRN is sent in a header during bucket creation.
 
 Before creating the bucket for use with {{site.data.keyword.hscrypto}}, review the [relevant guidance around availability and disaster recovery](/docs/hs-crypto?hs-crypto-ha-dr).
 
 ## Create or add a key in {{site.data.keyword.hscrypto}}
 {: #hpcs-keys}
-Navigate to your instance of {{site.data.keyword.hscrypto}} and [initialize the service instance](/docs/hs-crypto?topic=hs-crypto-initialize-hsm). Once a [master key](/docs/hs-crypto?topic=hs-crypto-initialize-hsm#step1-create-signature-keys) has been created, [generate or enter a root key](/docs/hs-crypto?topic=hs-crypto-create-root-keys).
+Navigate to your instance of {{site.data.keyword.hscrypto}} and [initialize the service instance](/docs/hs-crypto?topic=hs-crypto-initialize-hsm). After a [master key](/docs/hs-crypto?topic=hs-crypto-initialize-hsm#step1-create-signature-keys) has been created, [generate or enter a root key](/docs/hs-crypto?topic=hs-crypto-create-root-keys).
 
 ## Grant service authorization
 {: #hpcs-auth}
-Authorize {{site.data.keyword.hscrypto}} for use with IBM COS:
+Authorize {{site.data.keyword.hscrypto}} for use with {{site.data.keyword.cos_full_notm}}:
 
 1. Open your IBM Cloud dashboard.
 1. From the menu bar, click **Manage > Access (IAM)**.
@@ -62,13 +62,13 @@ Authorize {{site.data.keyword.hscrypto}} for use with IBM COS:
 
 ## Create a bucket
 {: #hpcs-bucket}
-When your key exists in {{site.data.keyword.hscrypto}} and you authorized the service for use with IBM COS, you can now associate the key with a new bucket:
+When your key exists in {{site.data.keyword.hscrypto}} and you authorized the service for use with {{site.data.keyword.cos_full_notm}}, you can now associate the key with a new bucket:
 
 1. Navigate to your instance of Object Storage.
 1. Click **Create bucket**.
 1. Select **Custom bucket**.
 1. Enter a bucket name, select the resiliency (only Regional and US Cross Region are currently supported), and choose a location and storage class.
-1. In **Service integrations**, toggle **Key management disabled** to enable encryption key management and click on **Use existing instance**.
+1. In **Service integrations**, toggle **Key management disabled** to enable encryption key management and click **Use existing instance**.
 1. Select the associated service instance and key, and click **Associate key**.
 1. Verify the information is correct.
 1. Click **Create**.
@@ -81,19 +81,19 @@ If bucket creation fails with a `400 Bad Request` error with the message `The Ke
 
 In the `Buckets` listing, the bucket now has a _View_ link under `Attributes`, indicating that the bucket has a {{site.data.keyword.hscrypto}} key enabled. To view the key details (along with other object metadata), click `View`.
 
-Note that the `Etag` value returned for objects encrypted using {{site.data.keyword.hscrypto}} **will** be the actual MD5 hash of the original decrypted object.
+Note that the `Etag` value returned for objects encrypted using {{site.data.keyword.hscrypto}} **is** the actual MD5 hash of the original decrypted object.
 {:tip}
 
-It is also possible to use [the REST API](/docs/cloud-object-storage?topic=cloud-object-storage-compatibility-api-bucket-operations#compatibility-api-key-protect) or SDKs ([Go](/docs/cloud-object-storage?topic=cloud-object-storage-using-go#go-examples-kp), [Java](/docs/cloud-object-storage?topic=cloud-object-storage-java#java-examples-kp), [Node.js](/docs/cloud-object-storage?topic=cloud-object-storage-node#node-examples-kp), or [Python](/docs/cloud-object-storage?topic=cloud-object-storage-python#python-examples-kp)).
+You can also use [the REST API](/docs/cloud-object-storage?topic=cloud-object-storage-compatibility-api-bucket-operations#compatibility-api-key-protect) or SDKs ([Go](/docs/cloud-object-storage?topic=cloud-object-storage-using-go#go-examples-kp), [Java](/docs/cloud-object-storage?topic=cloud-object-storage-java#java-examples-kp), [Node.js](/docs/cloud-object-storage?topic=cloud-object-storage-node#node-examples-kp), or [Python](/docs/cloud-object-storage?topic=cloud-object-storage-python#python-examples-kp)).
 
 ### Creating Cross Region buckets
 {: #hpcs-cr}
 
-Creating COS Cross Region bucket with a root key from a {{site.data.keyword.hscrypto}} instance requires that instance to be [configured with failover configuration](/docs/hs-crypto?topic=hs-crypto-enable-add-failover).
+Creating {{site.data.keyword.cos_short}} Cross Region bucket with a root key from a {{site.data.keyword.hscrypto}} instance requires that instance to be [configured with failover configuration](/docs/hs-crypto?topic=hs-crypto-enable-add-failover).
 
 You can confirm that failover is properly configured for the selected {{site.data.keyword.hscrypto}} instance correctly using either the IBM Cloud console or CLI.
 
-From IBM Cloud console, navigate to a {{site.data.keyword.hscrypto}} instance and click on **Overview**. A "Failover" section will indicate the status of crypto units in the corresponding failover regions.
+From IBM Cloud console, navigate to a {{site.data.keyword.hscrypto}} instance and click **Overview**. A "Failover" section indicates the status of crypto units in the corresponding failover regions.
 
 Ensure the failover section is present, all validation checks are green and there are no warnings for that {{site.data.keyword.hscrypto}} instance.  If you see any errors or warnings, or if the failover section is not present, [refer to the {{site.data.keyword.hscrypto}} documentation for further guidance](/docs/hs-crypto?topic=hs-crypto-enable-add-failover).
 
@@ -117,7 +117,7 @@ ibmcloud tke cryptounit-compare
 
 Make sure all are valid and have same verification pattern.
 
-Once the presence of the failover configuration is verified, you may proceed to create the Cross Region bucket using the key from that {{site.data.keyword.hscrypto}} instance.
+After the presence of the failover configuration is verified, you may proceed to create the Cross Region bucket using the key from that {{site.data.keyword.hscrypto}} instance.
 
 If the Cross Region bucket creation in US Cross Region with a {{site.data.keyword.hscrypto}} root key fails with a `500` error, then the user is advised to check if the status of failover configuration for that {{site.data.keyword.hscrypto}} instance (using the methods detailed above) before reattempting the bucket creation.
 {: important}
@@ -142,9 +142,9 @@ As an admin, you might need to [temporarily disable a root key](/docs/hs-crypto?
 ### Deleting keys and cryptographic erasure
 {: #hpcs-cryptoerasure}
 
-Cryptographic erasure (or crypto-shredding) is a method of rendering encrypted data  unreadable by [deleting the encryption keys](/docs/hs-crypto?topic=hs-crypto-security-and-compliance#data-deletion) rather than the data itself. When a [root key is deleted in {{site.data.keyword.hscrypto}}](/docs/hs-crypto?topic=hs-crypto-delete-keys), it will affect all objects in any buckets created using that root key, effectively "shredding" the data and preventing any further reading or writing to the buckets. This process is not instantaneous, but occurs within about 90 seconds after the key is deleted.
+Cryptographic erasure (or crypto-shredding) is a method of rendering encrypted data  unreadable by [deleting the encryption keys](/docs/hs-crypto?topic=hs-crypto-security-and-compliance#data-deletion) rather than the data itself. When a [root key is deleted in {{site.data.keyword.hscrypto}}](/docs/hs-crypto?topic=hs-crypto-delete-keys), it affects all objects in any buckets created using that root key, effectively "shredding" the data and preventing any further reading or writing to the buckets. This process is not instantaneous, but occurs within about 90 seconds after the key is deleted.
 
-Although objects in a crypto-shredded bucket can not be read, and new object can not be written, existing objects will continue to consume storage until they are deleted by a user.
+Although objects in a crypto-shredded bucket can not be read, and new object can not be written, existing objects continue to consume storage until they are deleted by a user.
 {: tip}
 
 ### Restoring a deleted key
@@ -152,7 +152,7 @@ Although objects in a crypto-shredded bucket can not be read, and new object can
 
 As an admin, you might need to [restore a root key that you imported](/docs/hs-crypto?topic=hs-crypto-restore-keys) to {{site.data.keyword.hscrypto}} so that you can access data that the key previously protected. When you restore a key, you move the key from the Destroyed to the Active key state, and you restore access to any data that was previously encrypted with the key. This must occur within 30 days of deleting a key.
 
-If a key that was originally uploaded by a user is deleted, and then restored using different key material, it **will result in a loss of data**. It is recommended to keep n-5 keys archived somewhere to ensure that the correct key material is available for restoration.
+If a key that was originally uploaded by a user is deleted, and then restored using different key material, it **results in a loss of data**. Keep n-5 keys archived somewhere to ensure that the correct key material is available for restoration.
 {: important}
 
 ## Activity Tracking
@@ -160,12 +160,12 @@ If a key that was originally uploaded by a user is deleted, and then restored us
 
 When {{site.data.keyword.hscrypto}} root keys are deleted, rotated, suspended, enabled, or restored, an [Activity Tracker management event](/docs/cloud-object-storage?topic=cloud-object-storage-at-events#at-actions-global) (`cloud-object-storage.bucket-key-state.update`) is generated in addition to any events logged by {{site.data.keyword.hscrypto}}.
 
-In the event of a server-side failure in a lifecycle action on a key, that failure is not logged by COS.  If {{site.data.keyword.hscrypto}} does not receive a success from COS for the event handling within four hours of the event being sent, {{site.data.keyword.hscrypto}} will log a failure.
+In the event of a server-side failure in a lifecycle action on a key, that failure is not logged by {{site.data.keyword.cos_short}}.  If {{site.data.keyword.hscrypto}} does not receive a success from {{site.data.keyword.cos_short}} for the event handling within four hours of the event being sent, {{site.data.keyword.hscrypto}} logs a failure.
 {: note}
 
 The `cloud-object-storage.bucket-key-state.update` actions are triggered by events taking place in {{site.data.keyword.hscrypto}}, and require that the bucket is registered with the {{site.data.keyword.hscrypto}} service.  This registration happens automatically when a bucket is created with a {{site.data.keyword.hscrypto}} root key.
 
-Buckets created before February 26th, 2020 are not registered with the {{site.data.keyword.hscrypto}} service and will not receive notifications of encryption key lifecycle events at this time. These buckets can be identified by performing [a bucket listing operation](/docs/cloud-object-storage?topic=cloud-object-storage-compatibility-api-bucket-operations#compatibility-api-list-buckets) and looking at the dates for bucket creation. To ensure that these buckets have the latest key state from {{site.data.keyword.hscrypto}}, it is recommended that [some data operation is performed](/docs/cloud-object-storage?topic=cloud-object-storage-object-operations#object-operations-head), such as a `PUT`, `GET`, or `HEAD` on an object in each affected bucket.  It is recommended that an object operation is done twice, at least an hour apart, to ensure that the key state is properly in synchronization with the {{site.data.keyword.hscrypto}} state.
+Buckets created before February 26th, 2020 are not registered with the {{site.data.keyword.hscrypto}} service and do not receive notifications of encryption key lifecycle events at this time. These buckets can be identified by performing [a bucket listing operation](/docs/cloud-object-storage?topic=cloud-object-storage-compatibility-api-bucket-operations#compatibility-api-list-buckets) and looking at the dates for bucket creation. To ensure that these buckets have the latest key state from {{site.data.keyword.hscrypto}}, [perform some data operation](/docs/cloud-object-storage?topic=cloud-object-storage-object-operations#object-operations-head), such as a `PUT`, `GET`, or `HEAD` on an object in each affected bucket.  Do an object operation twice, at least an hour apart, to ensure that the key state is properly in synchronization with the {{site.data.keyword.hscrypto}} state.
 {: important}
 
 For more information on Activity Tracker events for object storage, [see the reference topic](/docs/cloud-object-storage?topic=cloud-object-storage-at-events).

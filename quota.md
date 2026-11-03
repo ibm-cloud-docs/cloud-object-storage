@@ -29,7 +29,7 @@ You can use the console to add a hard quota to a bucket during creation, or an e
 ### Creating a new bucket with a quota
 {: #quota-console-new}
 
-1. After navigating to your object storage instance, click on **Create bucket**.
+1. After navigating to your object storage instance, click **Create bucket**.
 2. Under _Advanced configurations_, look for **Quota enforcement** and toggle the selector to **Enabled**.
 3. Now raise or lower the value and choose the appropriate storage unit. Then, click **Save**.
 4. Continue configuring any other rules, setting, or policies on the new bucket.
@@ -54,7 +54,7 @@ First, make sure that you have a bucket. If not, follow the [getting started tut
 ## Using an API
 {: #at-api}
 
-Bucket quotas are managed with the [COS Resource Configuration API](/docs/apis/cos/cos-configuration).
+Bucket quotas are managed with the [{{site.data.keyword.cos_short}} Resource Configuration API](/docs/apis/cos/cos-configuration).
 
 To add a quota, you send a `PATCH` request to edit the bucket's metadata:
 

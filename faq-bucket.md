@@ -2,7 +2,7 @@
 
 copyright:
   years: 2024, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 
 keywords: faq, frequently asked questions, object storage, S3, HMAC, bucket management, IPv6. endpoints
@@ -33,13 +33,13 @@ You can use the [Resource Configuration API](https://cloud.ibm.com/apidocs/cos/c
 
 You can view and navigate your buckets using the console, CLI or the API.
 
-For example, the CLI command `ibmcloud cos buckets` will list all buckets associated with the targeted service instance.
+For example, the CLI command `ibmcloud cos buckets` lists all buckets associated with the targeted service instance.
 
 ## Is there a limit to the number of buckets in an account? What happens if I need more?
 {: #faq-bucket-limit}
 {: faq}
 
-Yes, 1000 is the hard bucket limit per storage instance and it cannot be increased. Attempting to create a 1001st bucket will fail. Generally, prefixes are a better way to group objects in a bucket, unless the data needs to be in a different region or storage class. For example, to group patient records, you would use one prefix per patient. If your workflow requires more than 1000 buckets in a given instance, consider distributing bucket provisions across multiple {{site.data.keyword.cos_short}} storage instances through sharding.
+Yes, 1000 is the hard bucket limit per storage instance and it cannot be increased. Attempting to create a 1001st bucket fails. Generally, prefixes are a better way to group objects in a bucket, unless the data needs to be in a different region or storage class. For example, to group patient records, you would use one prefix per patient. If your workflow requires more than 1000 buckets in a given instance, consider distributing bucket provisions across multiple {{site.data.keyword.cos_short}} storage instances through sharding.
 
 ## When I create a bucket by using the API, how do I set the storage class?
 {: #faq-bucket-class}
@@ -75,7 +75,7 @@ No, buckets cannot be nested. If a greater level of organization is required wit
 {: #faq-cos-backup}
 {: faq}
 
-It is possible to overwrite an existing bucket. Restore options depend on the capabilities provided by the back-up tool you use; check with your back-up provider. As described in [Your responsibilities when using IBM Cloud Object Storage](/docs/cloud-object-storage?topic=cloud-object-storage-responsibilities), you are responsible for ensuring data back-ups if necessary. {{site.data.keyword.cos_full}} does not provide a back-up service.
+You can overwrite an existing bucket. Restore options depend on the capabilities provided by the back-up tool you use; check with your back-up provider. As described in [Your responsibilities when using IBM Cloud Object Storage](/docs/cloud-object-storage?topic=cloud-object-storage-responsibilities), you are responsible for ensuring data back-ups if necessary. {{site.data.keyword.cos_full}} does not provide a back-up service.
 
 ## If I set an archive policy on an existing bucket, does the policy apply to existing files?
 {: #faq-archive}
@@ -89,14 +89,14 @@ The policy applies to the new objects uploaded but does not affect existing obje
 
 A bucket name can be reused as soon as 5 minutes after the contents of the bucket have been deleted and the bucket has been deleted.  Then, the objects and bucket are irrevocably deleted and **can not** be restored.
 
-If you do not first empty and then delete the bucket, and instead [delete or schedule the {{site.data.keyword.cos_short}} service instance for deletion](/docs/cloud-object-storage?topic=cloud-object-storage-provision#delete-instance), the bucket names will be held in reserve for a [default period of seven (7) days until the account reclamation process](/docs/cli?topic=cli-ibmcloud_commands_resource#ibmcloud_resource_reclamations) is completed. Until the reclamation process is complete, it is possible to restore the instance, along with the buckets and objects. After reclamation is complete, all buckets and objects will be irrevocably deleted and **can not** be restored, although the bucket names will be made available for new buckets to reuse.
+If you do not first empty and then delete the bucket, and instead [delete or schedule the {{site.data.keyword.cos_short}} service instance for deletion](/docs/cloud-object-storage?topic=cloud-object-storage-provision#delete-instance), the bucket names are held in reserve for a [default period of seven (7) days until the account reclamation process](/docs/cli?topic=cli-ibmcloud_commands_resource#ibmcloud_resource_reclamations) is completed. Until the reclamation process is complete, you can restore the instance, along with the buckets and objects. After reclamation is complete, all buckets and objects are irrevocably deleted and **can not** be restored, although the bucket names are made available for new buckets to reuse.
 
 ## How do I select an endpoint?
 {: #troubleshooting-cos-endpoint}
 {: faq}
 
 1. Go to the {{site.data.keyword.cos_full_notm}} documentation for [endpoints](/docs/cloud-object-storage?topic=cloud-object-storage-getting-started-cloud-object-storage) to research the desired levels of resiliency for your data and appropriate location.
-1. Follow the steps to provision your instance in order to create a bucket, choosing a unique name. All buckets in all regions across the globe share a single namespace.
+1. Follow the steps to provision your instance to create a bucket, choosing a unique name. All buckets in all regions across the globe share a single namespace.
 1. Choose your desired level of resiliency, then a location where you would like your data to be physically stored. Resiliency refers to the scope and scale of the geographic area across which your data is distributed. Cross Region resiliency spreads your data across several metropolitan areas, while Regional resiliency spreads data across a single metropolitan area. A Single Data Center distributes data across devices within a single site only.
 
 ## How do I find a bucket’s name?
@@ -136,7 +136,7 @@ No.
 1. Go to the {{site.data.keyword.cos_full_notm}} page for [using service credentials](/docs/cloud-object-storage?topic=cloud-object-storage-service-credentials#service-credentials-bucket) to research the authentication topic.
 1. Create a bucket, but do not add any public or other permissions to it.
 1. To add the new user you first need to leave the current {{site.data.keyword.cos_short}} interface and head for the IAM console. Go to the **Manage** menu and follow the link at **Access (IAM)** > **Users**. Click **Service Credentials**.
-1. Click **New credential** and provide the necessary information. If you want to generate HMAC credentials, click the 'Include HMAC Credential' check box. Select the "Manager" service access role to allow the user to manage the bucket that you will select next.
+1. Click **New credential** and provide the necessary information. If you want to generate HMAC credentials, click the 'Include HMAC Credential' check box. Select the "Manager" service access role to allow the user to manage the bucket that you select next.
 1. Click **Add** to generate service credential.
 
 ## How do I resolve a 404 error when using the command line?
@@ -159,24 +159,24 @@ To avoid the error, make sure the bucket location matches the endpoint used by t
 Refer to [Move data between buckets](/docs/cloud-object-storage?topic=cloud-object-storage-region-copy) for an example of how to use the `rclone` command line utility for copying data. If you use other 'sync' or 'clone' tools, be aware that you might need to implement a script to move files to a bucket in a different location because multiple endpoints are not allowed in a command.
 
 
-## Can I migrate a bucket from one COS instance to another?
+## Can I migrate a bucket from one {{site.data.keyword.cos_short}} instance to another?
 {: #faq-create-bucket}
 {: faq}
 
 Yes, You can achieve the same by creating a bucket in the target Object Storage instance and perform a sync. For details see [cloud-object-storage-region-copy](
- /docs/cloud-object-storage?topic=cloud-object-storage-region-copy).
+ /docs/cloud-object-storage?topic=cloud-object-storage-region-copy).
 
-## After deleting a Object Storage instance, is it possible to reuse the same bucket names that were part of the deleted COS instance?
+## After deleting a Object Storage instance, is it possible to reuse the same bucket names that were part of the deleted {{site.data.keyword.cos_short}} instance?
 {: #faq-resue-bucketname}
 {: faq}
 
-When an empty bucket is deleted, the name of the bucket is held in reserve by the system for 5 minutes after the delete operation.  After 5 minutes the name is released for re-use.
+When an empty bucket is deleted, the name of the bucket is held in reserve by the system for 5 minutes after the delete operation. After 5 minutes the name is released for re-use.
 
 ## Can I enable Object Storage replication between two different regions for DR purposes?
 {: #faq-cos-replication}
 {: faq}
 
-Yes, it is possible to configure buckets for automated [replication of objects to a destination bucket](/docs/cloud-object-storage?topic=cloud-object-storage-replication-overview).
+Yes, you can configure buckets for automated [replication of objects to a destination bucket](/docs/cloud-object-storage?topic=cloud-object-storage-replication-overview).
 
 ## How can I setup notifications when objects are updated or written to a bucket?
 {: #faq-notification-setup}
@@ -188,7 +188,7 @@ You can use [{{site.data.keyword.codeengineshort}}](/docs/codeengine?topic=codee
 {: #faq-rate-limit}
 {: faq}
 
-Yes, Object Storage has rate limiting. For details, see [COS support](https://cloud.ibm.com/unifiedsupport/cases/form).
+Yes, Object Storage has rate limiting. For details, see [{{site.data.keyword.cos_short}} support](https://cloud.ibm.com/unifiedsupport/cases/form).
 
 ## How can I compare various attributes of an object in two different buckets?
 {: #faq-comp-attributes}
@@ -200,7 +200,7 @@ Use [`rclone`](https://rclone.org/commands/rclone_check){: external}. It enables
 {: #faq-default-retention}
 {: faq}
 
-There is no default retention period applied. You can set it while creating the bucket.
+There is no default retention period applied. You can set it while creating the bucket.
 
 ## Can we add a retention policy to an existing bucket?
 {: #faq-add-retention}
@@ -212,7 +212,7 @@ Yes, [Retention policies](/docs/cloud-object-storage?topic=cloud-object-storage-
 {: #faq-legal-hold}
 {: faq}
 
-A legal hold prevents an object from being overwritten or deleted. However, a legal hold does not have to be associated with a retention period and remains in effect until the legal hold is removed. For details, see [Legal hold and retention period](/docs/cloud-object-storage?topic=cloud-object-storage-immutable#immutable-terminology-hold).
+A legal hold prevents an object from being overwritten or deleted. However, a legal hold does not have to be associated with a retention period and remains in effect until the legal hold is removed. For details, see [Legal hold and retention period](/docs/cloud-object-storage?topic=cloud-object-storage-immutable#immutable-terminology-hold).
 
 ## How to invoke IBM Cloud Object Storage bucket operations using cURL?
 {: #faq-using-curl}
@@ -220,17 +220,17 @@ A legal hold prevents an object from being overwritten or deleted. However, a le
 
 You have the most power by using the command line in most environments with IBM Cloud Object Storage and cURL. However using cURL assumes a certain amount of familiarity with the command line and Object Storage. For details, see [Using cURL](/docs/cloud-object-storage?topic=cloud-object-storage-curl).
 
-## How can I list all permissions of a bucket? 
+## How can I list all permissions of a bucket? 
 {: #faq-bucket-permison}
 {: faq}
 
 The IAM feature creates a report at the instance level which may extend to their buckets. It does not specifically report at the bucket level. For details, see [Account Access Report](/docs/account?topic=account-access-report).
 
-## How do I get bucket information without using the web console? 
+## How do I get bucket information without using the web console? 
 {: #faq-bucketinfo-webconsole}
 {: faq}
 
-Use the {{site.data.keyword.cos_short}} Resource Configuration API to get bucket information. For details, see [COS configuration](https://cloud.ibm.com/apidocs/cos/cos-configuration#returns-metadata-for-the-specified-bucket) and [COS Integration](/docs/cloud-object-storage?topic=cloud-object-storage-mm-cos-integration).
+Use the {{site.data.keyword.cos_short}} Resource Configuration API to get bucket information. For details, see [{{site.data.keyword.cos_short}} configuration](https://cloud.ibm.com/apidocs/cos/cos-configuration#returns-metadata-for-the-specified-bucket) and [{{site.data.keyword.cos_short}} Integration](/docs/cloud-object-storage?topic=cloud-object-storage-mm-cos-integration).
 
 ## How can I manage service credentials for {{site.data.keyword.cos_short}} instances?
 {: #faq-mnge-cosinst}
@@ -248,21 +248,21 @@ There may be an issue where the viewer does not have sufficient roles to view th
 {: #faq-bucket-keypro}
 {: faq}
 
-No, it is impossible to add Key Protect after creating a bucket. Key Protect can only be added while creating the bucket.
+No, it is impossible to add Key Protect after creating a bucket. Key Protect can only be added while creating the bucket.
 
 ## Can I host a website using a {{site.data.keyword.cos_short}} bucket?
 {: #faq-static-website}
 {: faq}
 
-You can use {{site.data.keyword.cos_short}} bucket to host a static website. For details, see [Hosting Website using COS](/docs/cloud-object-storage?topic=cloud-object-storage-static-website-tutorial).
- 
+You can use {{site.data.keyword.cos_short}} bucket to host a static website. For details, see [Hosting Website using {{site.data.keyword.cos_short}}](/docs/cloud-object-storage?topic=cloud-object-storage-static-website-tutorial).
+ 
 ## Are REST and cURL commands supported for {{site.data.keyword.cos_short}} bucket creation using HMAC credentials?
 {: #faq-using-hmac}
 {: faq}
 
 Yes, you should setup an authorization header. For details, see [Using HMAC Signature](/docs/cloud-object-storage?topic=cloud-object-storage-hmac-signature).
 
-## What kind of IAM authorization is required to edit a bucket's authorized IPs list? 
+## What kind of IAM authorization is required to edit a bucket's authorized IPs list? 
 {: #faq-author-iplist}
 {: faq}
 
@@ -272,13 +272,13 @@ You must have 'Manager' privilege on the bucket to manage the firewall and to se
 {: #faq-singleregion-to-multiregion}
 {: faq}
 
-No, you must copy objects to the target bucket. For details, see [COS Region Copy](/docs/cloud-object-storage?topic=cloud-object-storage-region-copy).
+No, you must copy objects to the target bucket. For details, see [{{site.data.keyword.cos_short}} Region Copy](/docs/cloud-object-storage?topic=cloud-object-storage-region-copy).
 
 ## How can I set a notification when usage in a {{site.data.keyword.cos_short}} instance is near a certain billing amount?
 {: #faq-quota-billing}
 {: faq}
 
-You can use a "soft" bucket quota feature by integrating with Metrics Monitoring and configuring for notifications. For details on establishing a hard quota that prevents usage beyond a set bucket size, see [Using Bucket Quota](/docs/cloud-object-storage?topic=cloud-object-storage-quota).
+You can use a "soft" bucket quota feature by integrating with Metrics Monitoring and configuring for notifications. For details on establishing a hard quota that prevents usage beyond a set bucket size, see [Using Bucket Quota](/docs/cloud-object-storage?topic=cloud-object-storage-quota).
 
 ## How do I delete a non-empty bucket when I do not see any objects in it?
 {: #faq-delete-nonempty-bucket}

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: cli, command line reference, object storage
 
@@ -639,8 +639,8 @@ ibmcloud cos bucket-versioning-get --bucket my-bucket
 		* Command: `url-style`
 	* Set Default Service Endpoint.
 		* Command: `endpoint-url`
-			* `--list` displays the current default Service Endpoint, if it has been set. Otherwise, it will be empty.
-			* `--url some.end.point.url` will change the Service Endpoint to the value as given.
+			* `--list` displays the current default Service Endpoint, if it has been set. Otherwise, it is empty.
+			* `--url some.end.point.url` changes the Service Endpoint to the value as given.
 			* `--clear` removes the default Service Endpoint URL that has been set.
 
 ## Copy object from bucket
@@ -842,7 +842,7 @@ ibmcloud cos bucket-create --bucket bucket-name --kms-root-key-crn crn:v1:bluemi
 		* Flag: `--bucket BUCKET_NAME`
 	* _Optional_: The REGION where the bucket is present. If this flag is not provided, the program uses the default option that is specified in config.
 		* Flag: `--region REGION`
-	* _Optional_: The operation will not ask for confirmation.
+	* _Optional_: The operation does not ask for confirmation.
 		* Flag: `--force`
 	* _Optional_: Output FORMAT can be only json or text.
 		* Flag: `--output FORMAT`
@@ -859,7 +859,7 @@ ibmcloud cos bucket-create --bucket bucket-name --kms-root-key-crn crn:v1:bluemi
 		* Flag: `--key KEY`
 	* _Optional_: The REGION where the bucket is present. If this flag is not provided, the program uses the default option that is specified in config.
 		* Flag: `--region REGION`
-	* _Optional_: The operation will not ask for confirmation.
+	* _Optional_: The operation does not ask for confirmation.
 		* Flag: `--force`
 	* _Optional_: Output FORMAT can be only json or text.
 		* Flag: `--output FORMAT`
@@ -980,7 +980,7 @@ ibmcloud cos bucket-create --bucket bucket-name --kms-root-key-crn crn:v1:bluemi
 		* Flag: `--response-content-type HEADER`
 	* _Optional_: Sets the Expires HEADER of the response.
 		* Flag: `--response-expires HEADER`
-	* _Optional_: The REGION where the bucket is present. If this flag is not provided, the program will use the default option specified in config.
+	* _Optional_: The REGION where the bucket is present. If this flag is not provided, the program uses the default option specified in config.
 		* Flag: `--region REGION`
 	* _Optional_: Output FORMAT can be only json or text.
 		* Flag: `--output FORMAT`
@@ -1304,14 +1304,14 @@ As each file part is uploaded, the CLI prints its `ETag`. You must save this `ET
 
 Add more entries to this JSON template as necessary.
 
-To see the status of your multipart upload instance, you can always run the `part-list` command, providing the bucket name, key, and the upload ID. This print raw information about your multipart upload instance. Once you have completed uploading each part of the file, run the `multipart-upload-complete` command with the necessary parameters. If all goes well, you receive a confirmation that the file uploaded successfully to the wanted bucket.
+To see the status of your multipart upload instance, you can always run the `part-list` command, providing the bucket name, key, and the upload ID. This print raw information about your multipart upload instance. After you have completed uploading each part of the file, run the `multipart-upload-complete` command with the necessary parameters. If all goes well, you receive a confirmation that the file uploaded successfully to the wanted bucket.
 
 ### Upload a part
 {: #ic-upload-part}
 
 * **Action:** Upload a part of a file in an existing multipart upload instance.
 * **Usage:** `ibmcloud cos part-upload --bucket BUCKET_NAME --key KEY --upload-id ID --part-number NUMBER [--body FILE_PATH] [--region REGION] [--output FORMAT]`
-	* Note that you must save each uploaded file part's number and `ETag` (which the CLI will print for you) for each part into a JSON file. Refer to the "Multipart Upload Guide" below for more information.
+	* Note that you must save each uploaded file part's number and `ETag` (which the CLI prints for you) for each part into a JSON file. Refer to the "Multipart Upload Guide" below for more information.
 * **Parameters to provide:**
 	* The bucket name where the multipart upload is taking place.
 		* Flag: `--bucket BUCKET_NAME`
@@ -1333,7 +1333,7 @@ To see the status of your multipart upload instance, you can always run the `par
 
 * **Action:** Upload a part by copying data from an existing object.
 * **Usage:** `ibmcloud cos part-upload-copy --bucket BUCKET_NAME --key KEY --upload-id ID --part-number NUMBER --copy-source SOURCE [--copy-source-if-match ETAG] [--copy-source-if-modified-since TIMESTAMP] [--copy-source-if-none-match ETAG] [--copy-source-if-unmodified-since TIMESTAMP] [--copy-source-range value] [--region REGION] [--output FORMAT]`
-	* Note that you must save each uploaded file part's number and `ETag` (which the CLI will print for you) for each part into a JSON file. Refer to the "Multipart Upload Guide" for more information.
+	* Note that you must save each uploaded file part's number and `ETag` (which the CLI prints for you) for each part into a JSON file. Refer to the "Multipart Upload Guide" for more information.
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -1784,7 +1784,7 @@ ibmcloud cos public-access-block-delete --bucket my-bucket
 ### Upload objects by using S3Manager
 {: #ic-upload-s3manager}
 
-* **Action:** Upload objects to COS concurrently.
+* **Action:** Upload objects to {{site.data.keyword.cos_short}} concurrently.
 * **Usage:** `ibmcloud cos upload --bucket BUCKET_NAME --key KEY --file PATH [--concurrency value] [--max-upload-parts PARTS] [--part-size SIZE] [--leave-parts-on-errors] [--cache-control CACHING_DIRECTIVES] [--content-disposition DIRECTIVES] [--content-encoding CONTENT_ENCODING] [--content-language LANGUAGE] [--content-length SIZE] [--content-md5 MD5] [--content-type MIME] [--metadata MAP] [--region REGION] [--output FORMAT]`
 * **Parameters to provide:**
 	* The name (BUCKET_NAME) of the bucket.
@@ -1795,11 +1795,11 @@ ibmcloud cos public-access-block-delete --bucket my-bucket
 		* Flag: `--file PATH`
 	* _Optional_: The number of go routines to spin up in parallel per call to Upload when sending parts. Default value is 5.
 		* Flag: `--concurrency value`
-	* _Optional_: Max number of PARTS which will be uploaded to S3 that calculates the part size of the object to be uploaded.  Limit is 10,000 parts.
+	* _Optional_: Max number of PARTS that are uploaded to S3 that calculates the part size of the object to be uploaded.  Limit is 10,000 parts.
 		* Flag: `--max-upload-parts PARTS`
 	* _Optional_: The buffer SIZE (in bytes) to use when buffering data into chunks and ending them as parts to S3. The minimum allowed part size is 5MB.
 		* Flag: `--part-size SIZE`
-	* _Optional_: Setting this value to true will cause the SDK to avoid calling AbortMultipartUpload on a failure, leaving all successfully uploaded parts on S3 for manual recovery.
+	* _Optional_: Setting this value to true causes the SDK to avoid calling AbortMultipartUpload on a failure, leaving all successfully uploaded parts on S3 for manual recovery.
 		* Flag: `--leave-parts-on-errors`
 	* _Optional_: Specifies CACHING_DIRECTIVES for the request/reply chain.
 		* Flag: `--cache-control CACHING_DIRECTIVES`

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2023, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: worm, immutable, policy, retention, compliance, replication, legal hold
 
@@ -40,7 +40,7 @@ There are two ways use Object Lock to protect data: *retention periods* and *leg
 - A **retention period** defines a timeframe during which an object is unable to be modified or deleted.
 - A **legal hold** also prevents an object from being altered, but only remains in place until it is explicitly lifted.
 
-It is possible to make use of any combination of these parameters - an object version can have one, both, or neither.
+You can make use of any combination of these parameters - an object version can have one, both, or neither.
 
 ### Retain Until Date (Retention Period)
 {: #ol-terminology-retention-period}
@@ -56,12 +56,12 @@ If your request to place an object version in a bucket contains an explicit rete
 
 Like all other Object Lock settings, the Retain Until Date applies to individual object versions. Different versions of a single object can have different retention modes and periods.
 
-Imagine an object that is 60 days into a 90-day retention period, and you overwrite that object with the same name and a two year retention period. The operation will succeed and a new version of the object with a two year retention period is created. Meanwhile, after 30 more days the original version is eligible for deletion.
+Imagine an object that is 60 days into a 90-day retention period, and you overwrite that object with the same name and a two year retention period. The operation succeeds and a new version of the object with a two year retention period is created. Meanwhile, after 30 more days the original version is eligible for deletion.
 
 ### Extending a retention period
 {: #ol-terminology-retention-period-extend}
 
-To extend the retention period of an object, simply send a request to set a new, longer, retention period.  The old value will be overwritten with the new, assuming the requester has the `cloud-object-storage.object.put_object_lock_retention` and `cloud-object-storage.object.put_object_lock_retention_version` actions.
+To extend the retention period of an object, simply send a request to set a new, longer, retention period.  The old value is overwritten with the new, assuming the requester has the `cloud-object-storage.object.put_object_lock_retention` and `cloud-object-storage.object.put_object_lock_retention_version` actions.
 
 ### Reducing a retention period
 {: #ol-terminology-retention-period-reduce}
@@ -92,12 +92,12 @@ To get started, there are some some prerequisites:
 
 - You'll need the `Writer` or `Manager` platform role on a bucket, or a custom role with the appropriate actions (such as `cloud-object-storage.bucket.put_object_lock_configuration`) assigned.
 - Object Versioning must be enabled
-- You will need to use Standard pricing plan, see [pricing](/docs/cloud-object-storage?topic=cloud-object-storage-billing) for details.
-- You will need to pick a region where Object Lock is supported, refer to [Integrated Services](/docs/cloud-object-storage?topic=cloud-object-storage-service-availability) for details.
+- You need to use the Standard pricing plan, see [pricing](/docs/cloud-object-storage?topic=cloud-object-storage-billing) for details.
+- You need to pick a region where Object Lock is supported, refer to [Integrated Services](/docs/cloud-object-storage?topic=cloud-object-storage-service-availability) for details.
 - A maximum default retention period of 100 years (or 36500 days) is supported.
-- When using the console, it is also possible to set a Retain Until Date in months, in addition to days or years.
+- When using the console, you can also set a Retain Until Date in months, in addition to days or years.
 
-In **COMPLIANCE** mode, the retention period for an object cannot be decreased. In **GOVERNANCE** mode, authorized users with the BypassGovernanceRetention permission may decrease or remove retention if required. For validation testing, it is recommended to use a shorter default retention (e.g., 1 day) and adjust as needed.
+In **COMPLIANCE** mode, the retention period for an object cannot be decreased. In **GOVERNANCE** mode, authorized users with the BypassGovernanceRetention permission may decrease or remove retention if required. For validation testing, use a shorter default retention (for example, 1 day) and adjust as needed.
 {: tip}
 
 ### Creating and setting up your new bucket for use with Object Lock
@@ -109,7 +109,7 @@ In **COMPLIANCE** mode, the retention period for an object cannot be decreased. 
 4. Look for **Immutability**,  and under Object Lock click **Add**
 5. Set Object Lock to **Enabled**
 6. Optionally, set a default retention period.
-7. Click on Save
+7. Click **Save**.
 8. Proceed with rest of the configuration settings and click **Create bucket**
 
 ### Enabling Object Lock on an existing bucket:
@@ -118,12 +118,12 @@ In **COMPLIANCE** mode, the retention period for an object cannot be decreased. 
 A bucket can be set for Object Lock use as follows:
 
 1. Navigate to your bucket **Configuration** section
-2. Click on **Object Versioning**
-3. At the _Object Versioning_ section click on **Edit**, set the configuration option to **Enabled** and **Save**
-4. Navigate to _Object Lock_ section, click on **Add**
+2. Click **Object Versioning**
+3. At the _Object Versioning_ section click **Edit**, set the configuration option to **Enabled** and **Save**
+4. Navigate to _Object Lock_ section, click **Add**
 5. Set _Object Lock_ to **Enabled**
 6. Optionally, set a default retention period.
-7. Click on **Save**
+7. Click **Save**
 
 ### Adding a Retain Until Date or Legal Hold to an object
 {: #ol-gs-object}
@@ -146,7 +146,7 @@ While IBM Cloud Object Storage provides strong consistency for all data IO opera
 ## Usage and accounting
 {: #ol-usage}
 
-Locked objects (and their versions) contribute usage just like any other data and you will be responsible for the [usage costs](/docs/cloud-object-storage?topic=cloud-object-storage-billing) for as long as object remains locked with a retention period.
+Locked objects (and their versions) contribute usage just like any other data and you are responsible for the [usage costs](/docs/cloud-object-storage?topic=cloud-object-storage-billing) for as long as object remains locked with a retention period.
 
 ## Interactions
 {: #ol-interactions}
@@ -156,7 +156,7 @@ Object Lock can be used in combination with several object storage features as p
 ### Versioning
 {: #ol-interactions-versioning}
 
-[Enabling versioning](/docs/cloud-object-storage?topic=cloud-object-storage-versioning) is a prerequisite for enabling Object Lock. If a bucket is created using the `x-amz-bucket-object-lock-enabled` header, versioning will automatically be enabled.
+[Enabling versioning](/docs/cloud-object-storage?topic=cloud-object-storage-versioning) is a prerequisite for enabling Object Lock. If a bucket is created using the `x-amz-bucket-object-lock-enabled` header, versioning is automatically enabled.
 
 Deleting a versioned object creates a _delete marker_.  The object may appear to be deleted, but if the object is protected it is impossible to delete the protected version in COMPLIANCE mode. Delete markers themselves are not protected. However, for objects locked under GOVERNANCE mode, authorized users with the `bypass-governance-retention` permission can delete the object before the retention period expires, provided no legal hold is active on the object.
 {: remember}
@@ -168,24 +168,24 @@ Deleting a versioned object creates a _delete marker_.  The object may appear to
 
 
 
-Object Lock can be used with Replication. If Object Lock is enabled on both the Replication source and destination buckets, all Object Lock states on source object versions will be replicated to the destination bucket. This includes any Object Lock updates involving governance bypass. See [Object Replication](/docs/cloud-object-storage?topic=cloud-object-storage-replication-overview#replication-interactions-object-lock) for more information.
+Object Lock can be used with Replication. If Object Lock is enabled on both the Replication source and destination buckets, all Object Lock states on source object versions are replicated to the destination bucket. This includes any Object Lock updates involving governance bypass. See [Object Replication](/docs/cloud-object-storage?topic=cloud-object-storage-replication-overview#replication-interactions-object-lock) for more information.
 
 
 
 ### Key Management Systems
 {: #ol-interactions-kms}
 
-Protected objects will be encrypted using the root key of the bucket. When Object Lock is enabled on a bucket, the root key hosted by Key Protect or Hyper Protect Crypto Services is protected from deletion as long as an associated bucket has Object Lock enabled.  This prevents crypto shredding of protected objects.
+Protected objects are encrypted by using the root key of the bucket. When Object Lock is enabled on a bucket, the root key hosted by Key Protect or Hyper Protect Crypto Services is protected from deletion as long as an associated bucket has Object Lock enabled.  This prevents crypto shredding of protected objects.
 
 ### Lifecycle configurations
 {: #ol-interactions-lifecycle}
 
-It is possible to enable lifecycle policies that [archive locked objects](/docs/cloud-object-storage?topic=cloud-object-storage-archive), but naturally not those that [expire objects](/docs/cloud-object-storage?topic=cloud-object-storage-expiry) under retention or legal hold (unprotected objects in the bucket can still be expired).
+You can enable lifecycle policies that [archive locked objects](/docs/cloud-object-storage?topic=cloud-object-storage-archive), but naturally not those that [expire objects](/docs/cloud-object-storage?topic=cloud-object-storage-expiry) under retention or legal hold (unprotected objects in the bucket can still be expired).
 
 ### Immutable Object Storage
 {: #ol-interactions-worm}
 
-Object Lock is an alternative to the retention policies available when using Immutable Object Storage.  As Object Lock requires versioning to be enabled, and Immutable Object Storage is not compatible with versioning, it is impossible to have both WORM solutions enabled on the same bucket. It is possible to have a mix of buckets in a Service Instance, each using either Immutable Object Storage or Object Lock.
+Object Lock is an alternative to the retention policies available when using Immutable Object Storage.  As Object Lock requires versioning to be enabled, and Immutable Object Storage is not compatible with versioning, it is impossible to have both WORM solutions enabled on the same bucket. You can have a mix of buckets in a Service Instance, each using either Immutable Object Storage or Object Lock.
 
 ### Object Tagging
 {: #ol-interactions-tagging}
@@ -240,7 +240,7 @@ For `cloud-object-storage.bucket-object-lock.create` events, the following field
 | `object_lock_configuration.defaultRetention.years`            | The default retention period in years.                                          |
 | `object_lock_configuration.defaultRetention.days`             | The default retention period in days.                                           |
 
-Only `object_lock_configuration.defaultRetention.years` or `object_lock_configuration.defaultRetention.days` will be present, but not both at the same time.
+Only `object_lock_configuration.defaultRetention.years` or `object_lock_configuration.defaultRetention.days` is present, but not both at the same time.
 {: note}
 
 For operations on protected objects, the following fields may be present:
@@ -259,7 +259,7 @@ The following examples are shown using cURL for ease of use. Environment variabl
 ### Enable object lock on a bucket
 {: #ol-apis-enable}
 
-The Object Lock configuration is provided as XML in the body of the request.  New requests will overwrite any existing replication rules that are present on the bucket.
+The Object Lock configuration is provided as XML in the body of the request.  New requests overwrite any existing replication rules that are present on the bucket.
 
 An Object Lock configuration must include one rule.
 
@@ -290,7 +290,7 @@ The body of the request must contain an XML block with the following schema:
 | `Mode`                    | String    | None                        | `DefaultRetention`        | `COMPLIANCE` or `GOVERNANCE` (case-sensitive).                                                                  |
 | `Years`                   | Integer   | None                        | `DefaultRetention`        | The number of years that you want to specify for the default retention period. Cannot be combined with `Days`. |
 
-This example will retain any new objects for at least 30 days.
+This example retains any new objects for at least 30 days.
 
 ```sh
 curl -X "PUT" "https://$BUCKET.s3.$REGION.cloud-object-storage.appdomain.cloud/?object-lock" \
@@ -333,7 +333,7 @@ This returns an XML response body with the appropriate schema:
 ### Add or extend a retention period for an object
 {: #ol-apis-object-add}
 
-The Object Lock configuration is provided as XML in the body of the request.  New requests will overwrite any existing replication rules that are present on the object, provided the `RetainUntilDate` is farther in the future than the current value, or if the object is locked under GOVERNANCE mode and the requester has the `bypass-governance-retention` permission.
+The Object Lock configuration is provided as XML in the body of the request.  New requests overwrite any existing replication rules that are present on the object, provided the `RetainUntilDate` is farther in the future than the current value, or if the object is locked under GOVERNANCE mode and the requester has the `bypass-governance-retention` permission.
 
 | Header        | Type   | Description                                                                                                                                                 |
 | ------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -366,7 +366,7 @@ The body of the request must contain an XML block with the following schema:
 | `Mode`            | String    | None                      | `Retention` | **Required** `COMPLIANCE` or `GOVERNANCE` (case-sensitive).                        |
 | `RetainUntilDate` | String    | None                      | `Retention` | **Required** The date after which an object is eligible for deletion in ISO8601 Date-Time Format. |
 
-This example will retain any new objects for at least until March 12, 2023.
+This example retains any new objects for at least until March 12, 2023.
 
 ```sh
 curl -X "PUT" "https://$BUCKET.s3.$REGION.cloud-object-storage.appdomain.cloud/?retention" \
@@ -380,7 +380,7 @@ curl -X "PUT" "https://$BUCKET.s3.$REGION.cloud-object-storage.appdomain.cloud/?
 ```
 A successful request returns a `200` response.
 
-If the `RetainUntilDate` values is not beyond any existing value, the operation will fail with a `403 Access Denied`.
+If the `RetainUntilDate` values is not beyond any existing value, the operation fails with a `403 Access Denied`.
 
 This example shortens the retention period for an existing object version protected under GOVERNANCE mode. The requester must have the bypass-governance-retention permission.
 ```
@@ -396,12 +396,12 @@ curl -X "PUT" "https://$BUCKET.s3.$REGION.cloud-object-storage.appdomain.cloud/$
 
 ```
 A successful request returns a 200 OK response.
-If the requester does not have the `bypass-governance-retention` permission or the header is omitted, the operation will fail with a 403 Access Denied.
+If the requester does not have the `bypass-governance-retention` permission or the header is omitted, the operation fails with a 403 Access Denied.
 
 ### Add or remove a legal hold for an object
 {: #ol-apis-object-add-lh}
 
-The Object Lock configuration is provided as XML in the body of the request.  New requests will overwrite any existing replication rules that are present on the object, provided the `RetainUntilDate` is farther in the future than the current value.
+The Object Lock configuration is provided as XML in the body of the request.  New requests overwrite any existing replication rules that are present on the object, provided the `RetainUntilDate` is farther in the future than the current value.
 
 | Header        | Type   | Description                                                                                                                                                 |
 | ------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -423,7 +423,7 @@ The body of the request must contain an XML block with the following schema:
 | `legal-hold` | Container | `Status` | None        | Limit 1.                                            |
 | `Status`    | String    | None     | `legal-hold` | Supported values are `ON` or `OFF` (case-sensitive) |
 
-This example will retain any new objects for at least until March 12, 2023.
+This example retains any new objects for at least until March 12, 2023.
 
 ```sh
 curl -X "PUT" "https://$BUCKET.s3.$REGION.cloud-object-storage.appdomain.cloud/?legal-hold&versionId=$VERSION_ID" \
@@ -439,12 +439,12 @@ A successful request returns a `200` response.
 ## SDK examples
 {: #ol-sdks}
 
-The following examples make use of the IBM COS SDKs for Python, Node.js, Java, and Go, as well as a Terraform script, although the implementation of object versioning should be fully compatible with any S3-compatible library or tool that allows for the setting of custom endpoints.  Using third-party tools requires [HMAC credentials](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-uhc-hmac-credentials-main) to calculate AWS V4 signatures.
+The following examples make use of the {{site.data.keyword.cos_full_notm}} SDKs for Python, Node.js, Java, and Go, as well as a Terraform script, although the implementation of object versioning should be fully compatible with any S3-compatible library or tool that allows for the setting of custom endpoints.  Using third-party tools requires [HMAC credentials](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-uhc-hmac-credentials-main) to calculate AWS V4 signatures.
 
 ### Python
 {: #ol-sdks-python}
 
-Enabling Object Lock using the IBM COS SDK for Python can be done using the [low-level client](https://ibm.github.io/ibm-cos-sdk-python/reference/services/s3.html#client) syntax.
+Enabling Object Lock using the {{site.data.keyword.cos_full_notm}} SDK for Python can be done using the [low-level client](https://ibm.github.io/ibm-cos-sdk-python/reference/services/s3.html#client) syntax.
 
 Using a client:
 
@@ -573,7 +573,7 @@ if __name__ == "__main__":
 ### Node.js
 {: #ol-sdks-node}
 
-Enabling versioning using the [IBM COS SDK for Node.js](https://ibm.github.io/ibm-cos-sdk-js/AWS/S3.html#putBucketVersioning-property):
+Enabling versioning using the [{{site.data.keyword.cos_full_notm}} SDK for Node.js](https://ibm.github.io/ibm-cos-sdk-js/AWS/S3.html#putBucketVersioning-property):
 
 ```js
 'use strict';

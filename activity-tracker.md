@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2024, 2025
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: events, activity, logging, buckets, tracking, logs, legacy
 
@@ -31,7 +31,7 @@ This feature supports [SCC monitoring](/docs/security-compliance).
 ## Using {{site.data.keyword.cloud_notm}} Activity Tracker to track bucket events
 {: #at-at}
 
-As of 28 March 2024 the IBM Log Analysis and IBM Cloud Activity Tracker services are deprecated and will no longer be supported as of 30 March 2025. Customers will need to migrate to IBM Cloud Logs, which replaces these two services, prior to 30 March 2025.
+As of 28 March 2024 the IBM Log Analysis and IBM Cloud Activity Tracker services are deprecated and will no longer be supported as of 30 March 2025. Customers will need to migrate to IBM Cloud Logs, which replaces these two services, before 30 March 2025.
 {: deprecated}
 
 Tracking {{site.data.keyword.cos_short}} events with {{site.data.keyword.at_full}} provides a record of what is happening with your data. The {{site.data.keyword.at_full_notm}} service provides the framework and functionality to monitor API calls to services on the IBM Cloud and produces the evidence to comply with corporate policies and market industry-specific regulations.
@@ -55,8 +55,8 @@ Optionally, you can use the [TCO Optimizer](/docs/cloud-logs?topic=cloud-logs-tc
 
 [Get started with {{site.data.keyword.at_full_notm}} Event Routing](/docs/atracker?topic=atracker-getting-started) to configure routing for your IBM Cloud Object Storage auditing events. You can use Activity Tracker Event Routing, a platform service, to manage auditing events at the account-level by configuring targets and routes that define where auditing data is routed.
 
-Activity Tracker Event Routing supports routing IBM COS bucket logs to the following targets
--	[Another COS Bucket](/docs/atracker?topic=atracker-getting-started-target-cos)
+Activity Tracker Event Routing supports routing {{site.data.keyword.cos_full_notm}} bucket logs to the following targets
+-	[Another {{site.data.keyword.cos_short}} Bucket](/docs/atracker?topic=atracker-getting-started-target-cos)
 -	[Event Streams](/docs/atracker?topic=atracker-getting-started-target-event-streams)
 -	[IBM Cloud Logs](/docs/cloud-logs?topic=cloud-logs-getting-started)
 
@@ -64,20 +64,20 @@ Activity Tracker Event Routing supports routing IBM COS bucket logs to the follo
 ## Configure Activity Tracking Events on your IBM Cloud Object Storage Bucket (Recommended)
 {: #at-configure}
 
-Event tracking can be enabled on your IBM Cloud Object Storage bucket at the time of bucket provisioning, or by updating the bucket configuration after bucket creation. Event tracking will only apply to COS requests made after enablement.
+Event tracking can be enabled on your IBM Cloud Object Storage bucket at the time of bucket provisioning, or by updating the bucket configuration after bucket creation. Event tracking applies only to {{site.data.keyword.cos_short}} requests made after enablement.
 
-By default, COS events that report on global actions, such as bucket creation, are collected automatically. You can monitor global actions through the Activity Tracker instance located in the Frankfurt location.
+By default, {{site.data.keyword.cos_short}} events that report on global actions, such as bucket creation, are collected automatically. You can monitor global actions through the Activity Tracker instance located in the Frankfurt location.
 
-IBM COS also optionally supports tracking on these event types:
+{{site.data.keyword.cos_full_notm}} also optionally supports tracking on these event types:
 - Management Events – Requests related to managing bucket and object configuration
 - Read Data Events – Requests related to object list and read requests
 - Write Data Events – These are all events related to writing and deleting objects
 
-Refer to the COS API events to see the full list of Management, Read Data, and Write Data actions that produce events.
+Refer to the {{site.data.keyword.cos_short}} API events to see the full list of Management, Read Data, and Write Data actions that produce events.
 
-Use the [COS Resource Configuration API](/docs/apis/cos/cos-configuration) to configure tracking of these events on your bucket
+Use the [{{site.data.keyword.cos_short}} Resource Configuration API](/docs/apis/cos/cos-configuration) to configure tracking of these events on your bucket
 
-When event tracking is enabled, all events are sent to the default receiving location for IBM Cloud Activity Tracker Event Router that are based on the location of the bucket. Refer to [IBM COS Service Integration](/docs/cloud-object-storage?topic=cloud-object-storage-service-availability) to see this default mapping. Use Activity Tracker Event Router rules to route events to an alternative location or target service. See [Managing Rules](/docs/atracker?topic=atracker-route_v2) to learn more.
+When event tracking is enabled, all events are sent to the default receiving location for IBM Cloud Activity Tracker Event Router that are based on the location of the bucket. Refer to [{{site.data.keyword.cos_full_notm}} Service Integration](/docs/cloud-object-storage?topic=cloud-object-storage-service-availability) to see this default mapping. Use Activity Tracker Event Router rules to route events to an alternative location or target service. See [Managing Rules](/docs/atracker?topic=atracker-route_v2) to learn more.
 
 ### How to configure {{site.data.keyword.at_full_notm}} on your bucket (Recommended)
 {: #at-examples-recommended}
@@ -92,7 +92,7 @@ Select the UI, API or Terraform tab at the top of this topic to display the exam
 2.	Choose the bucket for which you want to enable event tracking.
 3.	Navigate to the configuration tab.
 4.	Scroll down to the advanced configuration section and toggle on the events you want to track for this bucket.
-5.	After a few minutes, any activity will be visible in the Activity Tracker web UI.
+5.	After a few minutes, any activity is visible in the Activity Tracker web UI.
 
 ### Examples
 {: #at-api-example-recommended}
@@ -261,7 +261,7 @@ GO SDK example
 ## Configure Activity Tracking Events on your IBM Cloud Object Storage Bucket (Legacy)
 {: #at-configure-legacy}
 
-Enable IBM Activity Tracking on your COS bucket by specifying the target CRN of the Activity Tracker instance in the [COS Resource Configuration API](/docs/apis/cos/cos-configuration). Specify the CRN to define the route for COS events.
+Enable IBM Activity Tracking on your {{site.data.keyword.cos_short}} bucket by specifying the target CRN of the Activity Tracker instance in the [{{site.data.keyword.cos_short}} Resource Configuration API](/docs/apis/cos/cos-configuration). Specify the CRN to define the route for {{site.data.keyword.cos_short}} events.
 
 Management events are always enabled when a CRN is set on the Activity Tracking configuration
 
@@ -269,24 +269,24 @@ The legacy model also supports optionally enabling tracking on the following eve
 - Read Data Events – Requests related to object list and read requests
 - Write Data Events – These are all events related to writing and deleting objects
 
-IBM Cloud observability routing services are the standardized way for customers to manage routing of platform observability data.  Service-specific routing configurations like COS are being deprecated.
+IBM Cloud observability routing services are the standardized way for customers to manage routing of platform observability data.  Service-specific routing configurations like {{site.data.keyword.cos_short}} are being deprecated.
 {: note}
 
-It is recommended that customers [remove these legacy routing configurations](/docs/cloud-object-storage?topic=cloud-object-storage-at&interface=ui#at-legacy-upgrade) that use CRNs and instead use the IBM Activity Tracker Event Routing service to route events to other locations.
+[Remove these legacy routing configurations](/docs/cloud-object-storage?topic=cloud-object-storage-at&interface=ui#at-legacy-upgrade) that use CRNs and instead use the IBM Activity Tracker Event Routing service to route events to other locations.
 
-IBM COS will continue to support legacy configurations where a CRN was specified that differs from the default location.
+{{site.data.keyword.cos_full_notm}} continues to support legacy configurations where a CRN was specified that differs from the default location.
 
-### Upgrading from Legacy to the Recommended Event Tracking on your COS bucket
+### Upgrading from Legacy to the Recommended Event Tracking on your {{site.data.keyword.cos_short}} bucket
 {: #at-legacy-upgrade}
 
-To upgrade from the legacy configuration using the Resource Configuration API, remove the target Activity Tracker instance CRN. Events will now route to the default Activity Tracker Event Router receiving location as described in [COS Service Integration](/docs/cloud-object-storage?topic=cloud-object-storage-service-availability). Provision an instance of Activity Tracker hosted event search at this location or define a routing rule prior to upgrading to ensure there’s no interruption in event logging.
+To upgrade from the legacy configuration using the Resource Configuration API, remove the target Activity Tracker instance CRN. Events now route to the default Activity Tracker Event Router receiving location as described in [{{site.data.keyword.cos_short}} Service Integration](/docs/cloud-object-storage?topic=cloud-object-storage-service-availability). Provision an instance of Activity Tracker hosted event search at this location or define a routing rule before upgrading to ensure there’s no interruption in event logging.
 
-### Example patch to transition from the Legacy to Recommended event tracking configuration on your COS bucket
+### Example patch to transition from the Legacy to Recommended event tracking configuration on your {{site.data.keyword.cos_short}} bucket
 {: #at-legacy-upgrade-examples}
 
 Select the UI, API, or Terraform tab at the top of this topic to see examples of patchs.
 
-### UI example patch to transition from the Legacy to Recommended event tracking configuration on your COS bucket
+### UI example patch to transition from the Legacy to Recommended event tracking configuration on your {{site.data.keyword.cos_short}} bucket
 {: #at-ui-example-legacy}
 {: ui}
 
@@ -294,7 +294,7 @@ Select the UI, API, or Terraform tab at the top of this topic to see examples of
 2.	Choose the bucket for which you want to upgrade.
 3.	Navigate to the configuration tab.
 4.	Scroll down to the advanced configuration section and locate the configuration panel for Activity Tracker.
-5.	Click on the top right corner of the panel and select upgrade.
+5.	Click the top right corner of the panel and select upgrade.
 6.	Confirm you would like to upgrade event tracking for this bucket.
 
 

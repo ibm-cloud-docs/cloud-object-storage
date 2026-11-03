@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: object storage, python, sdk, aspera, apache, asperatransfermanager
 
@@ -32,9 +32,9 @@ Detailed documentation can be found at [here](https://ibm.github.io/ibm-cos-sdk-
 ## Creating a client and sourcing credentials
 {: #python-credentials}
 
-To connect to COS, a client is created and configured using credential information (API key and service instance ID). These values can also be automatically sourced from a credentials file or from environment variables.
+To connect to {{site.data.keyword.cos_short}}, a client is created and configured using credential information (API key and service instance ID). These values can also be automatically sourced from a credentials file or from environment variables.
 
-After generating a [Service Credential](/docs/cloud-object-storage?topic=cloud-object-storage-service-credentials), the resulting JSON document can be saved to `~/.bluemix/cos_credentials`. The SDK will automatically source credentials from this file unless other credentials are explicitly set during client creation. If the `cos_credentials` file contains HMAC keys the client authenticates with a signature, otherwise the client uses the provided API key to authenticate by using a bearer token (using an API key still requires the `config=Config(signature_version="oauth")` to be included during client creation).
+After generating a [Service Credential](/docs/cloud-object-storage?topic=cloud-object-storage-service-credentials), the resulting JSON document can be saved to `~/.bluemix/cos_credentials`. The SDK automatically sources credentials from this file unless other credentials are explicitly set during client creation. If the `cos_credentials` file contains HMAC keys the client authenticates with a signature, otherwise the client uses the provided API key to authenticate by using a bearer token (using an API key still requires the `config=Config(signature_version="oauth")` to be included during client creation).
 
 If migrating from AWS S3, you can also source credentials data from `~/.aws/credentials` in the format:
 
@@ -70,7 +70,7 @@ In your code, you must remove the angled brackets or any other excess characters
 ### Initializing configuration
 {: #python-examples-init}
 
-This example creates a `resource` object. A resource provides an object-oriented interface to COS. This allows for a higher level of abstraction than the low-level calls provided by a client object.
+This example creates a `resource` object. A resource provides an object-oriented interface to {{site.data.keyword.cos_short}}. This allows for a higher level of abstraction than the low-level calls provided by a client object.
 
 Note that some operations (such as Aspera high-speed transfer) require a `client` object. Aspera itself requires Python version 3.6.
 {: important}
@@ -98,7 +98,7 @@ cos_resource = ibm_boto3.resource("s3",
 {: codeblock}
 {: python}
 
-A client provides a low-level interface to the COS S3 API. This allows for processing HTTP responses directly, rather than making use of abstracted methods and attributes provided by a resource to access the information contained in headers or XML response payloads.
+A client provides a low-level interface to the {{site.data.keyword.cos_short}} S3 API. This allows for processing HTTP responses directly, rather than making use of abstracted methods and attributes provided by a resource to access the information contained in headers or XML response payloads.
 
 ```python
 
@@ -1050,7 +1050,7 @@ print(get_store.result)
 
 
 
-### Create a new COS bucket with object lock enabled
+### Create a new {{site.data.keyword.cos_short}} bucket with object lock enabled
 {: #python-examples-create-bucket-ol}
 
 ```python
@@ -1064,7 +1064,7 @@ print(get_store.result)
 {: codeblock}
 {: python}
 
-### Put object lock configuration with compliance mode on COS bucket
+### Put object lock configuration with compliance mode on {{site.data.keyword.cos_short}} bucket
 {: #python-examples-put-retention-bucket}
 
 ```python
@@ -1078,7 +1078,7 @@ def objectlock_configuration_on_bucket(bucket_name):
 {: codeblock}
 {: python}
 
-### Put object lock configuration with governance mode on COS bucket
+### Put object lock configuration with governance mode on {{site.data.keyword.cos_short}} bucket
 {: #python-examples-put-retention-ol-bucket}
 
 ```python
@@ -1092,7 +1092,7 @@ def objectlock_configuration_with_governance_mode_on_bucket(bucket_name):
 {: codeblock}
 {: python}
 
-### Get object lock configuration on COS bucket
+### Get object lock configuration on {{site.data.keyword.cos_short}} bucket
 {: #python-examples-get-retention-ol}
 
 ```python
@@ -1108,7 +1108,7 @@ def objectlock_configuration_with_governance_mode_on_bucket(bucket_name):
 
 
 
-### Upload an object with governance mode to COS bucket
+### Upload an object with governance mode to {{site.data.keyword.cos_short}} bucket
 {: #python-examples-upload-bucket-governance}
 
 ```python
@@ -1207,7 +1207,7 @@ Key Protect can be added to a storage bucket to encrypt sensitive data at rest i
 ### Before You Begin
 {: #python-examples-kp-prereqs}
 
-The following items are necessary in order to create a bucket with Key-Protect enabled:
+The following items are necessary to create a bucket with Key-Protect enabled:
 
 * A Key Protect service [provisioned](/docs/key-protect?topic=key-protect-provision)
 * A Root key available (either [generated](/docs/key-protect?topic=key-protect-create-root-keys) or [imported](/docs/key-protect?topic=key-protect-import-root-keys))
@@ -1270,7 +1270,7 @@ Methods
 
 **Legacy Notice**: Support for Aspera is considered legacy. Users are recommended to use [Aspera Transfer SDK](https://developer.ibm.com/apis/catalog/aspera--aspera-transfer-sdk){: external}.
 
-By installing the [Aspera high-speed transfer library](/docs/cloud-object-storage?topic=cloud-object-storage-aspera#aspera-transfer-sdk), you can use high-speed file transfers within your application. The Aspera library is closed-source, and thus an optional dependency for the COS SDK (which uses an Apache license).
+By installing the [Aspera high-speed transfer library](/docs/cloud-object-storage?topic=cloud-object-storage-aspera#aspera-transfer-sdk), you can use high-speed file transfers within your application. The Aspera library is closed-source, and thus an optional dependency for the {{site.data.keyword.cos_short}} SDK (which uses an Apache license).
 
 Each Aspera session creates an individual `ascp` process that runs on the client machine to perform the transfer. Ensure that your computing environment can allow this process to run.
 {: tip}
@@ -1574,7 +1574,7 @@ with AsperaTransferManager(client) as transfer_manager:
 
 **Cause:** If there are different versions of Python installed on your environment, then you might encounter installation failures when you try to install the Aspera SDK. This can be caused by a missing DLL files or wrong DLL in path.
 
-**Solution:** The first step to resolving this issue would be to reinstall the Aspera libraries. There might have been a failure during the installation. As a result this might have affected the DLL files. If that does not resolve the issues, then you will be required to update your version of Python. If you are unable to do this, then you can use installation [Intel® Distribution for Python*](https://software.intel.com/en-us/distribution-for-python){: external}. This should allow you to install the Aspera SDK on Python 3.6.x without any issues.
+**Solution:** The first step to resolving this issue would be to reinstall the Aspera libraries. There might have been a failure during the installation. As a result this might have affected the DLL files. If that does not resolve the issues, then you must update your version of Python. If you are unable to do this, then you can use installation [Intel® Distribution for Python*](https://software.intel.com/en-us/distribution-for-python){: external}. This should allow you to install the Aspera SDK on Python 3.6.x without any issues.
 
 ## Updating metadata
 {: #python-examples-metadata}
@@ -1646,7 +1646,7 @@ def update_metadata_copy(bucket_name, item_name, key, value):
 ### Add a protection configuration to an existing bucket
 {: #python-examples-immutable-add}
 
-Objects written to a protected bucket cannot be deleted until the protection period has expired and all legal holds on the object are removed. The bucket's default retention value is given to an object unless an object-specific value is provided when the object is created. Objects in protected buckets that are no longer under retention (retention period has expired and the object does not have any legal holds), when overwritten, will again come under retention. The new retention period can be provided as part of the object overwrite request or the default retention time of the bucket will be given to the object.
+Objects written to a protected bucket cannot be deleted until the protection period has expired and all legal holds on the object are removed. The bucket's default retention value is given to an object unless an object-specific value is provided when the object is created. Objects in protected buckets that are no longer under retention (retention period has expired and the object does not have any legal holds), when overwritten, come under retention again. The new retention period can be provided as part of the object overwrite request or the default retention time of the bucket is given to the object.
 
 The minimum and maximum supported values for the retention period settings `MinimumRetention`, `DefaultRetention`, and `MaximumRetention` are a minimum of 0 days and a maximum of 365243 days (1000 years).
 
@@ -1694,13 +1694,13 @@ def get_protection_configuration_on_bucket(bucket_name):
 ### Upload a protected object
 {: #python-examples-immutable-upload}
 
-Objects in protected buckets that are no longer under retention (retention period has expired and the object does not have any legal holds), when overwritten, will again come under retention. The new retention period can be provided as part of the object overwrite request or the default retention time of the bucket will be given to the object.
+Objects in protected buckets that are no longer under retention (retention period has expired and the object does not have any legal holds), when overwritten, come under retention again. The new retention period can be provided as part of the object overwrite request or the default retention time of the bucket is given to the object.
 
 
 |Value	| Type	| Description |
 | --- | --- | --- |
-|`Retention-Period` | Non-negative integer (seconds) | Retention period to store on the object in seconds. The object can be neither overwritten nor deleted until the amount of time that is specified in the retention period has elapsed. If this field and `Retention-Expiration-Date` are specified a `400`  error is returned. If neither is specified the bucket's `DefaultRetention` period will be used. Zero (`0`) is a legal value assuming the bucket's minimum retention period is also `0`. |
-| `Retention-expiration-date` | Date (ISO 8601 Format) | Date on which it will be legal to delete or modify the object. You can only specify this or the Retention-Period header. If both are specified a `400`  error will be returned. If neither is specified the bucket's DefaultRetention period will be used. |
+|`Retention-Period` | Non-negative integer (seconds) | Retention period to store on the object in seconds. The object can be neither overwritten nor deleted until the amount of time that is specified in the retention period has elapsed. If this field and `Retention-Expiration-Date` are specified a `400`  error is returned. If neither is specified the bucket's `DefaultRetention` period is used. Zero (`0`) is a legal value assuming the bucket's minimum retention period is also `0`. |
+| `Retention-expiration-date` | Date (ISO 8601 Format) | Date on which it is legal to delete or modify the object. You can only specify this or the Retention-Period header. If both are specified a `400`  error is returned. If neither is specified the bucket's DefaultRetention period is used. |
 | `Retention-legal-hold-id` | string | A single legal hold to apply to the object. A legal hold is a Y character long string. The object cannot be overwritten or deleted until all legal holds associated with the object are removed. |
 
 ```py
@@ -1772,9 +1772,9 @@ def upload_file_with_retention(bucket_name, object_name, path_to_file, retention
 The object can support 100 legal holds:
 
 * A legal hold identifier is a string of maximum length 64 characters and a minimum length of 1 character. Valid characters are letters, numbers, and the symbols `!`, `_`, `.`, `*`, `(`, `)`, and `-`.
-* If the addition of the given legal hold exceeds 100 total legal holds on the object, the new legal hold will not be added, a `400` error is returned.
-* If an identifier is too long, it will not be added to the object and a `400` error is returned.
-* If an identifier contains invalid characters, it will not be added to the object and a `400` error is returned.
+* If the addition of the given legal hold exceeds 100 total legal holds on the object, the new legal hold is not added, and a `400` error is returned.
+* If an identifier is too long, it is not added to the object, and a `400` error is returned.
+* If an identifier contains invalid characters, it is not added to the object, and a `400` error is returned.
 * If an identifier is already in use on an object, the existing legal hold is not modified and the response indicates that the identifier was already in use with a `409` error.
 * If an object does not have retention period metadata, a `400` error is returned and adding or removing a legal hold is not allowed.
 
@@ -1819,7 +1819,7 @@ The retention expansion value is set in one of three ways:
 
 The current retention period that is stored in the object metadata is either increased by the given more time or replaced with the new value, depending on the parameter that is set in the `extendRetention` request. In all cases, the extend retention parameter is checked against the current retention period and the extended parameter is only accepted if the updated retention period is greater than the current retention period.
 
-Objects in protected buckets that are no longer under retention (retention period has expired and the object does not have any legal holds), when overwritten, will again come under retention. The new retention period can be provided as part of the object overwrite request or the default retention time of the bucket will be given to the object.
+Objects in protected buckets that are no longer under retention (retention period has expired and the object does not have any legal holds), when overwritten, come under retention again. The new retention period can be provided as part of the object overwrite request or the default retention time of the bucket is given to the object.
 
 ```py
 def extend_retention_period_on_object(bucket_name, object_name, additional_seconds):

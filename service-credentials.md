@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: authorization, iam, basics, credentials
 
@@ -31,7 +31,7 @@ Use the following steps to create a service credential:
 1. Click **New credential** and provide the necessary information. If you want to generate HMAC credentials, switch the `Include HMAC Credential` to `On`. Verify the option is switched to `On` before continuing.
 1. Click **Add** to generate service credential.
 
-When creating a service credential, it is possible to provide a value of `None` for the role.  This will prevent the creation of unintended or unnecessary IAM access policies. Any access policies for the associated service ID will need to be managed using the IAM console or APIs.
+When creating a service credential, you can provide a value of `None` for the role.  This prevents the creation of unintended or unnecessary IAM access policies. Any access policies for the associated service ID must be managed by using the IAM console or APIs.
 {: tip}
 
 The credential has the following values:
@@ -66,7 +66,7 @@ This is an example of a service credential:
 }
 ```
 
-You can also use the IBM Cloud CLI to create a new service credential (which is a subset of something called a *service key*). This example extracts the credential and writes it to a file where the IBM COS SDKs can automatically source the API key and Service Instance ID. First, create the Service Key (called `config-example` and associated with a COS instance called `cos-dev-enablement` in this example):
+You can also use the IBM Cloud CLI to create a new service credential (which is a subset of something called a *service key*). This example extracts the credential and writes it to a file where the {{site.data.keyword.cos_full_notm}} SDKs can automatically source the API key and Service Instance ID. First, create the Service Key (called `config-example` and associated with an {{site.data.keyword.cos_short}} instance called `cos-dev-enablement` in this example):
 
 ```sh
 ic resource service-key-create config-example --instance-name cos-dev-enablement
@@ -387,7 +387,7 @@ If you prefer to limit visibility of the API key after its creation, follow the 
 ## API Key vs HMAC
 {: #service-credentials-iam-hmac}
 
-In general IAM API Keys are the preferred method of authentication for {{site.data.keyword.cos_full}}. HMAC is supported primarily for compatibility with an earlier version with applications which migrated from IaaS {{site.data.keyword.cos_short}} and legacy S3 applications. IAM is also natively supported when developing applications with the COS SDKs. Token expiration and refresh are handled automatically to simplify the process.
+In general IAM API Keys are the preferred method of authentication for {{site.data.keyword.cos_full}}. HMAC is supported primarily for compatibility with an earlier version with applications which migrated from IaaS {{site.data.keyword.cos_short}} and legacy S3 applications. IAM is also natively supported when developing applications with the {{site.data.keyword.cos_short}} SDKs. Token expiration and refresh are handled automatically to simplify the process.
 
 
 For more information about IAM visit - [Getting started with IAM](/docs/cloud-object-storage?topic=cloud-object-storage-iam)

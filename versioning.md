@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: data, versioning, loss prevention
 
@@ -18,16 +18,16 @@ subcollection: cloud-object-storage
 Turn on versioning for {{site.data.keyword.cos_full}} buckets to keep object versions, recover from accidental deletion, and restore earlier versions.
 {: shortdesc}
 
-Versioning allows multiple revisions of a single object to exist in the same bucket. Each version of an object can be queried, read, restored from an archived state, or deleted. Enabling versioning on a bucket can mitigate data loss from user error or inadvertent deletion. When an object is overwritten, a new version is created, and the previous version of the object is automatically preserved.  Therefore, in a versioning-enabled bucket, objects that are deleted as a result of accidental deletion or overwrite can easily be recovered by restoring a previous version of the object.  If an object is deleted, it is replaced by a _delete marker_ and the previous version is saved (nothing is permanently deleted). To permanently delete individual versions of an object, a delete request must specify a _version ID_. A `GET` request for an object will retrieve the most recently stored version.  If the current version is a delete marker, IBM COS returns a `404 Not Found` error.
+Versioning allows multiple revisions of a single object to exist in the same bucket. Each version of an object can be queried, read, restored from an archived state, or deleted. Enabling versioning on a bucket can mitigate data loss from user error or inadvertent deletion. When an object is overwritten, a new version is created, and the previous version of the object is automatically preserved.  Therefore, in a versioning-enabled bucket, objects that are deleted as a result of accidental deletion or overwrite can easily be recovered by restoring a previous version of the object.  If an object is deleted, it is replaced by a _delete marker_ and the previous version is saved (nothing is permanently deleted). To permanently delete individual versions of an object, a delete request must specify a _version ID_. A `GET` request for an object retrieves the most recently stored version.  If the current version is a delete marker, {{site.data.keyword.cos_full_notm}} returns a `404 Not Found` error.
 
-After a bucket has enabled versioning, all the objects in the bucket are versioned.  All new objects (created after enabling versioning on a bucket) will receive a permanently assigned version ID. Objects created before versioning was enabled (on the bucket) are assigned a version of `null`.  When an object with a `null` version ID is overwritten or deleted it is assigned a new version ID. Suspending versioning does not alter any existing objects, but will change the way future requests are handled by IBM COS. Once enabled, versioning can only be suspended, and not fully disabled.  Therefore, a bucket can have three states related to versioning: 1. Default (unversioned), 2. Enabled, or 3. Suspended.
+After a bucket has enabled versioning, all the objects in the bucket are versioned.  All new objects (created after enabling versioning on a bucket) receive a permanently assigned version ID. Objects created before versioning was enabled (on the bucket) are assigned a version of `null`.  When an object with a `null` version ID is overwritten or deleted it is assigned a new version ID. Suspending versioning does not alter any existing objects, but changes the way future requests are handled by {{site.data.keyword.cos_full_notm}}. Once enabled, versioning can only be suspended, and not fully disabled.  Therefore, a bucket can have three states related to versioning: 1. Default (unversioned), 2. Enabled, or 3. Suspended.
 
 ## Getting started with versioning
 {: #versioning-getting-started}
 
 First, create a new bucket with object versioning enabled.
 
-1. After navigating to your object storage instance, click on **Create bucket**.
+1. After navigating to your object storage instance, click **Create bucket**.
 2. Choose a region and resiliency, then look for **Object versioning** and toggle the selector to **Enabled**.
 
 ![Enable versioning](images/versioning_enable.png){: caption="Enable versioning"}
@@ -35,7 +35,7 @@ First, create a new bucket with object versioning enabled.
 Then create a versioned object.
 
 1. Navigate your new bucket, and upload a file by dragging it onto the browser window.
-2. After the object has uploaded successfully, upload another object with the same name.  Instead of being overwritten, the file will be assigned a UUID and saved as a non-current version of the object.
+2. After the object has uploaded successfully, upload another object with the same name.  Instead of being overwritten, the file is assigned a UUID and saved as a non-current version of the object.
 3. Toggle **View versions** to see and interact with alternate versions of objects.
 
 ![View versions](images/versioning_objects.png){: caption="View versions"}
@@ -55,7 +55,7 @@ Then create a versioned object.
 ## Consistency and data integrity
 {: #versioning-consistency}
 
-While IBM COS provides strong consistency for all data IO operations, bucket configuration is eventually consistent. After enabling versioning for the first time on a bucket, it may take a few moments for the configuration to propagate across the system. Although versioning may appear to be enabled, it is recommended to wait 5 minutes after enabling versioning to make any requests that are expected to create versions or delete markers.
+While {{site.data.keyword.cos_full_notm}} provides strong consistency for all data IO operations, bucket configuration is eventually consistent. After enabling versioning for the first time on a bucket, it may take a few moments for the configuration to propagate across the system. Although versioning may appear to be enabled, wait 5 minutes after enabling versioning to make any requests that are expected to create versions or delete markers.
 
 ## IAM actions
 {: #versioning-iam}
@@ -81,7 +81,7 @@ There are new IAM actions associated with versioning.
 ## Activity Tracker events
 {: #versioning-at}
 
-Versioning will generate new events.
+Versioning generates new events.
 
 - `cloud-object-storage.bucket-versioning.create`
 - `cloud-object-storage.bucket-versioning.read`
@@ -89,14 +89,14 @@ Versioning will generate new events.
 
 Management events for versioned buckets contain a `requestData.versioning.state` field, indicating whether versioning is enabled or suspended on a bucket.
 
-The basic `HEAD`, `GET`, `PUT`, and `DELETE` actions that act on or create versions of objects will include a `target.versionId` field.  The `target.versionId` field is also present when completing a multipart upload and when copying objects or parts, if a new version is created because of those actions.
+The basic `HEAD`, `GET`, `PUT`, and `DELETE` actions that act on or create versions of objects include a `target.versionId` field.  The `target.versionId` field is also present when completing a multipart upload and when copying objects or parts, if a new version is created because of those actions.
 
 A `responseData.deleteMarker.created` field is present when an object is deleted and a delete marker is created.
 
 ## Usage and accounting
 {: #versioning-usage}
 
-All versions are metered as if they were equal objects.  This means that if a bucket contains a single object with five previous versions, the `object_count` field returned by the [Resource Configuration API](/docs/apis/cos/cos-configuration) will be `6`, even though it will appear as if there is only a single object in the bucket.  Likewise, accumulated versions contribute to total usage and are billable. In addition to the `object_count` field returned by the [Read Bucket Metadata API](/docs/apis/cos/cos-configuration), the API response body contains several new fields associated with versioning:
+All versions are metered as if they were equal objects.  This means that if a bucket contains a single object with five previous versions, the `object_count` field returned by the [Resource Configuration API](/docs/apis/cos/cos-configuration) is `6`, even though it appears as if there is only a single object in the bucket.  Likewise, accumulated versions contribute to total usage and are billable. In addition to the `object_count` field returned by the [Read Bucket Metadata API](/docs/apis/cos/cos-configuration), the API response body contains several new fields associated with versioning:
 
 - `noncurrent_object_count`: Number of non-current object versions in the bucket in `int64` format.
 - `noncurrent_bytes_used`: Total size of all non-current object versions in the bucket in `int64` format.
@@ -107,19 +107,19 @@ As mentioned, versioning can only be enabled or suspended. If for any reason the
 ## Interactions
 {: #versioning-limitations}
 
-The IBM COS implementation of the S3 APIs for versioning is identical to the AWS S3 APIs for versioning, with a few differences.
+The {{site.data.keyword.cos_full_notm}} implementation of the S3 APIs for versioning is identical to the AWS S3 APIs for versioning, with a few differences.
 
 ### Archiving and expiring versioned objects
 {: #versioning-archive}
 
-Lifecycle configurations are permitted in a version-enabled bucket.  However, unlike Amazon S3, new versions are subject to the archive rule in the same manner as regular objects. Objects are given a transition date when they are created, and are archived on their individual transition date, regardless of whether they are current or non-current versions.  Overwriting an object does not affect the transition date of the previous version, and the new (current) version will be assigned a transition date.
+Lifecycle configurations are permitted in a version-enabled bucket.  However, unlike Amazon S3, new versions are subject to the archive rule in the same manner as regular objects. Objects are given a transition date when they are created, and are archived on their individual transition date, regardless of whether they are current or non-current versions.  Overwriting an object does not affect the transition date of the previous version, and the new (current) version is assigned a transition date.
 
 It is not possible to use `NoncurrentVersionTransition` rules to archive _only_ non-current versions of objects in a lifecycle configuration.
 
 ### Immutable Object Storage (WORM)
 {: #versioning-worm}
 
-The IBM COS implementation of Immutable Object Storage (that is, retention policies) is not permitted in buckets with versioning enabled. Attempts to create a retention policy will fail, as will attempts to enable versioning on a bucket with an retention policy.  
+The {{site.data.keyword.cos_full_notm}} implementation of Immutable Object Storage (that is, retention policies) is not permitted in buckets with versioning enabled. Attempts to create a retention policy fail, as do attempts to enable versioning on a bucket with an retention policy.  
 
 ## Supported S3 APIs
 {: #versioning-apis}
@@ -239,11 +239,11 @@ This returns an XML response body:
 
 **`delimiter`**: A delimiter is a character that you specify to group keys. All keys that contain the same string between the prefix and the first occurrence of the delimiter are grouped under a single result element in `CommonPrefixes`. These groups are counted as one result against the max-keys limitation. These keys are not returned elsewhere in the response.
 
-**`encoding-type`**: Requests COS to url-encode the object keys in the response. Object keys may contain any Unicode character; however, XML 1.0 parser cannot parse some characters, such as characters with an ASCII value from 0 to 10. For characters that are not supported in XML 1.0, you can add this parameter to request that COS encodes the keys in the response. Valid value: `url`.
+**`encoding-type`**: Requests {{site.data.keyword.cos_short}} to url-encode the object keys in the response. Object keys may contain any Unicode character; however, XML 1.0 parser cannot parse some characters, such as characters with an ASCII value from 0 to 10. For characters that are not supported in XML 1.0, you can add this parameter to request that {{site.data.keyword.cos_short}} encodes the keys in the response. Valid value: `url`.
 
 **`key-marker`**: Specifies the key to start with when listing objects in a bucket.
 
-**`max-keys`**: Sets the maximum number of keys returned in the response. By default the API returns up to 1,000 key names. The response might contain fewer keys but will never contain more.
+**`max-keys`**: Sets the maximum number of keys returned in the response. By default the API returns up to 1,000 key names. The response might contain fewer keys but never contains more.
 
 **`prefix`**: Use this parameter to select only those keys that begin with the specified prefix.
 
@@ -393,12 +393,12 @@ In this case, `vers.json` is a simple document:
 ## SDK examples
 {: #versioning-sdks}
 
-The following examples make use of the IBM COS SDKs for Python and Node.js, although the implementation of object versioning should be fully compatible with any S3-compatible library or tool that allows for the setting of custom endpoints.  Using third-party tools requires HMAC credentials in order to calculate AWS V4 signatures.  For more information on HMAC credentials, [see the documentation](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-uhc-hmac-credentials-main).
+The following examples make use of the {{site.data.keyword.cos_full_notm}} SDKs for Python and Node.js, although the implementation of object versioning should be fully compatible with any S3-compatible library or tool that allows for the setting of custom endpoints.  Using third-party tools requires HMAC credentials to calculate AWS V4 signatures.  For more information on HMAC credentials, [see the documentation](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-uhc-hmac-credentials-main).
 
 ### Python
 {: #versioning-sdks-python}
 
-Enabling versioning using the IBM COS SDK for Python can be done using either the [high-level resource](https://ibm.github.io/ibm-cos-sdk-python/reference/services/s3.html#service-resource) or [low-level client](https://ibm.github.io/ibm-cos-sdk-python/reference/services/s3.html#client) syntax.
+Enabling versioning using the {{site.data.keyword.cos_full_notm}} SDK for Python can be done using either the [high-level resource](https://ibm.github.io/ibm-cos-sdk-python/reference/services/s3.html#service-resource) or [low-level client](https://ibm.github.io/ibm-cos-sdk-python/reference/services/s3.html#client) syntax.
 
 Using a resource:
 
@@ -490,7 +490,7 @@ The Python APIs are very flexible, and there are many different ways to accompli
 ### Node.js
 {: #versioning-sdks-node}
 
-Enabling versioning using the [IBM COS SDK for Node.js](https://ibm.github.io/ibm-cos-sdk-js/AWS/S3.html#putBucketVersioning-property):
+Enabling versioning using the [{{site.data.keyword.cos_full_notm}} SDK for Node.js](https://ibm.github.io/ibm-cos-sdk-js/AWS/S3.html#putBucketVersioning-property):
 
 ```js
 const IBM = require('ibm-cos-sdk');

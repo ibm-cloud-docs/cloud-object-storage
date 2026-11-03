@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2024, {CURRENT_YEAR}]
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: data, cost, pricing, isv
 
@@ -35,7 +35,7 @@ The built-in monthly allowances for API operations and egress eliminate cost var
 ## Terminology
 {: #onerate-terminology}
 
-- **Egress**: Outbound data read via public endpoints (charged as GB/month)
+- **Egress**: Outbound data read through public endpoints (charged as GB/month)
 - **Allowances**: Bundled thresholds for Class A/B requests and egress based on stored capacity
 
 ## Use cases

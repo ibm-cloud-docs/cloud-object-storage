@@ -57,12 +57,12 @@ Read or write operations typically target a specific object name which is also r
 ## Scenarios
 {: #object-access-scenarios}
 
-The following examples show how to use IAM policies and conditions to grant access to individual objects in a bucket. We will continue to use the example bucket shown above. These examples show excerpts of the full access policy with respect to configuring the condition statements. For more information, see [Assigning access to objects within a bucket using IAM access conditions](/docs/cloud-object-storage?topic=cloud-object-storage-fgac-iam-access-conditions&interface=cli).
+The following examples show how to use IAM policies and conditions to grant access to individual objects in a bucket. We continue to use the example bucket shown above. These examples show excerpts of the full access policy with respect to configuring the condition statements. For more information, see [Assigning access to objects within a bucket using IAM access conditions](/docs/cloud-object-storage?topic=cloud-object-storage-fgac-iam-access-conditions&interface=cli).
 
 ### Scenario 1: Grant Adam read access to all objects in the ```User1``` folder only.
 {: #object-access-scenario-1}
 
-This will give Adam the ability to read all objects that start with the key name of ```User1/```. This will not give Adam the ability to list objects and he therefore cannot navigate the UI to access these objects. Adam can only retrieve objects in the ```User1``` folder through non-UI methods. Use a wildcard in the policy to give access to all possible objects that begin with ```User1/```. Failure to include a wildcard would give Adam only access to the object named ```User1/```.
+This policy gives Adam the ability to read all objects that start with the key name of ```User1/```. This policy does not give Adam the ability to list objects and he therefore cannot navigate the UI to access these objects. Adam can only retrieve objects in the ```User1``` folder through non-UI methods. Use a wildcard in the policy to give access to all possible objects that begin with ```User1/```. Failure to include a wildcard would give Adam only access to the object named ```User1/```.
 
 ```sh
 "control": {
@@ -90,7 +90,7 @@ This will give Adam the ability to read all objects that start with the key name
 ### Scenario 2: Grant Adam list and read access to all objects in the ```User1``` folder.
 {: #object-access-scenario-2}
 
-This will give Adam the ability to read and list all objects that start with the key name of ```User1/```. Also, use a wildcard in the ```prefix``` condition attribute. Failure to include the wildcard results in Adam only having List access to the first level of objects or folders in the ```User1``` folder. This policy will not permit Adam to list the bucket at the root level. If Adam uses the UI, he must search the bucket with the specific prefix of ```User1/``` to see the objects for which he has access.
+This policy gives Adam the ability to read and list all objects that start with the key name of ```User1/```. Also, use a wildcard in the ```prefix``` condition attribute. Failure to include the wildcard results in Adam only having List access to the first level of objects or folders in the ```User1``` folder. This policy does not permit Adam to list the bucket at the root level. If Adam uses the UI, he must search the bucket with the specific prefix of ```User1/``` to see the objects for which he has access.
 
 ```sh
 "control": {
@@ -135,9 +135,9 @@ This will give Adam the ability to read and list all objects that start with the
 ### Scenario 3: Grant Samantha access to list, read, and replicate files in only the ```2023``` and ```2024``` subdirectories under the ```Product``` folder.
 {: #object-access-scenario-3}
 
-These sets of actions will require Samantha to have at least the ```Writer``` role. The ```Writer``` role also contains some actions that do not specify a ```Path``` or a ```Prefix``` or ```Delimiter``` such as ```cloud-object-storage.bucket.put_replication```. To allow these actions, use the [StringExists](/docs/cloud-object-storage?topic=cloud-object-storage-fgac-iam-access-conditions&interface=ui#fgac-conditions-actions-not-supported) operator with the resource attributes based conditions.
+These sets of actions require Samantha to have at least the ```Writer``` role. The ```Writer``` role also contains some actions that do not specify a ```Path``` or a ```Prefix``` or ```Delimiter``` such as ```cloud-object-storage.bucket.put_replication```. To allow these actions, use the [StringExists](/docs/cloud-object-storage?topic=cloud-object-storage-fgac-iam-access-conditions&interface=ui#fgac-conditions-actions-not-supported) operator with the resource attributes based conditions.
 
-Samantha will not have access to navigate the UI from the root folder. This situation is shown in [Scenario 4](#object-access-scenario-4).
+Samantha does not have access to navigate the UI from the root folder. This situation is shown in [Scenario 4](#object-access-scenario-4).
 
 ```sh
 "control": {

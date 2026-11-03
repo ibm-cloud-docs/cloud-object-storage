@@ -3,7 +3,7 @@
 copyright:
   years: 2017, 2026
 
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 
 keywords: updates, releases, news, object storage, buckets, fine grained access control, iam, policy, region, cli, monitoring, object lock, encryption, key protect, hyper protect crypto services, immutable object storage, satellite, versioning, metrics router, activity tracker routing, routing, monitoring, data vault
@@ -71,7 +71,7 @@ Dedicated {{site.data.keyword.keymanagementserviceshort}} (Select availability)
 {: release-note}
 
 New location!
-:   Buckets can now be created in a Multi-Zone Region (MZR) location available as a regional COS offering in Mumbai, India (in-mum). More information can be found in the [Endpoints and storage locations](/docs/cloud-object-storage?topic=cloud-object-storage-endpoints) and [Integrated service availability](/docs/cloud-object-storage?topic=cloud-object-storage-service-availability).
+:   Buckets can now be created in a Multi-Zone Region (MZR) location available as a regional {{site.data.keyword.cos_short}} offering in Mumbai, India (in-mum). More information can be found in the [Endpoints and storage locations](/docs/cloud-object-storage?topic=cloud-object-storage-endpoints) and [Integrated service availability](/docs/cloud-object-storage?topic=cloud-object-storage-service-availability).
 
 ## 08 January 2026
 {: #cloud-object-storage-jan0826}
@@ -92,7 +92,7 @@ Feature update for {{site.data.keyword.cos_full_notm}}
 {: release-note}
 
 New location!
-:   Buckets can now be created in a single-campus Multi-Zone Region (SC-MZR) location available as a regional COS offering in Chennai, India (in-che). More information can be found in the [Endpoints and storage locations](/docs/cloud-object-storage?topic=cloud-object-storage-endpoints) and [Integrated service availability](/docs/cloud-object-storage?topic=cloud-object-storage-service-availability).
+:   Buckets can now be created in a single-campus Multi-Zone Region (SC-MZR) location available as a regional {{site.data.keyword.cos_short}} offering in Chennai, India (in-che). More information can be found in the [Endpoints and storage locations](/docs/cloud-object-storage?topic=cloud-object-storage-endpoints) and [Integrated service availability](/docs/cloud-object-storage?topic=cloud-object-storage-service-availability).
 
 
 
@@ -102,7 +102,7 @@ New location!
 
 Checksum update!
 :   Additional Checksum Algorithms for AWS S3
-API methods have been updated to accept new checksums for content verification with parity to AWS S3. There is added support for additional checksum algorithms: SHA-1, SHA-256, CRC-32, CRC-32C, and CRC-64/NVME. The checksum value may be provided as a header, or as a trailer to the payload when using chunked encoding. Such algorithms and trailer format are now used by the latest AWS SDK by default. These checksums may be used to verify not only object upload requests, but also requests involving XML content bodies. There will be a default checksum calculation performed for every object upload, if one of the new checksums is not specifically requested to be used. In addition, there is now an option to make use of a full object type checksum for multipart uploads, as well as composite. The additional checksums may also be used to validate request types that require content validation. Some of these requests, which enforce content validation, are related to features such as Object Lock or WORM, Lifecycle, or batch delete (multi-delete).
+API methods have been updated to accept new checksums for content verification with parity to AWS S3. There is added support for additional checksum algorithms: SHA-1, SHA-256, CRC-32, CRC-32C, and CRC-64/NVME. The checksum value may be provided as a header, or as a trailer to the payload when using chunked encoding. Such algorithms and trailer format are now used by the latest AWS SDK by default. These checksums may be used to verify not only object upload requests, but also requests involving XML content bodies. A default checksum calculation is performed for every object upload, if one of the new checksums is not specifically requested to be used. In addition, there is now an option to make use of a full object type checksum for multipart uploads, as well as composite. The additional checksums may also be used to validate request types that require content validation. Some of these requests, which enforce content validation, are related to features such as Object Lock or WORM, Lifecycle, or batch delete (multi-delete).
 
 ## 28 May 2025
 {: #cloud-object-storage-may282025}
@@ -117,7 +117,7 @@ New feature!
 {: release-note}
 
 New location!
-:   Buckets can now be created in a single-campus MZR (SC-MZR) location available as a regional COS offering in Montreal (ca-mon). More information can be found in the [Select Regions and Endpoints](/docs/cloud-object-storage?topic=cloud-object-storage-endpoints) and [Integrated service availability](/docs/cloud-object-storage?topic=cloud-object-storage-service-availability).
+:   Buckets can now be created in a single-campus MZR (SC-MZR) location available as a regional {{site.data.keyword.cos_short}} offering in Montreal (ca-mon). More information can be found in the [Select Regions and Endpoints](/docs/cloud-object-storage?topic=cloud-object-storage-endpoints) and [Integrated service availability](/docs/cloud-object-storage?topic=cloud-object-storage-service-availability).
 
 ## 12 December 2024
 {: #cloud-object-storage-dec2024}
@@ -349,7 +349,7 @@ New feature!
 {: release-note}
 
 Activity tracking update
-:   Updates to a bucket's metadata using the [Resource Configuration API](/docs/apis/cos/cos-configuration) (such as [adding or modifying a firewall](/docs/cloud-object-storage?topic=cloud-object-storage-setting-a-firewall)) will now show the details of the change in the `requestData` fields shown in [Activity Tracker](/docs/cloud-object-storage?topic=cloud-object-storage-at).
+:   Updates to a bucket's metadata using the [Resource Configuration API](/docs/apis/cos/cos-configuration) (such as [adding or modifying a firewall](/docs/cloud-object-storage?topic=cloud-object-storage-setting-a-firewall)) now show the details of the change in the `requestData` fields shown in [Activity Tracker](/docs/cloud-object-storage?topic=cloud-object-storage-at).
 
 ## 15 December 2020
 {: #cloud-object-storage-dec1520}
@@ -477,7 +477,7 @@ New location!
 {: release-note}
 
 New feature!
-:   User can use [COS Firewall](/docs/cloud-object-storage?topic=cloud-object-storage-setting-a-firewall#setting-a-firewall) to restrict access to the data in COS only if request originates from a list of allowed IP addresses.
+:   User can use [{{site.data.keyword.cos_short}} Firewall](/docs/cloud-object-storage?topic=cloud-object-storage-setting-a-firewall#setting-a-firewall) to restrict access to the data in {{site.data.keyword.cos_short}} only if request originates from a list of allowed IP addresses.
 
 IAM update
 :   IAM policies can now grant [public access](/docs/cloud-object-storage?topic=cloud-object-storage-iam-public-access) to entire buckets.
@@ -560,7 +560,7 @@ New feature!
 {: release-note}
 
 New feature!
-:   Users who upload or download files using the web-based console have the option to use Aspera high-speed transfer for these operations via a browser plug-in. This allows for transfers of objects larger than 200MB, and also allows for greater control and visibility of uploads and downloads. Additional information can be found in the [Uploading Data](/docs/cloud-object-storage?topic=cloud-object-storage-aspera) documentation. Downloads using Aspera high-speed incur additional egress charges. For more information, see the [pricing page](https://www.ibm.com/products/cloud-object-storage).
+:   Users who upload or download files using the web-based console have the option to use Aspera high-speed transfer for these operations through a browser plug-in. This allows for transfers of objects larger than 200MB, and also allows for greater control and visibility of uploads and downloads. Additional information can be found in the [Uploading Data](/docs/cloud-object-storage?topic=cloud-object-storage-aspera) documentation. Downloads using Aspera high-speed incur additional egress charges. For more information, see the [pricing page](https://www.ibm.com/products/cloud-object-storage).
 
 ## 11 February 2018
 {: #cloud-object-storage-feb1118}

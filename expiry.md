@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: expiry, glacier, tier, s3, compatibility, api
 
@@ -29,10 +29,10 @@ You can set the lifecycle for objects by using the web console, REST API, and th
 * Up to 1000 lifecycle rules (archive + expiration) can be defined per bucket.
 * Allow up to 24 hours for any changes in Expiration rules to take effect.
 * The scope of each expiration rule can be limited by defining an optional prefix filter to apply to only a subset of objects with names that match the prefix.
-* An expiration rule without a prefix filter will apply to all objects in the bucket.
-* The expiration period for an object, specified in number(s) of days, is calculated from the time the object was created, and is rounded off to the next day's midnight UTC. For example, if you have an expiration rule for a bucket to expire a set of objects ten days after the creation date, an object that was created on 15 April 2019 05:10 UTC will expire on 26 April 2019 00:00 UTC.
-* The expiration rules for each bucket are evaluated once every 24 hours. Any object that qualifies for expiration (based on the objects' expiration date) will be queued for deletion. The deletion of expired objects begins the following day and will typically take less than 24 hours. You will not be billed for any associated storage for objects once they are deleted.
-* In [versioning enabled or suspended buckets](/docs/cloud-object-storage?topic=cloud-object-storage-versioning), a regular <Expiration> rule retains the current version and creates a delete marker rather than permanently deleting data. To clean up a versioning enabled bucket, you can set two expiration rules. Add a first rule that sets an expiration for the current version and the noncurrent version. Because versioning is enabled, this rule creates a delete marker for the version. Add a second rule with the selection "Clean up expired object delete markers" to delete the data. If versioning is suspended, you will not see the option to clean up the expired delete markers in the expiration rule configuration page. Hence versioning needs to be enabled first. Then add a first rule that sets an expiration for the current version and the noncurrent version. Because versioning is enabled, this rule creates a delete marker for the version. Add a second rule with the selection "Clean up expired object delete markers" to delete the data.
+* An expiration rule without a prefix filter applies to all objects in the bucket.
+* The expiration period for an object, specified in number(s) of days, is calculated from the time the object was created, and is rounded off to the next day's midnight UTC. For example, if you have an expiration rule for a bucket to expire a set of objects ten days after the creation date, an object that was created on 15 April 2019 05:10 UTC expires on 26 April 2019 00:00 UTC.
+* The expiration rules for each bucket are evaluated once every 24 hours. Any object that qualifies for expiration (based on the objects' expiration date) is queued for deletion. The deletion of expired objects begins the following day and typically takes less than 24 hours. You are not billed for any associated storage for objects once they are deleted.
+* In [versioning enabled or suspended buckets](/docs/cloud-object-storage?topic=cloud-object-storage-versioning), a regular <Expiration> rule retains the current version and creates a delete marker rather than permanently deleting data. To clean up a versioning enabled bucket, you can set two expiration rules. Add a first rule that sets an expiration for the current version and the noncurrent version. Because versioning is enabled, this rule creates a delete marker for the version. Add a second rule with the selection "Clean up expired object delete markers" to delete the data. If versioning is suspended, you do not see the option to clean up the expired delete markers in the expiration rule configuration page. Hence versioning needs to be enabled first. Then add a first rule that sets an expiration for the current version and the noncurrent version. Because versioning is enabled, this rule creates a delete marker for the version. Add a second rule with the selection "Clean up expired object delete markers" to delete the data.
 
 * The expiration time of non-current versions is determined by its successor's last modified time, rounded to the next day at midnight UTC.
 * If versions are manually deleted from an object that has versions expected to be expired the next day, those expirations may not occur.
@@ -43,7 +43,7 @@ Policies specifying a date in the past may take up to a few days to complete.
 Without caution, data might be permanently lost with when using [expiration rules on a versioned bucket](/docs/cloud-object-storage?topic=cloud-object-storage-versioning). In cases where **versioning is suspended** and there is a null version present for the expired object, data might be permanently lost. In this case, a `null` delete marker is overwritten, permanently deleting the object.
 {: important}
 
-Objects that are subject to a bucket's Immutable Object Storage retention policy will have any expiration actions deferred until the retention policy is no longer enforced.
+Objects that are subject to a bucket's Immutable Object Storage retention policy have any expiration actions deferred until the retention policy is no longer enforced.
 {: important}
 
 ## Attributes of expiration rules
@@ -61,7 +61,7 @@ The expiration block contains the details that govern the automatic deletion of 
 The number of days after which non-current versions of objects are automatically deleted.
 
 ### Prefix
-An optional string that will be matched to the prefix of the object name in the bucket. A rule with a prefix will only apply to the objects that match. You can use multiple rules for different expiration actions for different prefixes within the same bucket. For example, within the same lifecycle configuration, one rule could delete all objects that begin with `logs/` after 30 days, and a second rule could delete objects that begin with `video/` after 365 days.
+An optional string that is matched to the prefix of the object name in the bucket. A rule with a prefix applies only to the objects that match. You can use multiple rules for different expiration actions for different prefixes within the same bucket. For example, within the same lifecycle configuration, one rule could delete all objects that begin with `logs/` after 30 days, and a second rule could delete objects that begin with `video/` after 365 days.
 
 ### Tag
 A filter option that allows expiration rules to apply to objects that contain a matching tag. The tag filter is provided as a container that specifies a key string and value string. The key string must be less than 128 characters. The value string must be less than 256 characters.
@@ -246,7 +246,7 @@ For an existing bucket, select **Configuration** from the navigation menu and cl
 ## Using the API and SDKs
 {: #expiry-using-api-sdks}
 
-You can programmatically manage expiration rules by using the REST API or the IBM COS SDKs. Select the format for the examples by selecting a category in the context switcher.
+You can programmatically manage expiration rules by using the REST API or the {{site.data.keyword.cos_full_notm}} SDKs. Select the format for the examples by selecting a category in the context switcher.
 
 ### Add an expiration rule to a bucket’s lifecycle configuration
 {: #expiry-api-create}
@@ -535,7 +535,7 @@ package com.ibm.cloud;
 ### Examine a bucket’s lifecycle configuration, including expiration
 {: #expiry-api-view}
 
-This implementation of the `GET` operation uses the `lifecycle` query parameter to examine lifecycle settings for the bucket. An HTTP `404` response will be returned if no lifecycle configuration is present.
+This implementation of the `GET` operation uses the `lifecycle` query parameter to examine lifecycle settings for the bucket. An HTTP `404` response is returned if no lifecycle configuration is present.
 {: http}
 
 Cloud IAM users must have the `Reader` role to examine a lifecycle policy from a bucket.
@@ -702,7 +702,7 @@ package com.ibm.cloud;
 ### Delete a bucket’s lifecycle configuration, including expiration
 {: #expiry-api-delete}
 
-This implementation of the `DELETE` operation uses the `lifecycle` query parameter to examine lifecycle settings for the bucket. All lifecycle rules associated with the bucket will be deleted.  Transitions defined by the rules will no longer take place for new objects.  However, existing transition rules will be maintained for objects that were already written to the bucket before the rules were deleted.  Expiration Rules will no longer exist. An HTTP `404` response will be returned if no lifecycle configuration is present.
+This implementation of the `DELETE` operation uses the `lifecycle` query parameter to examine lifecycle settings for the bucket. All lifecycle rules associated with the bucket are deleted.  Transitions defined by the rules no longer take place for new objects.  However, existing transition rules are maintained for objects that were already written to the bucket before the rules were deleted.  Expiration Rules no longer exist. An HTTP `404` response is returned if no lifecycle configuration is present.
 {: http}
 
 Cloud IAM users must have the `Writer` role to remove a lifecycle policy from a bucket.

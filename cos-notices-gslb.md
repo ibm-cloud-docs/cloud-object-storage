@@ -2,7 +2,7 @@
 
 copyright:
   years: 2024, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-03"
 
 keywords: IBM Cloud Object Storage notifications, notifications, gslb
 
@@ -46,7 +46,7 @@ Review the IP address information and schedule tables to understand when the cha
 ## Private and direct networks (for future changes)
 {: #cos-notices-gslb-endpoints}
 
-In order to avoid future changes when using the private and direct endpoints, IBM recommends updating firewalls and allow lists to include these networks.
+To avoid future changes when using the private and direct endpoints, IBM recommends updating firewalls and allow lists to include these networks.
 - private network: 10.1.129.0/24
 - direct network: 161.26.0.0/16
 

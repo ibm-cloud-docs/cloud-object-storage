@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2021, 2025
-lastupdated: "2025-08-19"
+  years: 2021, 2026
+lastupdated: "2026-11-03"
 
 keywords: lifecycle, multipart, cleanup
 
@@ -44,7 +44,7 @@ The `AbortIncompleteMultipartUpload` block contains the details that govern the 
 ### Prefix
 {: #lifecycle-cleanup-mpu-prefix}
 
-An optional string that will be matched to the prefix of the object name in the bucket. A rule with a prefix will only apply to the objects that match. You can use multiple rules for different actions for different prefixes within the same bucket.
+An optional string that is matched to the prefix of the object name in the bucket. A rule with a prefix applies only to the objects that match. You can use multiple rules for different actions for different prefixes within the same bucket.
 
 ### Status
 {: #lifecycle-cleanup-mpu-status}
@@ -106,7 +106,7 @@ You can also combine rules.  This configuration cancels inactive uploads after 5
 ## Using the API and SDKs
 {: #mpu-cleanup-using-api-sdks}
 
-You can programmatically manage lifecycle rules by using the REST API or the IBM COS SDKs.
+You can programmatically manage lifecycle rules by using the REST API or the {{site.data.keyword.cos_full_notm}} SDKs.
 {: #lifecycle-mpu-api-put}
 
 **REST API reference**
@@ -362,7 +362,7 @@ package com.ibm.cloud;
 ### Examine a bucket’s lifecycle configuration, including expiration
 {: #lifecycle-mpu-api-get}
 
-This implementation of the `GET` operation uses the `lifecycle` query parameter to examine lifecycle settings for the bucket. An HTTP `404` response will be returned if no lifecycle configuration is present.
+This implementation of the `GET` operation uses the `lifecycle` query parameter to examine lifecycle settings for the bucket. An HTTP `404` response is returned if no lifecycle configuration is present.
 
 Cloud IAM users must have the `Reader` role to examine a lifecycle policy from a bucket.
 
@@ -520,7 +520,7 @@ package com.ibm.cloud;
 ### Delete a bucket’s lifecycle configuration, including expiration
 {: #lifecycle-mpu-api-delete}
 
-This implementation of the `DELETE` operation uses the `lifecycle` query parameter to examine lifecycle settings for the bucket. All lifecycle rules associated with the bucket will be deleted.  Transitions defined by the rules will no longer take place for new objects.  However, existing transition rules will be maintained for objects that were already written to the bucket before the rules were deleted.  Expiration Rules will no longer exist. An HTTP `404` response will be returned if no lifecycle configuration is present.
+This implementation of the `DELETE` operation uses the `lifecycle` query parameter to examine lifecycle settings for the bucket. All lifecycle rules associated with the bucket are deleted.  Transitions defined by the rules no longer take place for new objects.  However, existing transition rules are maintained for objects that were already written to the bucket before the rules were deleted.  Expiration Rules no longer exist. An HTTP `404` response is returned if no lifecycle configuration is present.
 
 Cloud IAM users must have the `Writer` role to remove a lifecycle policy from a bucket.
 
