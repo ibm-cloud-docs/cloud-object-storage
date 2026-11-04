@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-04"
 
 keywords: object storage, go, sdk, service id, trusted profile credentials
 
@@ -120,7 +120,7 @@ GO SDK supports authentication by using trusted profile only in Kubernetes and O
 Trusted profile credentials can be set as environment variables during the application runtime. The required variables are `TRUSTED_PROFILE_ID` containing your Trusted profile ID `trusted profile id`, `CR_TOKEN_FILE_PATH` holding the `service account token file path`, `IBM_SERVICE_INSTANCE_ID` holding the `resource_instance_id` from your Service Credential, and an `IBM_AUTH_ENDPOINT` with a value appropriate to your account, like `https://iam.cloud.ibm.com/identity/token`. If using environment variables to define your application credentials, use `WithCredentials(ibmiam.NewEnvCredentials(aws.NewConfig())).`, replacing the similar method used in the configuration example.
 
 ### Initializing configuration
-{: #go-init-config}
+{: #go-init-config-trusted-profile}
 
 ```Go
 
@@ -1607,7 +1607,7 @@ func objectLockConfigurationwithGovernanceMode(bucketName string, client *s3.S3)
 {: codeblock}
 
 ### Get object lock configuration on Cloud Object Storage bucket
-{: #go-upload-object-bucket}
+{: #}
 
 ```go
 func objectLockConfigurationwithGovernanceMode(bucketName string, client *s3.S3) {

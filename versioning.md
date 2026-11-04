@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-11-03"
+lastupdated: "2026-11-04"
 
 keywords: data, versioning, loss prevention
 
@@ -316,7 +316,7 @@ Deleting current versions using the UI requires deletion of the noncurrent objec
 Removing a delete marker is the recovery workflow when an object is accidentally deleted: you get the delete marker's version ID from `ListObjectVersions`, then delete it by that version ID.
 
 #### Delete null version ID
-{: #versioning-apis-delete-marker}
+{: #versioning-apis-delete-null-version}
 
 Pre-versioning objects are assigned a version ID of null, and to delete that version, you pass versionId=null in the request.
 

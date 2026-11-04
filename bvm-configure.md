@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025
-lastupdated: "2026-11-03"
+lastupdated: "2026-11-04"
 
 keywords: bucket, vault, management, configure
 
@@ -135,12 +135,10 @@ failed                    | The sync operations have been observed to fail consi
 
 
 ## What is Synced
-
 {: #bvm-configure-what-is-synced}
 
 ### The following are synced to a `BackupVault`:
-
-{: #bvm-configure-what-is-synced}
+{: #bvm-configure-synced-to-backupvault}
 
 - All current object-versions on a bucket, at the time of setting a BackupPolicy
 - New object-versions written to the bucket after setting a BackupPolicy
