@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-11-03"
+lastupdated: "2026-11-04"
 
 keywords: cli, command line reference, object storage
 
@@ -128,6 +128,7 @@ The CLI plug-in doesn't yet support the full suite of features available in Obje
 
 * **Action:** Abort a multipart upload instance by ending the upload to the bucket in the user's IBM Cloud Object Storage account.
 * **Usage:** `ibmcloud cos multipart-upload-abort --bucket BUCKET_NAME --key KEY --upload-id ID [--region REGION] [--output FORMAT]`
+* **Also known as:** `ibmcloud cos abort-multipart-upload` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -538,6 +539,7 @@ ibmcloud cos bucket-versioning-get --bucket my-bucket
 
 * **Action:** Complete a multipart upload instance by assembling the currently uploaded parts and uploading the file to the bucket in the user's IBM Cloud Object Storage account.
 * **Usage:** `ibmcloud cos multipart-upload-complete --bucket BUCKET_NAME --key KEY --upload-id ID --multipart-upload STRUCTURE [--region REGION] [--output FORMAT]`
+* **Also known as:** `ibmcloud cos complete-multipart-upload` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -625,23 +627,61 @@ ibmcloud cos bucket-versioning-get --bucket my-bucket
 * **Commands:**
 	* Switch between HMAC and IAM authentication.
 		* Command: `auth`
+			* `--list` displays the current authentication method.
+			* `--method METHOD` sets the authentication method. METHOD values: `IAM`, `HMAC`.
 	* Store CRN in the config.
 		* Command: `crn`
+			* `--list` displays the stored CRN.
+			* `--crn CRN` sets the CRN to the value as given.
+			* `--force` replaces a previously stored CRN without prompting.
 	* Store Default Download Location in the config.
 		* Command: `ddl`
+			* `--list` displays the current default download location.
+			* `--ddl PATH` sets the default download location to the path as given.
 	* Store HMAC credentials in the config.
 		* Command: `hmac`
+			* `--list` displays the stored access key and a masked secret key.
 	* List configuration.
 		* Command: `list`
 	* Store Default Region in the config.
 		* Command: `region`
+			* `--list` displays the current default region.
+			* `--region REGION` sets the default region to the value as given.
 	* Switch between `VHost` and Path URL style.
 		* Command: `url-style`
+			* `--list` displays the current URL style.
+			* `--style STYLE` sets the URL style. STYLE values: `VHost`, `Path`.
 	* Set Default Service Endpoint.
 		* Command: `endpoint-url`
 			* `--list` displays the current default Service Endpoint, if it has been set. Otherwise, it is empty.
 			* `--url some.end.point.url` changes the Service Endpoint to the value as given.
 			* `--clear` removes the default Service Endpoint URL that has been set.
+	* Specify the value of a configuration item.
+		* Command: `set KEY [VALUE]`
+	* Get the value of a configuration item.
+		* Command: `get KEY`
+	* Clear the value of a configuration item to the default.
+		* Command: `unset KEY`
+
+### Get, set, and unset configuration items
+{: #ic-config-get-set-unset}
+
+The `get`, `set`, and `unset` commands read and change a single configuration item. The KEY is one of the following values.
+
+* `auth`: The authentication method. Valid values for `set` are `IAM` and `HMAC`.
+* `crn`: The service instance ID (CRN).
+* `ddl`: The default download location.
+* `endpoint-url`: The default Service Endpoint URL.
+* `hmac`: The HMAC credentials (access key and secret key). The `set` command prompts for both keys, so it takes no VALUE. The `get` command returns the access key.
+* `region`: The default region.
+* `url-style`: The URL style. Valid values for `set` are `VHost` and `Path`.
+
+* **Usage:** `ibmcloud cos config get KEY`
+	* Displays the current value of KEY. If no value is set, the command displays `null`.
+* **Usage:** `ibmcloud cos config set KEY VALUE`
+	* Sets KEY to VALUE. For example, `ibmcloud cos config set region us-south`.
+* **Usage:** `ibmcloud cos config unset KEY`
+	* Clears the value of KEY and restores the default.
 
 ## Copy object from bucket
 {: #ic-copy-object}
@@ -651,6 +691,7 @@ If you want to add metadata to an object during the copying (using the `--metada
 
 * **Action:** Copy an object from source bucket to destination bucket.
 * **Usage:** `ibmcloud cos object-copy --bucket BUCKET_NAME --key KEY --copy-source SOURCE [--cache-control CACHING_DIRECTIVES] [--content-disposition DIRECTIVES] [--content-encoding CONTENT_ENCODING] [--content-language LANGUAGE] [--content-type MIME] [--copy-source-if-match ETAG] [--copy-source-if-modified-since TIMESTAMP] [--copy-source-if-none-match ETAG] [--copy-source-if-unmodified-since TIMESTAMP] [--metadata MAP] [--metadata-directive DIRECTIVE] [--region REGION] [--output FORMAT]`
+* **Also known as:** `ibmcloud cos copy-object` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the destination bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -703,8 +744,9 @@ Example metadata JSON structure for `--metadata MAP`:
 {: #ic-create-bucket}
 
 * **Action:** Create a bucket in an IBM Cloud Object Storage instance.
-* **Usage:** `ibmcloud cos bucket-create --bucket BUCKET_NAME [--class CLASS_NAME][--class onerate_active] [--ibm-service-instance-id ID] [--region REGION] [--output FORMAT]`
+* **Usage:** `ibmcloud cos bucket-create --bucket BUCKET_NAME [--class CLASS_NAME] [--ibm-service-instance-id ID] [--region REGION] [--output FORMAT]`
 	* Note that you must provide a CRN if you are using IAM authentication. This can be set by using the [`ibmcloud cos config crn`](/docs/cloud-object-storage?topic=cloud-object-storage-ic-cos-cli#ic-config) command.
+* **Also known as:** `ibmcloud cos create-bucket` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -785,6 +827,7 @@ ibmcloud cos bucket-create --bucket bucket-name --kms-root-key-crn crn:v1:bluemi
 
 * **Action:** Begin the multipart file upload process by creating a new multipart upload instance.
 * **Usage:** `ibmcloud cos multipart-upload-create --bucket BUCKET_NAME --key KEY [--cache-control CACHING_DIRECTIVES] [--content-disposition DIRECTIVES] [--content-encoding CONTENT_ENCODING] [--content-language LANGUAGE] [--content-type MIME] [--metadata MAP] [--region REGION] [--output FORMAT]`
+* **Also known as:** `ibmcloud cos create-multipart-upload` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -837,6 +880,7 @@ ibmcloud cos bucket-create --bucket bucket-name --kms-root-key-crn crn:v1:bluemi
 
 * **Action:** Delete an existing bucket in an IBM Cloud Object Storage instance.
 * **Usage:** `ibmcloud cos bucket-delete --bucket BUCKET_NAME [--region REGION] [--force] [--output FORMAT]`
+* **Also known as:** `ibmcloud cos delete-bucket` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -852,6 +896,7 @@ ibmcloud cos bucket-create --bucket bucket-name --kms-root-key-crn crn:v1:bluemi
 
 * **Action:** Delete an object from a bucket in a user's IBM Cloud Object Storage account.
 * **Usage:** `ibmcloud cos object-delete --bucket BUCKET_NAME --key KEY [--region REGION] [--force] [--output FORMAT]`
+* **Also known as:** `ibmcloud cos delete-object` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -869,6 +914,7 @@ ibmcloud cos bucket-create --bucket bucket-name --kms-root-key-crn crn:v1:bluemi
 
 * **Action:** Delete CORS configuration on a bucket in a user's IBM Cloud Object Storage account.
 * **Usage:** `ibmcloud cos bucket-cors-delete --bucket BUCKET_NAME [--region REGION] [--output FORMAT]`
+* **Also known as:** `ibmcloud cos delete-bucket-cors` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -882,6 +928,7 @@ ibmcloud cos bucket-create --bucket bucket-name --kms-root-key-crn crn:v1:bluemi
 
 * **Action:** Delete multiple objects from a bucket in a user's IBM Cloud Object Storage account.
 * **Usage:** `ibmcloud cos objects-delete --bucket BUCKET_NAME --delete STRUCTURE [--region REGION] [--output FORMAT]`
+* **Also known as:** `ibmcloud cos delete-objects` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -910,6 +957,7 @@ ibmcloud cos bucket-create --bucket bucket-name --kms-root-key-crn crn:v1:bluemi
 
 * **Action:** Download an object from a bucket in a user's IBM Cloud Object Storage account.
 * **Usage:** `ibmcloud cos object-get --bucket BUCKET_NAME --key KEY [--if-match ETAG] [--if-modified-since TIMESTAMP] [--if-none-match ETAG] [--if-unmodified-since TIMESTAMP] [--range RANGE] [--response-cache-control HEADER] [--response-content-disposition HEADER] [--response-content-encoding HEADER] [--response-content-language HEADER] [--response-content-type HEADER] [--response-expires HEADER] [--region REGION] [--output FORMAT] [OUTFILE]`
+* **Also known as:** `ibmcloud cos get-object` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -948,14 +996,14 @@ ibmcloud cos bucket-create --bucket bucket-name --kms-root-key-crn crn:v1:bluemi
 {: #ic-download-s3manager}
 
 * **Action:** Download objects from S3 concurrently.
-* **Usage:** `ibmcloud cos download --bucket BUCKET_NAME --key KEY [--concurrency value] [--part-size SIZE] [--if-match ETAG] [--if-modified-since TIMESTAMP] [--if-none-match ETAG] [--if-unmodified-since TIMESTAMP] [--range RANGE] [--response-cache-control HEADER] [--response-content-disposition HEADER] [--response-content-encoding HEADER] [--response-content-language HEADER] [--response-content-type HEADER] [--response-expires HEADER] [--region REGION] [--output FORMAT] [OUTFILE]`
+* **Usage:** `ibmcloud cos download --bucket BUCKET_NAME --key KEY [--concurrency NUMBER] [--part-size SIZE] [--if-match ETAG] [--if-modified-since TIMESTAMP] [--if-none-match ETAG] [--if-unmodified-since TIMESTAMP] [--range RANGE] [--response-cache-control HEADER] [--response-content-disposition HEADER] [--response-content-encoding HEADER] [--response-content-language HEADER] [--response-content-type HEADER] [--response-expires HEADER] [--region REGION] [--output FORMAT] [OUTFILE]`
 * **Parameters to provide:**
 	* The name (BUCKET_NAME) of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
 	* The KEY of the object.
 		* Flag: `--key KEY`
 	* _Optional_: The number of go routines to spin up in parallel per call to download when sending parts. Default value is 5.
-		* Flag: `--concurrency value`
+		* Flag: `--concurrency NUMBER`
 	* _Optional_: The buffer SIZE (in bytes) to use when buffering data into chunks and ending them as parts to S3. The minimum allowed part size is 5MB.
 		* Flag: `--part-size SIZE`
 	* _Optional_: Return the object only if its entity tag (`ETag`) is the same as the `ETAG` specified, otherwise return a 412 (precondition failed).
@@ -1019,6 +1067,7 @@ ibmcloud cos endpoints --list-regions
 
 * **Action:** Determine the region and class of a bucket in an IBM Cloud Object Storage instance.
 * **Usage:** `ibmcloud cos bucket-location-get --bucket BUCKET_NAME [--output FORMAT]`
+* **Also known as:** `ibmcloud cos get-bucket-location` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -1030,6 +1079,7 @@ ibmcloud cos endpoints --list-regions
 
 * **Action:** Determine the class of a bucket in an IBM Cloud Object Storage instance.
 * **Usage:** `ibmcloud cos bucket-class-get --bucket BUCKET_NAME [--output FORMAT]`
+* **Also known as:** `ibmcloud cos get-bucket-class` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -1041,6 +1091,7 @@ ibmcloud cos endpoints --list-regions
 
 * **Action:** Determine if a bucket exists in an IBM Cloud Object Storage instance.
 * **Usage:** `ibmcloud cos bucket-head --bucket BUCKET_NAME [--region REGION] [--output FORMAT]`
+* **Also known as:** `ibmcloud cos head-bucket` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -1067,6 +1118,7 @@ ibmcloud cos endpoints --list-regions
 
 * **Action:** Determine if a file exists in a bucket in a user's IBM Cloud Object Storage account.
 * **Usage:** `ibmcloud cos object-head --bucket BUCKET_NAME --key KEY [--if-match ETAG] [--if-modified-since TIMESTAMP] [--if-none-match ETAG] [--if-unmodified-since TIMESTAMP] [--range RANGE] [--region REGION] [--output FORMAT]`
+* **Also known as:** `ibmcloud cos head-object` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -1092,6 +1144,7 @@ ibmcloud cos endpoints --list-regions
 
 * **Action:** Returns the CORS configuration for the bucket in a user's IBM Cloud Object Storage account.
 * **Usage:** `ibmcloud cos bucket-cors-get --bucket BUCKET_NAME [--region REGION] [--output FORMAT]`
+* **Also known as:** `ibmcloud cos get-bucket-cors` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -1106,6 +1159,7 @@ ibmcloud cos endpoints --list-regions
 * **Action:** Print a list of all the buckets in a user's IBM Cloud Object Storage account. Buckets might be located in different regions.
 * **Usage:** `ibmcloud cos buckets [--ibm-service-instance-id ID] [--output FORMAT]`
 	* Note that you must provide a CRN if you are using IAM authentication. This can be set by using the [`ibmcloud cos config crn`](/docs/cloud-object-storage?topic=cloud-object-storage-ic-cos-cli#ic-config) command.
+* **Also known as:** `ibmcloud cos list-buckets` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* No parameters to provide.
 	* _Optional_: Sets the IBM Service Instance ID in the request.
@@ -1119,6 +1173,7 @@ ibmcloud cos endpoints --list-regions
 * **Action:** Print a list of all the buckets in a user's IBM Cloud Object Storage account. Buckets might be located in different regions.
 * **Usage:** `ibmcloud cos buckets-extended [--ibm-service-instance-id ID] [--marker KEY] [--prefix PREFIX] [--page-size SIZE] [--max-items NUMBER] [--output FORMAT] `
 	* Note that you must provide a CRN if you are using IAM authentication. This can be set by using the [`ibmcloud cos config crn`](/docs/cloud-object-storage?topic=cloud-object-storage-ic-cos-cli#ic-config) command.
+* **Also known as:** `ibmcloud cos list-buckets-extended` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* No parameters to provide.
 	* _Optional_: Sets the IBM Service Instance ID in the request.
@@ -1138,7 +1193,8 @@ ibmcloud cos endpoints --list-regions
 {: #ic-list-multipart-uploads}
 
 * **Action:** Lists in-progress multipart uploads.
-* **Usage:** `ibmcloud cos multipart-uploads --bucket BUCKET_NAME [--delimiter DELIMITER] [--encoding-type METHOD] [--prefix PREFIX] [--key-marker value] [--upload-id-marker value] [--page-size SIZE] [--max-items NUMBER] [--region REGION] [--output FORMAT]`
+* **Usage:** `ibmcloud cos multipart-uploads --bucket BUCKET_NAME [--delimiter DELIMITER] [--encoding-type METHOD] [--prefix PREFIX] [--key-marker KEY] [--upload-id-marker ID] [--page-size SIZE] [--max-items NUMBER] [--region REGION] [--output FORMAT]`
+* **Also known as:** `ibmcloud cos list-multipart-uploads` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -1149,9 +1205,9 @@ ibmcloud cos endpoints --list-regions
 	* _Optional_: Limits the response to keys that begin with the specified PREFIX.
 		* Flag: `--prefix PREFIX`
 	* _Optional_: Together with upload-id-marker, this parameter specifies the multipart upload after which listing should begin.
-		* Flag: `--key-marker value`
+		* Flag: `--key-marker KEY`
 	* _Optional_: Together with key-marker, specifies the multipart upload after which listing should begin. If key-marker is not specified, the upload-id-marker parameter is ignored.
-		* Flag: `--upload-id-marker value`
+		* Flag: `--upload-id-marker ID`
 	* _Optional_: The SIZE of each page to get in the service call. This does not affect the number of items returned in the command's output. Setting a smaller page size results in more calls to the service, retrieving fewer items in each call. This can help prevent the service calls from timing out. (default: 1000).
 		* Flag: `--page-size SIZE`
 	* _Optional_: The total NUMBER of items to return in the command's output. If the total number of items available is more than the value specified, a NextToken is provided in the command's output. To resume pagination, provide the NextToken value in the starting-token argument of a subsequent command. (default: 0).
@@ -1200,6 +1256,7 @@ ibmcloud cos object-versions --bucket my-bucket --prefix logs/
 
 * **Action:** List files present in a bucket in a user's IBM Cloud Object Storage Account.  This operation is currently limited to the 1000 most recently created objects and can't be filtered.
 * **Usage:** `ibmcloud cos objects --bucket BUCKET_NAME [--delimiter DELIMITER] [--encoding-type METHOD] [--prefix PREFIX] [--starting-token TOKEN] [--page-size SIZE] [--max-items NUMBER] [--region REGION] [--output FORMAT]`
+* **Also known as:** `ibmcloud cos list-objects` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -1224,7 +1281,7 @@ ibmcloud cos object-versions --bucket my-bucket --prefix logs/
 {: #ic-list-objects-v2}
 
 * **Action:** List all objects in a specific bucket.
-* **Usage:** `ibmcloud cos list-objects-v2 --bucket BUCKET_NAME [--starting-token Starting Token] [--delimiter DELIMITER] [--encoding-type METHOD] [--fetch-owner Boolean] [--max-items NUMBER] [--prefix PREFIX] [--start-after Start After] [--page-size SIZE] [--region REGION] [--output FORMAT] [--json]`
+* **Usage:** `ibmcloud cos list-objects-v2 --bucket BUCKET_NAME [--starting-token TOKEN] [--delimiter DELIMITER] [--encoding-type METHOD] [--fetch-owner Boolean] [--max-items NUMBER] [--prefix PREFIX] [--start-after KEY] [--page-size SIZE] [--region REGION] [--output FORMAT] [--json]`
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -1247,7 +1304,7 @@ ibmcloud cos object-versions --bucket my-bucket --prefix logs/
 	* _Optional_: The Boolean is not present in listV2 by default, if you want to return owner field with each key in the result then set the fetch owner field to true.
 		* Flag: `--fetch-owner Boolean`
 	* _Optional_: Start After is where you want S3 to start listing from. S3 starts listing after this specified key. StartAfter can be any key in the bucket.
-		* Flag: `--start-after Start After`
+		* Flag: `--start-after KEY`
 	* _Deprecated_: Output returned in raw JSON format.
 		* Flag: `--json`
 
@@ -1255,7 +1312,8 @@ ibmcloud cos object-versions --bucket my-bucket --prefix logs/
 {: #ic-list-parts}
 
 * **Action:** Print out information about an in progress multipart upload instance.
-* **Usage:** `ibmcloud cos parts --bucket BUCKET_NAME --key KEY --upload-id ID --part-number-marker VALUE [--page-size SIZE] [--max-items NUMBER] [--region REGION] [--output FORMAT]`
+* **Usage:** `ibmcloud cos parts --bucket BUCKET_NAME --key KEY --upload-id ID --part-number-marker NUMBER [--page-size SIZE] [--max-items NUMBER] [--region REGION] [--output FORMAT]`
+* **Also known as:** `ibmcloud cos list-parts` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -1264,7 +1322,7 @@ ibmcloud cos object-versions --bucket my-bucket --prefix logs/
 	* Upload ID identifying the multipart upload.
 		* Flag: `--upload-id ID`
 	* Part number VALUE after which listing begins (default: 1)
-		* Flag: `--part-number-marker VALUE`
+		* Flag: `--part-number-marker NUMBER`
 	* _Optional_: The SIZE of each page to get in the service call. This does not affect the number of items returned in the command's output. Setting a smaller page size results in more calls to the service, retrieving fewer items in each call. This can help prevent the service calls from timing out. (default: 1000)
 		* Flag: `--page-size SIZE`
 	* _Optional_: The total NUMBER of items to return in the command's output. If the total number of items available is more than the value specified, a NextToken is provided in the command's output. To resume pagination, provide the NextToken value in the starting-token argument of a subsequent command. (default: 0)
@@ -1312,6 +1370,7 @@ To see the status of your multipart upload instance, you can always run the `par
 * **Action:** Upload a part of a file in an existing multipart upload instance.
 * **Usage:** `ibmcloud cos part-upload --bucket BUCKET_NAME --key KEY --upload-id ID --part-number NUMBER [--body FILE_PATH] [--region REGION] [--output FORMAT]`
 	* Note that you must save each uploaded file part's number and `ETag` (which the CLI prints for you) for each part into a JSON file. Refer to the "Multipart Upload Guide" below for more information.
+* **Also known as:** `ibmcloud cos upload-part` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The bucket name where the multipart upload is taking place.
 		* Flag: `--bucket BUCKET_NAME`
@@ -1332,8 +1391,9 @@ To see the status of your multipart upload instance, you can always run the `par
 {: #ic-upload-a-part-copy}
 
 * **Action:** Upload a part by copying data from an existing object.
-* **Usage:** `ibmcloud cos part-upload-copy --bucket BUCKET_NAME --key KEY --upload-id ID --part-number NUMBER --copy-source SOURCE [--copy-source-if-match ETAG] [--copy-source-if-modified-since TIMESTAMP] [--copy-source-if-none-match ETAG] [--copy-source-if-unmodified-since TIMESTAMP] [--copy-source-range value] [--region REGION] [--output FORMAT]`
+* **Usage:** `ibmcloud cos part-upload-copy --bucket BUCKET_NAME --key KEY --upload-id ID --part-number NUMBER --copy-source SOURCE [--copy-source-if-match ETAG] [--copy-source-if-modified-since TIMESTAMP] [--copy-source-if-none-match ETAG] [--copy-source-if-unmodified-since TIMESTAMP] [--copy-source-range RANGE] [--region REGION] [--output FORMAT]`
 	* Note that you must save each uploaded file part's number and `ETag` (which the CLI prints for you) for each part into a JSON file. Refer to the "Multipart Upload Guide" for more information.
+* **Also known as:** `ibmcloud cos upload-part-copy` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -1354,7 +1414,7 @@ To see the status of your multipart upload instance, you can always run the `par
 	* _Optional_: Copies the object if it hasn't been modified since the specified time (TIMESTAMP).
 		* Flag: `--copy-source-if-unmodified-since TIMESTAMP`
 	* _Optional_: The range of bytes to copy from the source object. The range value must use the form bytes=first-last, where the first and last are the zero-based byte offsets to copy. For example, bytes=0-9 indicates that you want to copy the first ten bytes of the source. You can copy a range only if the source object is greater than 5 MB.
-		* Flag: `--copy-source-range value`
+		* Flag: `--copy-source-range RANGE`
 	* _Optional_: The REGION where the bucket is present. If this flag is not provided, the program uses the default option that is specified in config.
 		* Flag: `--region REGION`
 	* _Optional_: Output FORMAT can be only json or text.
@@ -1741,6 +1801,7 @@ ibmcloud cos public-access-block-delete --bucket my-bucket
 
 * **Action:** Upload an object to a bucket in a user's IBM Cloud Object Storage account.
 * **Usage:** `ibmcloud cos object-put --bucket BUCKET_NAME --key KEY [--body FILE_PATH] [--cache-control CACHING_DIRECTIVES] [--content-disposition DIRECTIVES] [--content-encoding CONTENT_ENCODING] [--content-language LANGUAGE] [--content-length SIZE] [--content-md5 MD5] [--content-type MIME] [--metadata MAP] [--region REGION] [--output FORMAT]`
+* **Also known as:** `ibmcloud cos put-object` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -1785,7 +1846,7 @@ ibmcloud cos public-access-block-delete --bucket my-bucket
 {: #ic-upload-s3manager}
 
 * **Action:** Upload objects to {{site.data.keyword.cos_short}} concurrently.
-* **Usage:** `ibmcloud cos upload --bucket BUCKET_NAME --key KEY --file PATH [--concurrency value] [--max-upload-parts PARTS] [--part-size SIZE] [--leave-parts-on-errors] [--cache-control CACHING_DIRECTIVES] [--content-disposition DIRECTIVES] [--content-encoding CONTENT_ENCODING] [--content-language LANGUAGE] [--content-length SIZE] [--content-md5 MD5] [--content-type MIME] [--metadata MAP] [--region REGION] [--output FORMAT]`
+* **Usage:** `ibmcloud cos upload --bucket BUCKET_NAME --key KEY --file PATH [--concurrency NUMBER] [--max-upload-parts PARTS] [--part-size SIZE] [--leave-parts-on-errors] [--cache-control CACHING_DIRECTIVES] [--content-disposition DIRECTIVES] [--content-encoding CONTENT_ENCODING] [--content-language LANGUAGE] [--content-length SIZE] [--content-md5 MD5] [--content-type MIME] [--metadata MAP] [--region REGION] [--output FORMAT]`
 * **Parameters to provide:**
 	* The name (BUCKET_NAME) of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
@@ -1794,7 +1855,7 @@ ibmcloud cos public-access-block-delete --bucket my-bucket
 	* The PATH to the file to upload.
 		* Flag: `--file PATH`
 	* _Optional_: The number of go routines to spin up in parallel per call to Upload when sending parts. Default value is 5.
-		* Flag: `--concurrency value`
+		* Flag: `--concurrency NUMBER`
 	* _Optional_: Max number of PARTS that are uploaded to S3 that calculates the part size of the object to be uploaded.  Limit is 10,000 parts.
 		* Flag: `--max-upload-parts PARTS`
 	* _Optional_: The buffer SIZE (in bytes) to use when buffering data into chunks and ending them as parts to S3. The minimum allowed part size is 5MB.
@@ -1839,6 +1900,7 @@ ibmcloud cos public-access-block-delete --bucket my-bucket
 
 * **Action:** Sets the CORS configuration for a bucket in the user's IBM Cloud Object Storage account.
 * **Usage:** `ibmcloud cos bucket-cors-put --bucket BUCKET_NAME [--cors-configuration STRUCTURE] [--region REGION] [--output FORMAT]`
+* **Also known as:** `ibmcloud cos put-bucket-cors` (legacy command name, which is still accepted)
 * **Parameters to provide:**
 	* The name of the bucket.
 		* Flag: `--bucket BUCKET_NAME`
