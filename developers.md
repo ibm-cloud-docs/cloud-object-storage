@@ -25,19 +25,21 @@ First, ensure that you have the [{{site.data.keyword.cloud}} Platform CLI](/docs
 {: #gs-dev-provision}
 
 1. First, make sure that you have an API key. Get it from [IBM Cloud Identity and Access Management](https://cloud.ibm.com/iam/apikeys).
-2. Log in to {{site.data.keyword.cloud_notm}} Platform by using the CLI. It's also possible to store the API key in a file or set it as an environment variable.
+2. Log in to {{site.data.keyword.cloud_notm}} Platform by using the CLI. It's also possible to store the API key in a file or set it as an environment variable. Replace `API_KEY` with your API key.
 
     ```sh
-    ibmcloud login --apikey <value>
+    ibmcloud login --apikey API_KEY
     ```
     {: pre}
 
 3. Next, create an instance of {{site.data.keyword.cos_full_notm}} specifying the name for the instance and the Standard plan (see [Choosing a plan and creating an instance](/docs/cloud-object-storage?topic=cloud-object-storage-provision)). Now you have a CRN for the instance.
 
     ```sh
-    ibmcloud resource service-instance-create <instance-name> cloud-object-storage <plan> global
+    ibmcloud resource service-instance-create INSTANCE_NAME cloud-object-storage PLAN global
     ```
     {: pre}
+
+    Replace `INSTANCE_NAME` with a name for the instance and `PLAN` with the name of the plan you chose, such as the Standard plan.
 
 When trying to create a new instance, if you encounter the error `No resource group targeted`, it indicates that the default resource group is not available and that a resource group must be explicitly set. A list of available resource groups can be found using `ibmcloud resource groups` and the target can be set with `ibmcloud target -g <resource-group>`.
 {: tip}

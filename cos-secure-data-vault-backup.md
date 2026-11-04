@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-21"
+lastupdated: "2026-11-04"
 
 keywords: object storage, backup, immutable, data vault, veeam, commvault, ibm storage defender, context-based restrictions, worm
 
@@ -89,7 +89,7 @@ Create a dedicated bucket for your backup workloads with appropriate storage cla
 ```bash
 ibmcloud cos bucket-create \
   --bucket company-backup-vault-prod \
-  --ibm-service-instance-id <your-cos-instance-crn> \
+  --ibm-service-instance-id COS_INSTANCE_CRN \
   --region us-south \
   --class standard
 ```
@@ -131,20 +131,39 @@ Immutability cannot be disabled once enabled on a bucket. Plan your retention pe
    3. **Maximum retention period**: Set to your longest retention requirement (for example, 365 days or 7 years for compliance).
 5. Click **Save**.
 
-### Enable immutability by using the CLI
-{: #enable-immutability-cli}
+### Enable immutability by using the API
+{: #enable-immutability-api}
 
-```bash
-ibmcloud cos bucket-protection-configuration-put \
-  --bucket company-backup-vault-prod \
-  --protection-configuration '{
-    "status": "Retention",
-    "minimum_retention": {"days": 7},
-    "default_retention": {"days": 30},
-    "maximum_retention": {"days": 365}
-  }'
-```
-{: codeblock}
+The {{site.data.keyword.cos_short}} CLI plug-in doesn't have a command to set a retention policy, so use the REST API instead. For the full request syntax, see [Add a retention policy on an existing bucket](/docs/cloud-object-storage?topic=cloud-object-storage-compatibility-api-bucket-operations#compatibility-api-add-retention-policy).
+
+1. Save the retention settings in a file named `protection.xml`.
+
+   ```xml
+   <ProtectionConfiguration>
+     <Status>Retention</Status>
+     <MinimumRetention>
+       <Days>7</Days>
+     </MinimumRetention>
+     <DefaultRetention>
+       <Days>30</Days>
+     </DefaultRetention>
+     <MaximumRetention>
+       <Days>365</Days>
+     </MaximumRetention>
+   </ProtectionConfiguration>
+   ```
+   {: codeblock}
+
+2. Send the request. Replace `ENDPOINT` with the endpoint for your bucket's location, such as `s3.us-south.cloud-object-storage.appdomain.cloud`, and `TOKEN` with an IAM token. For information about getting a token, see [Request an IAM token by using an API key](/docs/cloud-object-storage?topic=cloud-object-storage-curl#curl-token).
+
+   ```bash
+   curl -X PUT "https://ENDPOINT/company-backup-vault-prod?protection=" \
+     -H "Authorization: bearer TOKEN" \
+     -H "Content-MD5: $(openssl dgst -md5 -binary protection.xml | openssl enc -base64)" \
+     -H "Content-Type: text/plain; charset=utf-8" \
+     --data-binary @protection.xml
+   ```
+   {: codeblock}
 
 ## Configure context-based restrictions
 {: #configure-cbr}
@@ -204,8 +223,8 @@ ibmcloud cbr zone-create \
 ibmcloud cbr rule-create \
   --description "Restrict backup bucket access" \
   --service-name cloud-object-storage \
-  --resource-attributes "accountId=<account-id>,serviceName=cloud-object-storage,resource=company-backup-vault-prod" \
-  --zone-id <zone-id> \
+  --resource-attributes "accountId=ACCOUNT_ID,serviceName=cloud-object-storage,resource=company-backup-vault-prod" \
+  --zone-id ZONE_ID \
   --enforcement-mode enabled
 ```
 {: codeblock}

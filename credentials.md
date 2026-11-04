@@ -41,9 +41,11 @@ When creating a service credential, it is possible to provide a value of `None` 
 You can also use the {{site.data.keyword.cos_full}} CLI to create your credentials. You must have the already installed the [{{site.data.keyword.cloud_notm}} Platform Command Line Instructions](/docs/cli?topic=cli-install-ibmcloud-cli) before you can use the example.
 
 ```sh
-ibmcloud resource service-key-create <key-name-without-spaces> Writer --instance-name "<instance name--use quotes if your instance name has spaces>" --parameters '{"HMAC":true}'
+ibmcloud resource service-key-create KEY_NAME Writer --instance-name "INSTANCE_NAME" --parameters '{"HMAC":true}'
 ```
 {: pre}
+
+Replace `KEY_NAME` with a name for the key (without spaces) and `INSTANCE_NAME` with the name of your service instance. Keep the quotation marks around the instance name, which is required if the name contains spaces.
 
 ## An example of HMAC credentials
 {: #uhc-example-hmac-credentials}

@@ -63,7 +63,7 @@ After configuring the CLI plug-in, replace the placeholder content as shown in t
 {: cli}
 
 ```sh
-ibmcloud cos bucket-create --bucket <bucketname>
+ibmcloud cos bucket-create --bucket BUCKET_NAME
 ```
 {: pre}
 {: cli}
@@ -137,7 +137,7 @@ Replace the placeholder content as shown in the example command to configure the
 {: cli}
 
 ```sh
-ibmcloud cos bucket-website-put --bucket BUCKET_NAME --website-configuration file://<filename.json>
+ibmcloud cos bucket-website-put --bucket BUCKET_NAME --website-configuration file://FILENAME.json
 ```
 {: pre}
 {: cli}

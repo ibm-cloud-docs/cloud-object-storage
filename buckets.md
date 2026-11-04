@@ -75,34 +75,34 @@ Note that leaving the **Resource Type** or **Resource** fields blank creates an 
 {: #iam-policy-enforcement-cli}
 {: cli}
 
-From a terminal run the following command:
+From a terminal run the following command. Replace `USER_NAME` with the user's email address, `ROLE` with the role to assign, `RESOURCE_INSTANCE_ID` with the ID of your service instance, and `BUCKET_NAME` with the name of the bucket:
 
 ```sh
-ibmcloud iam user-policy-create <user-name> \
-      --roles <role> \
+ibmcloud iam user-policy-create USER_NAME \
+      --roles ROLE \
       --service-name cloud-object-storage \
-      --service-instance <resource-instance-id> \
+      --service-instance RESOURCE_INSTANCE_ID \
       --resource-type bucket \
-      --resource <bucket-name>
+      --resource BUCKET_NAME
 ```
 {: codeblock}
 
 To list existing policies:
 
 ```sh
-ibmcloud iam user-policies <user-name>
+ibmcloud iam user-policies USER_NAME
 ```
 {: codeblock}
 
-To edit an existing policy:
+To edit an existing policy, use the policy ID from the list output:
 
 ```sh
-ibmcloud iam user-policy-update <user-name> <policy-id> \
-      --roles <role> \
+ibmcloud iam user-policy-update USER_NAME POLICY_ID \
+      --roles ROLE \
       --service-name cloud-object-storage \
-      --service-instance <resource-instance-id> \
+      --service-instance RESOURCE_INSTANCE_ID \
       --resource-type bucket \
-      --resource <bucket-name>
+      --resource BUCKET_NAME
 ```
 {: codeblock}
 
@@ -129,33 +129,33 @@ Note that leaving the **Resource Type** or **Resource** fields blank creates an 
 {: #iam-service-id-cli}
 {: cli}
 
-From a terminal run the following command:
+From a terminal run the following command. Replace `SERVICE_ID_NAME` with the name of your Service ID, `ROLE` with the role to assign, `RESOURCE_INSTANCE_ID` with the ID of your service instance, and `BUCKET_NAME` with the name of the bucket:
 
 ```sh
-ibmcloud iam service-policy-create <service-id-name> \
-      --roles <role> \
+ibmcloud iam service-policy-create SERVICE_ID_NAME \
+      --roles ROLE \
       --service-name cloud-object-storage \
-      --service-instance <resource-instance-id> \
+      --service-instance RESOURCE_INSTANCE_ID \
       --resource-type bucket \
-      --resource <bucket-name>
+      --resource BUCKET_NAME
 ```
 {: codeblock}
 
 To list existing policies:
 
 ```sh
-ibmcloud iam service-policies <service-id-name>
+ibmcloud iam service-policies SERVICE_ID_NAME
 ```
 {: codeblock}
 
-To edit an existing policy:
+To edit an existing policy, use the policy ID from the list output:
 
 ```sh
-ibmcloud iam service-policy-update <service-id-name> <policy-id> \
-      --roles <role> \
+ibmcloud iam service-policy-update SERVICE_ID_NAME POLICY_ID \
+      --roles ROLE \
       --service-name cloud-object-storage \
-      --service-instance <resource-instance-id>
+      --service-instance RESOURCE_INSTANCE_ID \
       --resource-type bucket \
-      --resource <bucket-name>
+      --resource BUCKET_NAME
 ```
 {: codeblock}
