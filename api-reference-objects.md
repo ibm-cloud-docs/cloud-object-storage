@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-04"
 
 keywords: rest, s3, compatibility, api, objects
 
@@ -153,7 +153,7 @@ HEAD https://{bucket-name}.{endpoint}/{object-name} # virtual host style
 {: codeblock}
 
 ### Optional headers
-{: #object-operations-get-headers}
+{: #object-operations-head-headers}
 
 Header | Type | Description
 --- | ---- | ------------
@@ -1104,7 +1104,7 @@ POST https://{bucket-name}.{endpoint}/{object-name}?uploadId={uploadId}= # virtu
 {: codeblock}
 
 ### Optional headers
-{: #object-operations-post-multipart}
+{: #object-operations-complete-multipart-headers}
 
 Header | Type | Description
 --- | ---- | ------------

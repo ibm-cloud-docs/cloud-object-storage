@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-04"
 
 keywords: cloud object storage, javaV2, sdk
 
@@ -356,7 +356,7 @@ public static void putObjectStream(String bucketName, String itemName, InputStre
 ```
 
 ### Key References
-{: #java-v2-upload-object-kr}
+{: #java-v2-upload-object-stream-kr}
 
 - [RequestBody.fromInputStream](https://ibm.github.io/ibm-cos-sdk-java-v2/com/ibm/cos/v2/core/sync/RequestBody.html#fromInputStream-java.io.InputStream-long-)
 
@@ -1260,7 +1260,7 @@ public static void getObjectLegalHold(String bucketName, String objectKey, S3Cli
 
 
 ## Using Bucket Lifecycle Configuration
-{: #java-v2-examples-ol}
+{: #java-v2-examples-lifecycle}
 
 Lifecycle configuration enables you to define actions that {{site.data.keyword.cos_full_notm}} applies to a group of objects. You can use lifecycle policies to transition objects to different storage classes or expire objects after a specified time period.
 
@@ -1796,7 +1796,7 @@ public static void deleteBucketPolicy(String bucketName, S3Client cosClient) {
 ---
 
 ## Create a hosted static website
-{: #java-v2-examples-get-bucket-policy}
+{: #java-v2-examples-static-website}
 
 {{site.data.keyword.cos_full_notm}} supports hosting static websites directly from buckets. You can configure a bucket to serve static content by specifying an index document and an error document.
 
@@ -1983,7 +1983,7 @@ S3Client client = S3Client.builder()
 ```
 
 ### Key References
-{: #java-v2-key-reference}
+{: #java-v2-client-config-kr}
 
 - [S3Exception](https://ibm.github.io/ibm-cos-sdk-java-v2/com/ibm/cos/v2/services/s3/model/S3Exception.html)
 - [ClientOverrideConfiguration.Builder](https://ibm.github.io/ibm-cos-sdk-java-v2/com/ibm/cos/v2/core/client/config/ClientOverrideConfiguration.Builder.html)

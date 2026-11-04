@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-11-03"
+lastupdated: "2026-11-04"
 
 keywords: object storage, node, javascript, sdk
 
@@ -1043,7 +1043,7 @@ function createBucket(bucketName) {
 {: javascript}
 
 ### Put object lock configuration with compliance mode on {{site.data.keyword.cos_short}} bucket (Coming soon)
-{: #node-examples-create-bucket}
+{: #node-examples-put-object-lock-compliance}
 
 ```javascript
 function putObjectLockConfigurationOnBucket(bucketName) {
@@ -1251,7 +1251,7 @@ function getObjectLocklegalHold(bucketName,keyName) {
 {: javascript}
 
 ### Deleting an object with object lock governance mode using bypass governance (Coming soon)
-{: #node-examples-delete-object}
+{: #node-examples-delete-object-bypass-governance}
 
 ```javascript
 function deleteObjectWithGovernanceMode(bucketName,keyName) {
