@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2024, 2026
-lastupdated: "2026-11-03"
+lastupdated: "2026-11-04"
 
 keywords: provision, create, service
 
@@ -54,9 +54,11 @@ Now that you have a platform account, you can create a new {{site.data.keyword.c
 You can also manage resources using the [{{site.data.keyword.cloud}} Platform CLI](/docs/account?topic=account-manage_resource):
 
 ```sh
-ibmcloud resource service-instance-create <instance-name> cloud-object-storage <plan> global
+ibmcloud resource service-instance-create INSTANCE_NAME cloud-object-storage PLAN global
 ```
 {: codeblock}
+
+Replace `INSTANCE_NAME` with a name for the instance and `PLAN` with the name of the plan you chose, such as the Standard plan.
 
 ## Deleting a service instance
 {: #delete-instance}

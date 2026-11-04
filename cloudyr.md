@@ -37,9 +37,11 @@ We need to make sure that we have the prerequisites before continuing:
 Before we begin, we might need to create a set of [HMAC credentials](/docs/cloud-object-storage?topic=cloud-object-storage-uhc-hmac-credentials-main) as part of a [Service Credential](/docs/cloud-object-storage?topic=cloud-object-storage-service-credentials) by using the configuration parameter `{"HMAC":true}` when we create credentials. For example, use the {{site.data.keyword.cos_full_notm}} CLI as shown here. 
   
 ```sh
-ibmcloud resource service-key-create <key-name-without-spaces> Writer --instance-name "<instance name--use quotes if your instance name has spaces>" --parameters '{"HMAC":true}'
+ibmcloud resource service-key-create KEY_NAME Writer --instance-name "INSTANCE_NAME" --parameters '{"HMAC":true}'
 ```
 {: pre}
+
+Replace `KEY_NAME` with a name for the key (without spaces) and `INSTANCE_NAME` with the name of your service instance. Keep the quotation marks around the instance name, which is required if the name contains spaces.
   
 To store the results of the generated key, append the text, ` > cos_credentials` to the end of the command in the example. For the purposes of this tutorial you need to find the `cos_hmac_keys` heading with child keys, `access_key_id`, and `secret_access_key`.
   
