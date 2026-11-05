@@ -3,7 +3,7 @@
 copyright:
   years: 2026
 
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-05"
 
 keywords: classic infrastructure, instance conversion, softlayer, migrate, cos classic, end of support, EOS
 
@@ -74,7 +74,7 @@ After conversion, your instance supports IBM Cloud Identity and Access Managemen
 - Key Protect (Multi-Tenant)
 - Key Protect (single-tenant)
 
-For more information, see [Integrated services](/docs/cloud-object-storage?topic=cloud-object-storage-integrated-services).
+For more information, see [Integrated services](/docs/cloud-object-storage?topic=cloud-object-storage-service-availability).
 
 ### Bucket and object features
 {: #cos-instance-conversion-features}

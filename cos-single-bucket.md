@@ -27,7 +27,7 @@ IBM Cloud IAM resource groups and access policies allow administrators to restri
 
 This tutorial provides an introduction to granting access to a single {{site.data.keyword.cos_short}} bucket for a user who needs to use the IBM Cloud UI to access the bucket.
 
-If you are not familiar with {{site.data.keyword.cos_full}}, you can quickly get an overview by [getting started with {{site.data.keyword.cos_full_notm}}](/docs/cloud-object-storage?topic=cloud-object-storage-getting-started-cloud-object-storage). Also, if you are not familiar with IAM, you may wish to check out how to [get started with IAM](/docs/account?topic=account-iamoverview#iamoverview).
+If you are not familiar with {{site.data.keyword.cos_full}}, you can quickly get an overview by [getting started with {{site.data.keyword.cos_full_notm}}](/docs/cloud-object-storage?topic=cloud-object-storage-getting-started-cloud-object-storage). Also, if you are not familiar with IAM, you may wish to check out how to [get started with IAM](/docs/iam?topic=iam-iamoverview).
 
 ## Before you begin
 {: #single-bucket-cos-prereqs}

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-07-01"
+lastupdated: "2026-11-05"
 
 keywords: IBM cloud object storage, cloud object storage, object storage, storage, cross origin resource sharing, cors, special characters
 
@@ -150,7 +150,7 @@ Bringing in another user and allow them to act as an administrator for the insta
 1. Navigate to the **Manage** menu and follow the link at **Access(IAM)** > **Service IDs**.  Here you can create a _service ID_, which serves as an abstracted identity bound to the account. Service IDs can be assigned API keys and are used in situations where you don't want to tie a particular Developer's identity to a process or component of an application.
 
 
-1. Repeat the above process but in step 3, choose a particular service instance, and enter "bucket" as the _Resource Type_ and the [full CRN](/docs/cloud-object-storage?topic=cloud-object-storage-troubleshooting-cos#troubleshooting-cos-details) of an existing bucket as the _Resource ID_.
+1. Repeat the above process but in step 3, choose a particular service instance, and enter "bucket" as the _Resource Type_ and the [full CRN](/docs/cloud-object-storage?topic=cloud-object-storage-faq-bucket#troubleshooting-cos-details) of an existing bucket as the _Resource ID_.
 1. Now the service ID can access that particular bucket, and no others.
 
 ## Next steps

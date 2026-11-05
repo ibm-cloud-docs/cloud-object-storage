@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-04"
+lastupdated: "2026-11-05"
 
 keywords: object storage, backup, immutable, data vault, veeam, commvault, ibm storage defender, context-based restrictions, worm
 
@@ -360,7 +360,7 @@ Gather the following information before configuring your backup product:
 
 IBM Storage Defender Data Protect supports cloud tiering and archiving to S3-compatible storage including {{site.data.keyword.cos_short}}. The configuration process involves registering an external S3 target and creating protection policies.
 
-For detailed configuration steps, refer to the [IBM Storage Defender Redbook](https://www.redbooks.ibm.com/redpieces/pdfs/sg248554.pdf){: external}, which covers Data Protect versions 7.1.1 and later.
+For detailed configuration steps, refer to the [IBM Storage Defender Redbook](https://www.redbooks.ibm.com/redbooks/pdfs/sg248554.pdf){: external}, which covers Data Protect versions 7.1.1 and later.
 
 #### Register an S3 external target
 {: #register-s3-target}
@@ -575,7 +575,7 @@ After configuring your backup product, verify the setup:
 ### Backup product documentation
 {: #backup-docs}
 
-- [IBM Storage Defender Redbook: Data Management Service and Data Protect](https://www.redbooks.ibm.com/redpieces/pdfs/sg248554.pdf){: external}
+- [IBM Storage Defender Redbook: Data Management Service and Data Protect](https://www.redbooks.ibm.com/redbooks/pdfs/sg248554.pdf){: external}
 - [IBM Storage Defender Data Protect documentation](/docs/en/storage-defender/base?topic=storage-defender-data-protect)
 - [Veeam: Adding S3 Compatible Object Storage](https://helpcenter.veeam.com/docs/vbr/userguide/adding_s3c_object_storage.html){: external}
 - [Veeam: S3 Compatible Storage Considerations and Limitations](https://helpcenter.veeam.com/docs/vbr/userguide/s3_compatible_limitations.html){: external}
