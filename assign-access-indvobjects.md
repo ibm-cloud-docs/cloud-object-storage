@@ -38,7 +38,7 @@ A policy administrator can assign access to individual objects and folders by co
 ## Constructing a fine-grained access control policy
 {: #fgac-construct-policy}
 
-The first step to granting access to individual objects within a bucket is to construct an IAM policy. You can find more information on constructing an IAM access policy for {{site.data.keyword.cos_short}} in the Cloud Object Storage tutorial [Limiting access to a single Object Storage bucket](/docs/cloud-object-storage?topic=cloud-object-storage-limit-access&interface=ui). For more general information on building IAM policies, go to [How IBM Cloud IAM works](/docs/account?topic=account-iamoverview). The following items are key components of building an IAM access policy for your {{site.data.keyword.cos_short}} resources.
+The first step to granting access to individual objects within a bucket is to construct an IAM policy. You can find more information on constructing an IAM access policy for {{site.data.keyword.cos_short}} in the Cloud Object Storage tutorial [Limiting access to a single Object Storage bucket](/docs/cloud-object-storage?topic=cloud-object-storage-limit-access&interface=ui). For more general information on building IAM policies, go to [How IBM Cloud IAM works](/docs/iam?topic=iam-iamoverview). The following items are key components of building an IAM access policy for your {{site.data.keyword.cos_short}} resources.
 
 ### Subject
 {: #fgac-key-concepts-subjects}

@@ -112,6 +112,8 @@ toc:
               - bvm-configure.md
               - bvm-provisioning.md
               - bvm-restore.md
+              - bvm-access-control.md
+              - bvm-recovery-ranges.md
           - topicgroup:
               label: Managing data immutability
               topics:
@@ -210,6 +212,7 @@ toc:
           topics:
           - data-security-encryption.md
           - compliance.md
+          - manage-scc.md
           - eu.md
       - at.md
       - iam-at.md
