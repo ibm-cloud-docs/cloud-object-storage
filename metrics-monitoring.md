@@ -1,7 +1,7 @@
 ---
 
 copyright:
-  years: 2020, 2024
+  years: 2020, 2026
 lastupdated: "2024-06-14"
 
 keywords: Object Storage, SysDig, monitoring, integration, metrics, legacy, recommended, routing
@@ -440,6 +440,8 @@ There are a set of basic metrics that track usage:
 * `ibm_cos_bucket_used_bytes`
 * `ibm_cos_bucket_object_count`
 * `ibm_cos_bucket_hard_quota_bytes`
+
+
 
 ### Request metrics
 {: #mm-cos-metrics-request}
